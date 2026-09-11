@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CONNECTA — Sistema de claridad y dirección para convertir ideas en negocio</title>
+<meta name="description" content="CONNECTA es un sistema de claridad, estructura, ejecución y conexión para convertir conocimiento, ideas y oportunidades en un negocio, marca o sistema ejecutable.">
+<link rel="icon" href="assets/icon-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- ============ NAVBAR ============ -->
+<header class="navbar">
+  <div class="container">
+    <a href="#" class="navbar__logo"><img src="assets/logo-black.png" alt="CONNECTA"></a>
+    <nav class="navbar__links">
+      <a href="#que-es">Qué es</a>
+      <a href="#para-quien">Para quién</a>
+      <a href="#como-funciona">Cómo funciona</a>
+      <a href="#ecosistema">Ecosistema</a>
+      <a href="#faq">Preguntas</a>
+    </nav>
+    <div class="navbar__actions">
+      <a href="#diagnostico" class="btn btn--primary">Descubrir mi ruta</a>
+      <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+  <nav class="navbar__mobile" id="navMobile">
+    <a href="#que-es">Qué es</a>
+    <a href="#para-quien">Para quién</a>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#ecosistema">Ecosistema</a>
+    <a href="#faq">Preguntas</a>
+    <a href="#diagnostico">Descubrir mi ruta</a>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container">
+    <div>
+      <h1>Tienes conocimiento. Tienes ideas.<span class="line2">Ahora necesitas dirección.</span></h1>
+      <p class="lede">CONNECTA convierte lo que ya sabes, lo que ya tienes y las oportunidades que todavía no has visto en un negocio, una marca o un sistema que puedes ejecutar.</p>
+      <div class="hero__actions">
+        <a href="#diagnostico" class="btn btn--primary">Descubrir mi ruta</a>
+        <a href="#como-funciona" class="btn btn--ghost">Ver cómo funciona</a>
+      </div>
+    </div>
+    <div class="hero__visual" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none">
+        <circle cx="200" cy="200" r="6" fill="#2B44D3"/>
+        <circle cx="200" cy="200" r="46" stroke="#2B44D3" stroke-width="1.4" opacity="0.55"/>
+        <circle cx="200" cy="200" r="96" stroke="#333" stroke-width="1" opacity="0.5"/>
+        <circle cx="200" cy="200" r="160" stroke="#262626" stroke-width="1" opacity="0.4"/>
+        <g stroke="#3A3D55" stroke-width="1.2">
+          <line x1="200" y1="200" x2="80" y2="120"/>
+          <line x1="200" y1="200" x2="330" y2="90"/>
+          <line x1="200" y1="200" x2="70" y2="290"/>
+          <line x1="200" y1="200" x2="320" y2="300"/>
+          <line x1="200" y1="200" x2="200" y2="40"/>
+          <line x1="200" y1="200" x2="360" y2="200"/>
+        </g>
+        <circle cx="80" cy="120" r="5" fill="#7C8FFF"/>
+        <circle cx="330" cy="90" r="4" fill="#5A5F7A"/>
+        <circle cx="70" cy="290" r="4.5" fill="#5A5F7A"/>
+        <circle cx="320" cy="300" r="6" fill="#7C8FFF"/>
+        <circle cx="200" cy="40" r="4" fill="#5A5F7A"/>
+        <circle cx="360" cy="200" r="5" fill="#7C8FFF"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEMA ============ -->
+<section class="section" id="problema">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">El problema</span>
+      <h2>Haces de todo. Pero no avanzas.</h2>
+      <p class="lede">El mercado está lleno de personas con capacidad, conocimiento o ambición — pero sin una estructura clara para convertirlo en resultado.</p>
+    </div>
+    <div class="symptom-grid">
+      <div class="symptom-card">
+        <span class="quote-mark">“</span>
+        <p>Tienes una idea, pero no sabes cómo aterrizarla.</p>
+      </div>
+      <div class="symptom-card">
+        <span class="quote-mark">“</span>
+        <p>Tienes negocio, pero todo depende de ti.</p>
+      </div>
+      <div class="symptom-card">
+        <span class="quote-mark">“</span>
+        <p>Consumes información constantemente, y sigues en el mismo lugar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ ES CONNECTA ============ -->
+<section class="section section--surface" id="que-es">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Qué es CONNECTA</span>
+      <h2>Un sistema, no una <em class="accent">clase más</em>.</h2>
+      <p class="lede">CONNECTA conecta cuatro elementos para que dejes de acumular ideas y empieces a construir.</p>
+    </div>
+    <div class="steps-row">
+      <div class="step">
+        <div class="step__num">1</div>
+        <h3>Claridad</h3>
+        <p>Entender qué quieres construir y cuál es tu verdadero punto de partida.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">2</div>
+        <h3>Estructura</h3>
+        <p>Convertir ideas y conocimiento en una propuesta, oferta o sistema.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">3</div>
+        <h3>Ejecución</h3>
+        <p>Llevar la estrategia a acciones, comunicación, ventas y procesos.</p>
+      </div>
+      <div class="step">
+        <div class="step__num">4</div>
+        <h3>Conexión</h3>
+        <p>Identificar personas, herramientas, partners y oportunidades que aceleran el camino.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PARA QUIÉN ES / DIAGNÓSTICO ============ -->
+<section class="section" id="para-quien">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">¿Esto es para ti?</span>
+      <h2>Tres puntos de partida distintos. Una sola dirección.</h2>
+      <p class="lede">CONNECTA no parte de "qué producto quieres comprar", sino de dónde estás y qué necesitas construir. Elige tu situación:</p>
+    </div>
+
+    <div class="persona-grid" id="personaGrid">
+      <button class="persona-card" data-persona="empresario">
+        <span class="persona-label">Nivel 1 — Empresario</span>
+        <p class="persona-quote">"Necesito sistemas."</p>
+        <p class="persona-desc">Ya tienes negocio, clientes o ingresos — pero todo depende de ti, o el crecimiento se siente desordenado.</p>
+        <p class="persona-path">CONNECTA te ayuda a: <span>estructurar → sistematizar → delegar → conectar → escalar</span></p>
+      </button>
+
+      <button class="persona-card" data-persona="emprendedor">
+        <span class="persona-label">Nivel 2 — Emprendedor / Creador</span>
+        <p class="persona-quote">"Tengo conocimiento, pero no sé convertirlo en negocio."</p>
+        <p class="persona-desc">Tienes experiencia, una audiencia o una idea — pero no la has convertido en una oferta y un modelo claro.</p>
+        <p class="persona-path">CONNECTA te ayuda a: <span>definir → estructurar → empaquetar → comunicar → vender</span></p>
+      </button>
+
+      <button class="persona-card" data-persona="emprender">
+        <span class="persona-label">Nivel 3 — Quiere emprender</span>
+        <p class="persona-quote">"Quiero hacer algo, pero no sé qué."</p>
+        <p class="persona-desc">Tienes intención y ambición, pero todavía no sabes qué deberías construir ni por dónde empezar.</p>
+        <p class="persona-path">CONNECTA te ayuda a: <span>descubrir → definir → elegir → conectar → comenzar</span></p>
+      </button>
+    </div>
+
+    <div class="persona-result" id="personaResult">
+      <div class="persona-result__label">Tu ruta recomendada</div>
+      <h4 id="personaResultTitle"></h4>
+      <p id="personaResultBody"></p>
+      <div class="persona-result__cta">
+        <a href="#diagnostico" class="btn btn--primary">Quiero definir mi ruta</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CÓMO FUNCIONA ============ -->
+<section class="section section--dark" id="como-funciona" style="background:#111111;">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Cómo funciona</span>
+      <h2 style="color:#fff;">La metodología, paso a paso.</h2>
+      <p class="lede">Cuatro pasos que organizan todo el proceso — desde la claridad inicial hasta la ejecución y la conexión con el ecosistema correcto.</p>
+    </div>
+
+    <div class="roadmap">
+      <div class="roadmap__item">
+        <div class="roadmap__num">01</div>
+        <div>
+          <h3>Ser / Claridad</h3>
+          <p>Definir quién eres, qué quieres construir, qué capacidades tienes y qué dirección tiene sentido para ti.</p>
+        </div>
+      </div>
+      <div class="roadmap__item">
+        <div class="roadmap__num">02</div>
+        <div>
+          <h3>Definir</h3>
+          <p>Convertir esa claridad en una propuesta concreta: problema, cliente, oferta, posicionamiento y modelo.</p>
+        </div>
+      </div>
+      <div class="roadmap__item">
+        <div class="roadmap__num">03</div>
+        <div>
+          <h3>Construir</h3>
+          <p>Crear la estructura necesaria: marca, producto o servicio, sistema comercial, procesos y activos digitales.</p>
+        </div>
+      </div>
+      <div class="roadmap__item">
+        <div class="roadmap__num">04</div>
+        <div>
+          <h3>Conectar y escalar</h3>
+          <p>Integrar partners, herramientas, talento, canales y oportunidades para ejecutar y crecer.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="program-banner">
+      <div>
+        <h4>Programa CONNECTA — 8 sesiones</h4>
+        <p>Acompañamiento estructurado, dividido en dos bloques de cuatro sesiones cada uno.</p>
+      </div>
+      <div class="program-banner__phases">
+        <div class="phase-pill"><span>Sesiones 1–4</span> · Ser + Definir</div>
+        <div class="phase-pill"><span>Sesiones 5–8</span> · Construir + Conectar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ QUÉ OBTIENES ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Qué obtienes</span>
+      <h2>No más ideas sueltas. Un sistema completo.</h2>
+    </div>
+    <div class="outcome-grid">
+      <div class="outcome-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg>
+        <p>Dirección clara sobre qué construir</p>
+      </div>
+      <div class="outcome-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg>
+        <p>Propuesta de negocio definida</p>
+      </div>
+      <div class="outcome-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg>
+        <p>Estructura y procesos claros</p>
+      </div>
+      <div class="outcome-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg>
+        <p>Sistema comercial funcionando</p>
+      </div>
+      <div class="outcome-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg>
+        <p>Activos digitales listos</p>
+      </div>
+      <div class="outcome-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.2 2.3 2.3 4.7-5"/></svg>
+        <p>Conexiones relevantes para acelerar</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ECOSISTEMA ============ -->
+<section class="section section--surface" id="ecosistema">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Ecosistema</span>
+      <h2>Resolvemos lo que tiene sentido. Conectamos el resto.</h2>
+    </div>
+    <div class="ecosystem">
+      <svg class="ecosystem__diagram" viewBox="0 0 480 300" fill="none">
+        <rect x="170" y="16" width="140" height="56" rx="12" fill="#111111"/>
+        <text x="240" y="49" text-anchor="middle" fill="#fff" font-family="Sora, sans-serif" font-weight="700" font-size="16">CONNECTA</text>
+
+        <line x1="240" y1="72" x2="130" y2="150" stroke="#C7CBD6" stroke-width="1.4"/>
+        <line x1="240" y1="72" x2="350" y2="150" stroke="#C7CBD6" stroke-width="1.4"/>
+
+        <rect x="30" y="150" width="200" height="64" rx="12" fill="#fff" stroke="#2B44D3" stroke-width="1.4"/>
+        <text x="130" y="176" text-anchor="middle" fill="#111111" font-family="Sora, sans-serif" font-weight="700" font-size="13">Soluciones internas</text>
+        <text x="130" y="196" text-anchor="middle" fill="#6B7280" font-family="Manrope, sans-serif" font-size="11">Diagnóstico · Programa · Productos propios</text>
+
+        <rect x="250" y="150" width="200" height="64" rx="12" fill="#fff" stroke="#E5E7EB" stroke-width="1.4"/>
+        <text x="350" y="176" text-anchor="middle" fill="#111111" font-family="Sora, sans-serif" font-weight="700" font-size="13">Ecosistema de partners</text>
+        <text x="350" y="196" text-anchor="middle" fill="#6B7280" font-family="Manrope, sans-serif" font-size="11">Especialistas externos</text>
+
+        <line x1="130" y1="214" x2="130" y2="248" stroke="#C7CBD6" stroke-width="1.4"/>
+        <line x1="350" y1="214" x2="350" y2="248" stroke="#C7CBD6" stroke-width="1.4"/>
+        <line x1="130" y1="248" x2="350" y2="248" stroke="#C7CBD6" stroke-width="1.4"/>
+        <circle cx="240" cy="248" r="4" fill="#2B44D3"/>
+        <text x="240" y="272" text-anchor="middle" fill="#6B7280" font-family="Manrope, sans-serif" font-size="11">Resultado para el cliente</text>
+      </svg>
+
+      <div class="ecosystem__logic">
+        <div class="logic-step"><b>01</b> Diagnosticar la situación real del cliente</div>
+        <div class="logic-step"><b>02</b> Definir la ruta que tiene sentido para él</div>
+        <div class="logic-step"><b>03</b> Resolver internamente cuando CONNECTA puede hacerlo bien</div>
+        <div class="logic-step"><b>04</b> Conectar con el partner adecuado cuando es mejor para el cliente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRUEBA / AUTORIDAD ============ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Resultados</span>
+      <h2>Evidencia, no promesas.</h2>
+      <p class="lede">Esta sección se completa con casos reales, resultados y credenciales — pendiente de contenido.</p>
+    </div>
+    <div class="proof-grid">
+      <div class="proof-card">
+        <span class="proof-tag">[ Caso pendiente ]</span>
+        <p>Espacio reservado para un caso real: situación inicial, proceso y resultado.</p>
+      </div>
+      <div class="proof-card">
+        <span class="proof-tag">[ Caso pendiente ]</span>
+        <p>Espacio reservado para un testimonio o cita textual de un cliente.</p>
+      </div>
+      <div class="proof-card">
+        <span class="proof-tag">[ Caso pendiente ]</span>
+        <p>Espacio reservado para una credencial, cifra o proyecto relevante.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA FINAL ============ -->
+<section class="section cta-final" id="diagnostico">
+  <div class="container">
+    <h2>Descubre qué necesitas construir ahora.</h2>
+    <p class="lede">Una sesión de claridad para identificar tu punto de partida y tu ruta dentro de CONNECTA.</p>
+    <div class="hero__actions">
+      <a href="#" class="btn btn--primary">Quiero definir mi ruta</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2>Antes de escribirnos</h2>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item is-open">
+        <button class="faq-item__q">
+          <span>¿CONNECTA es un curso?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-item__a"><p>No. CONNECTA es un sistema de acompañamiento — no consumes contenido, construyes tu propia estructura con dirección experta en cada sesión.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__q">
+          <span>¿Necesito ya tener un negocio?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-item__a"><p>No. CONNECTA sirve tanto si ya tienes un negocio como si todavía no sabes qué vas a construir — la ruta cambia según tu punto de partida.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__q">
+          <span>¿Qué pasa si necesito algo que CONNECTA no hace internamente?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-item__a"><p>Te conectamos con el partner adecuado del ecosistema — no te dejamos sin ruta ni te obligamos a resolverlo por tu cuenta.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-item__q">
+          <span>¿Cuánto dura el proceso?</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <div class="faq-item__a"><p>El programa principal son 8 sesiones, estructuradas en dos bloques de 4: claridad y definición primero, construcción y conexión después.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__logo">
+        <img src="assets/logo-white.png" alt="CONNECTA">
+        <p>Sistema de claridad y dirección para convertir conocimiento, ideas y oportunidades en un negocio ejecutable.</p>
+      </div>
+      <div class="footer__links">
+        <div class="footer__col">
+          <h5>Navegación</h5>
+          <a href="#que-es">Qué es</a>
+          <a href="#para-quien">Para quién</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#ecosistema">Ecosistema</a>
+        </div>
+        <div class="footer__col">
+          <h5>Empieza</h5>
+          <a href="#diagnostico">Descubrir mi ruta</a>
+          <a href="#faq">Preguntas frecuentes</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 CONNECTA. Todos los derechos reservados.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
