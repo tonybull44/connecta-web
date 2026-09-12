@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi dashboard — CONNECTA</title>
+<link rel="icon" href="assets/icon-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+<header class="dash-topbar">
+  <div class="container">
+    <a href="index.html" class="dash-topbar__logo"><img src="assets/logo-black.png" alt="CONNECTA"></a>
+    <div class="dash-topbar__user" id="dashContent" hidden>
+      <span>Hola, <b id="userNombre">—</b></span>
+      <button class="btn--logout" onclick="handleSignOut()">Cerrar sesión</button>
+    </div>
+  </div>
+</header>
+
+<div id="dashLoading" class="dash-loading container">Cargando tu dashboard…</div>
+
+<main id="dashContentMain" hidden>
+  <section class="dash-hero container">
+    <p class="dash-hero__eyebrow">Tu dashboard</p>
+    <h1>Bienvenido de vuelta<span id="nombreHero"></span></h1>
+    <p><span id="userEmail"></span></p>
+  </section>
+
+  <section class="container">
+    <div class="dash-grid">
+
+      <div class="dash-route-card">
+        <p class="eyebrow" id="routeLabel">Tu perfil</p>
+        <h2 id="routeTitle">—</h2>
+        <p id="routeBody">—</p>
+      </div>
+
+      <div class="dash-card">
+        <h2>Los 4 pasos</h2>
+        <p class="dash-card__subtitle">Marca lo que ya avanzaste.</p>
+        <div id="stepsList"></div>
+      </div>
+
+      <div class="dash-card">
+        <h2>Sesiones del programa</h2>
+        <p class="dash-card__subtitle" id="progressSummary">0 de 12 completados</p>
+        <div id="sessionsList"></div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => { requireAuthAndLoadDashboard(); });
+</script>
+</body>
+</html>

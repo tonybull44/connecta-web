@@ -10,22 +10,35 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,500;1,600&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/hero-fx.css">
 </head>
 <body>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader">
+  <div class="preloader__inner">
+    <img src="assets/logo-white.png" alt="CONNECTA" class="preloader__logo">
+    <div class="preloader__bar"><div class="preloader__bar-fill" id="preloaderBarFill"></div></div>
+    <div class="preloader__count"><span id="preloaderPct">0</span>%</div>
+  </div>
+</div>
 
 <!-- ============ NAVBAR ============ -->
 <header class="navbar">
   <div class="container">
     <a href="#" class="navbar__logo"><img src="assets/logo-black.png" alt="CONNECTA"></a>
-    <nav class="navbar__links">
-      <a href="#que-es">Qué es</a>
-      <a href="#para-quien">Para quién</a>
-      <a href="#como-funciona">Cómo funciona</a>
-      <a href="#ecosistema">Ecosistema</a>
-      <a href="#faq">Preguntas</a>
-    </nav>
+    <div class="navbar__rail" id="navRail">
+      <nav class="navbar__links">
+        <a href="#que-es">Qué es</a>
+        <a href="#para-quien">Para quién</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#ecosistema">Ecosistema</a>
+        <a href="#faq">Preguntas</a>
+      </nav>
+      <span class="navbar__rail-indicator" id="navRailIndicator"></span>
+    </div>
     <div class="navbar__actions">
-      <a href="#diagnostico" class="btn btn--primary">Descubrir mi ruta</a>
+      <a href="dashboard.html" class="btn btn--primary">Conocer mi dashboard</a>
       <button class="navbar__toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -37,7 +50,7 @@
     <a href="#como-funciona">Cómo funciona</a>
     <a href="#ecosistema">Ecosistema</a>
     <a href="#faq">Preguntas</a>
-    <a href="#diagnostico">Descubrir mi ruta</a>
+    <a href="dashboard.html">Conocer mi dashboard</a>
   </nav>
 </header>
 
@@ -52,7 +65,12 @@
         <a href="#como-funciona" class="btn btn--ghost">Ver cómo funciona</a>
       </div>
     </div>
-    <div class="hero__visual" aria-hidden="true">
+  </div>
+
+  <div class="hero__scrim" aria-hidden="true"></div>
+  <div class="hero__canvas-wrap" id="heroCanvasWrap" aria-hidden="true">
+    <canvas id="heroCanvas"></canvas>
+    <div class="hero__canvas-fallback">
       <svg viewBox="0 0 400 400" fill="none">
         <circle cx="200" cy="200" r="6" fill="#2B44D3"/>
         <circle cx="200" cy="200" r="46" stroke="#2B44D3" stroke-width="1.4" opacity="0.55"/>
@@ -402,6 +420,7 @@
         <div class="footer__col">
           <h5>Empieza</h5>
           <a href="#diagnostico">Descubrir mi ruta</a>
+          <a href="dashboard.html">Mi dashboard</a>
           <a href="#faq">Preguntas frecuentes</a>
         </div>
       </div>
@@ -413,5 +432,7 @@
 </footer>
 
 <script src="js/main.js"></script>
+<script src="js/hero-helix.js"></script>
+<script src="js/hero-fx.js"></script>
 </body>
 </html>

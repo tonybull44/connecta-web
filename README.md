@@ -7,11 +7,45 @@ Sitio estático (HTML + CSS + JS, sin dependencias ni paso de build) — se pued
 ## Estructura
 
 ```
-index.html        # toda la página (una sola landing)
-css/styles.css     # estilos y sistema de diseño
-js/main.js         # menú móvil, selector de perfil/diagnóstico, acordeón de FAQ
-assets/            # logotipo (versión blanca, negra e ícono) extraído del branding oficial
+index.html          # landing pública
+login.html           # inicio de sesión
+signup.html          # crear cuenta
+dashboard.html       # dashboard interno (requiere login)
+css/styles.css       # estilos y sistema de diseño de la landing
+css/auth.css         # estilos de login/registro/dashboard
+css/hero-fx.css      # preloader, drag rail y hero WebGL — solo index.html
+js/main.js           # menú móvil, selector de perfil/diagnóstico, acordeón de FAQ (landing)
+js/hero-helix.js     # hero: doble hélice 3D en WebGL puro (sin three.js ni CDN), shaders GLSL propios
+js/hero-fx.js        # preloader animado + drag rail de navegación con física de resortes
+js/auth.js           # lógica de registro, login, logout y dashboard
+js/supabase-config.js # credenciales de tu proyecto de Supabase (hay que completarlas)
+sql/schema.sql        # esquema de base de datos para el dashboard (correr una vez en Supabase)
+assets/               # logotipo (versión blanca, negra e ícono) extraído del branding oficial
 ```
+
+## Hero WebGL (index.html)
+
+El hero de la landing usa una escena en **WebGL puro** (sin three.js ni ninguna librería externa) que dibuja una doble hélice de nodos y conexiones — una variación, en el azul de CONNECTA, del estilo visual "ink/WebGL" que se pidió replicar de una referencia externa ("Dantora"). Todo vive en `js/hero-helix.js`:
+
+- Geometría generada a mano (dos hebras + travesaños + nodos), sin modelos externos.
+- Shaders GLSL escritos a mano (vertex/fragment) para el efecto de brillo tipo "tinta".
+- Parallax con el mouse suavizado con un integrador de resortes (`stiffness`/`damping`), no con librerías de animación.
+- Si el navegador no soporta WebGL, cae automáticamente al SVG original (`.hero__canvas-wrap.is-fallback`).
+
+`js/hero-fx.js` añade el preloader animado (contador + barra) y convierte la navegación en un "drag rail" (arrastrable, con un indicador que sigue el link activo con la misma física de resortes). Estos tres archivos (`hero-fx.css`, `hero-helix.js`, `hero-fx.js`) solo se cargan en `index.html` — login, signup y dashboard quedan igual que antes.
+
+## Activar el login y el dashboard (Supabase)
+
+El dashboard usa [Supabase](https://supabase.com) (gratis) como backend de cuentas y base de datos. Pasos:
+
+1. Crea una cuenta y un proyecto nuevo en supabase.com (tú, no un tercero — es tu cuenta).
+2. En tu proyecto: **SQL Editor → New query**, pega todo el contenido de `sql/schema.sql` y dale **Run**. Esto crea las tablas `profiles` y `progreso`, con las reglas de seguridad para que cada usuario solo vea sus propios datos.
+3. En **Project Settings → API**, copia el **Project URL** y la **anon public key**.
+4. Ábre `js/supabase-config.js` y reemplaza `SUPABASE_URL` y `SUPABASE_ANON_KEY` con esos dos valores.
+5. (Opcional para pruebas rápidas) En **Authentication → Providers → Email**, apaga "Confirm email" para no depender de revisar el correo cada vez que pruebes un registro nuevo.
+6. Sube el cambio (`git add`, `git commit`, `git push`) — Vercel lo publica solo.
+
+Con eso, "Conocer mi dashboard" en el menú lleva a `login.html`, desde ahí se puede crear cuenta (`signup.html`), y una vez dentro cada usuario ve su perfil, su ruta (según el perfil que eligió al registrarse) y puede marcar su progreso en los 4 pasos y las 8 sesiones — todo guardado por usuario en Supabase.
 
 ## Contenido y contexto
 

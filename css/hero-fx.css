@@ -1,0 +1,149 @@
+/* ==========================================================================
+   CONNECTA — preloader, drag rail y hero WebGL (solo landing pública)
+   Usa las variables de styles.css (:root)
+   ========================================================================== */
+
+/* ---- Preloader ---- */
+
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: var(--black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#preloader[hidden] { display: none; }
+
+#preloader.is-done {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+}
+
+.preloader__logo {
+  height: 26px;
+  width: auto;
+  opacity: 0.92;
+}
+
+.preloader__count {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: #7C8FFF;
+  letter-spacing: 0.02em;
+}
+
+.preloader__bar {
+  width: 160px;
+  height: 2px;
+  background: rgba(255,255,255,0.14);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.preloader__bar-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #2B44D3, #7C8FFF);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.08s linear;
+}
+
+/* ---- Drag rail (navbar) ---- */
+
+.navbar__rail {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 10px;
+  margin-bottom: -10px;
+}
+.navbar__rail::-webkit-scrollbar { display: none; }
+.navbar__rail.is-dragging { cursor: grabbing; user-select: none; }
+.navbar__rail.is-dragging a { pointer-events: none; }
+
+.navbar__rail .navbar__links {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+}
+
+.navbar__rail-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  height: 2px;
+  width: 0;
+  background: var(--blue);
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, width, opacity;
+  transition: opacity 0.15s ease;
+}
+
+/* ---- Hero WebGL ---- */
+
+.hero__canvas-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero__canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hero__canvas-fallback {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 6%;
+}
+.hero__canvas-fallback svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+  opacity: 0.9;
+}
+@media (max-width: 900px) {
+  .hero__canvas-fallback { justify-content: center; padding-right: 0; opacity: 0.55; }
+}
+
+.hero__canvas-wrap.is-fallback canvas { display: none; }
+.hero__canvas-wrap.is-fallback .hero__canvas-fallback { display: flex; }
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.42) 52%, rgba(0,0,0,0.05) 100%);
+  pointer-events: none;
+}
+@media (max-width: 900px) {
+  .hero__scrim { background: linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.86) 62%, rgba(0,0,0,0.94) 100%); }
+}
+
+.hero .container { position: relative; z-index: 2; }
