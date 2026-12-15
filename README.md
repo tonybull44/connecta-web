@@ -36,6 +36,20 @@ El hero de la landing usa una escena en **WebGL puro** (sin three.js ni ninguna 
 
 `js/hero-fx.js` añade el preloader animado (contador + barra) y convierte la navegación en un "drag rail" (arrastrable, con un indicador que sigue el link activo con la misma física de resortes). Estos tres archivos (`hero-fx.css`, `hero-helix.js`, `hero-fx.js`) solo se cargan en `index.html` — login, signup y dashboard quedan igual que antes.
 
+## Videos y animaciones de la landing
+
+**Espacios de video** (se llenan desde `VIDEOS` en `js/connecta-config.js`, con un .mp4 propio o un enlace de YouTube o Vimeo; vacíos muestran el espacio reservado con su etiqueta):
+
+| Clave | Dónde | Formato sugerido |
+|---|---|---|
+| `presentacion` | Debajo del hero | 16:9 · 60–90 s (se reproduce en silencio y en bucle) |
+| `diagnostico` | Sección Diagnóstico | 16:9 · 1–2 min |
+| `retiros` | Sección Arquitectos | 16:9 · 30–60 s |
+| `fundador` | Sección Fundador | 4:5 o 9:16 |
+| `testimonio1`–`testimonio4` | Carrusel "Casos y testimonios" | 9:16 · 30–60 s |
+
+**Animaciones** (`css/landing-fx.css`, `js/landing-fx.js`, sin librerías): red de conexiones animada en el hero (canvas 2D, sigue al mouse, con etiquetas Identifica/Comunica/Multiplica/Evoluciona y el punto azul del isotipo), título que entra palabra por palabra, aparición de bloques al hacer scroll, franja azul en movimiento, embudo con barras y contadores animados, roadmap que se va marcando (Hecho / En curso / Después), carrusel de testimonios con puntos, y botón flotante "Quiero mi diagnóstico" en móvil. Todo respeta "reducir movimiento" del sistema.
+
 ## Diagnóstico (`diagnostico.html`)
 
 Flujo de página completa, inspirado en el diagnóstico de referencia del video:

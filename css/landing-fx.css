@@ -1,0 +1,98 @@
+/* ============================================================
+   CONNECTA — animaciones y espacios de video de la landing
+   ============================================================ */
+
+/* ---------- Hero con animación de conexiones ---------- */
+.hero { position: relative; overflow: hidden; }
+.hero__copy { position: relative; z-index: 1; }
+.hero__fx { position: absolute; top: 0; right: -4%; width: 58%; height: min(100%, 820px); pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.hero__fx.is-on { opacity: 1; }
+@media (max-width: 860px) { .hero__fx { width: 120%; right: -45%; height: 560px; } .hero__fx.is-on { opacity: .35; } }
+
+/* Título que entra palabra por palabra */
+.split .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.split .w > span { display: inline-block; transform: translateY(105%); transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.split.is-in .w > span { transform: none; }
+
+/* ---------- Aparición al hacer scroll ---------- */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.rv.is-in { opacity: 1; transform: none; }
+
+/* ---------- Franja en movimiento ---------- */
+.marquee { background: #003FFD; color: #fff; overflow: hidden; padding: 18px 0; border-block: 1px solid #0033D6; }
+.marquee__track { display: flex; align-items: center; gap: 36px; width: max-content; animation: mq 28s linear infinite; font-family: 'Neue Montreal', 'Inter Tight', sans-serif; font-weight: 700; font-size: clamp(28px, 4vw, 48px); letter-spacing: -0.02em; white-space: nowrap; }
+.marquee__track .ed { font-weight: 400; }
+.marquee__track i { width: 14px; height: 14px; border-radius: 50%; background: #fff; flex: none; }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* ---------- Espacios de video ---------- */
+.vslot { position: relative; margin: 0; width: 100%; overflow: hidden; background: #0E0E11; border: 1px solid #26262C; isolation: isolate; }
+.vslot::before { content: ''; position: absolute; inset: -40%; background: conic-gradient(from 0deg, transparent 0 70%, rgba(0,63,253,.35) 80%, transparent 90%); animation: spin 9s linear infinite; z-index: -1; opacity: .7; }
+.vslot::after { content: ''; position: absolute; inset: 1px; border-radius: inherit; background: radial-gradient(120% 80% at 70% 10%, #15192B 0%, #0B0B0E 60%); z-index: -1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.vslot__ph { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; text-align: center; padding: 20px; color: #fff; }
+.vslot__ph b { font-family: 'Inter Tight', sans-serif; font-size: clamp(15px, 1.6vw, 20px); letter-spacing: -0.01em; }
+.vslot__ph small { color: #A3A3AB; font-size: 13px; }
+.vslot__play { width: 64px; height: 64px; border-radius: 50%; background: #003FFD; display: grid; place-items: center; margin-bottom: 6px; box-shadow: 0 0 0 0 rgba(0,63,253,.6); animation: pulse 2.4s ease-out infinite; }
+.vslot__play::after { content: ''; margin-left: 4px; border-left: 16px solid #fff; border-top: 10px solid transparent; border-bottom: 10px solid transparent; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0,63,253,.55); } 80%, 100% { box-shadow: 0 0 0 22px rgba(0,63,253,0); } }
+.vslot video, .vslot iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; background: #000; }
+.vslot.has-video::before, .vslot.has-video::after { display: none; }
+.vslot__btn { position: absolute; inset: 0; width: 100%; border: 0; background: transparent; cursor: pointer; z-index: 2; }
+.vslot__btn:focus-visible { outline: 3px solid #003FFD; outline-offset: -3px; }
+
+/* ---------- Embudo animado ---------- */
+.fx-funnel .fx-bar { transform-origin: center; transform: scaleX(.2); opacity: .4; transition: transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
+.fx-funnel .fx-bar:nth-of-type(1) { transition-delay: .1s; }
+.fx-funnel.is-in .fx-bar { transform: none; opacity: 1; }
+.fx-funnel.is-in .fx-bar + span { animation: fadein .6s 1s both; }
+
+/* ---------- Roadmap que se va marcando ---------- */
+.roadmap__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; position: relative; }
+.roadmap__list::before { content: ''; position: absolute; left: 15px; top: 18px; bottom: 18px; width: 1px; background: #2A2A30; }
+.roadmap__list li { display: flex; gap: 14px; align-items: center; padding: 8px 0; color: #6B6B73; transition: color .4s; position: relative; }
+.roadmap__list b { display: block; font-size: 15px; font-weight: 600; }
+.roadmap__list small { display: block; font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: #6B6B73; min-height: 1em; }
+.roadmap__dot { width: 31px; height: 31px; flex: none; border-radius: 50%; border: 1px solid #3A3A44; background: #121215; display: grid; place-items: center; font-size: 13px; font-weight: 700; color: #fff; transition: background .4s, border-color .4s, transform .4s; position: relative; z-index: 1; }
+.roadmap__list li.is-done { color: #fff; }
+.roadmap__list li.is-done .roadmap__dot { background: #fff; border-color: #fff; color: #000; }
+.roadmap__list li.is-done .roadmap__dot::after { content: '✓'; }
+.roadmap__list li.is-done small { color: #8A8A92; }
+.roadmap__list li.is-now { color: #fff; }
+.roadmap__list li.is-now .roadmap__dot { background: #003FFD; border-color: #003FFD; transform: scale(1.12); box-shadow: 0 0 0 6px rgba(0,63,253,.18); }
+.roadmap__list li.is-now small { color: #8EA6FF; }
+.roadmap__list li.is-goal .roadmap__dot { border-color: #003FFD; color: #8EA6FF; }
+.roadmap__list li.is-goal .roadmap__dot::after { content: '◎'; }
+
+/* ---------- Carrusel de testimonios ---------- */
+.carousel__track { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(230px, 280px); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; scrollbar-width: none; }
+.carousel__track::-webkit-scrollbar { display: none; }
+.carousel__item { scroll-snap-align: start; }
+.carousel__cap { margin: 12px 0 0; font-size: 14px; display: grid; }
+.carousel__cap span { color: #55555C; }
+.carousel__nav { display: flex; align-items: center; gap: 16px; margin-top: 24px; }
+.carousel__btn { width: 48px; height: 48px; border-radius: 50%; border: 1px solid #0A0A0B; background: transparent; cursor: pointer; font-size: 18px; }
+.carousel__btn:hover { background: #0A0A0B; color: #fff; }
+.carousel__dots { display: flex; gap: 8px; }
+.carousel__dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px; background: #C9C9CE; cursor: pointer; transition: width .3s, background .3s; }
+.carousel__dots button[aria-current="true"] { width: 28px; background: #003FFD; }
+
+/* ---------- Tarjetas con elevación ---------- */
+article, .lift { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s; }
+article:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(0,0,0,.08); }
+
+/* ---------- CTA flotante en móvil ---------- */
+.float-cta { font-family: Manrope, system-ui, sans-serif; position: fixed; left: 16px; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30; display: none; justify-content: space-between; align-items: center; background: #003FFD; color: #fff; text-decoration: none; font-weight: 700; padding: 16px 22px; border-radius: 999px; box-shadow: 0 14px 30px rgba(0,63,253,.45); transform: translateY(140%); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.float-cta.is-on { transform: none; }
+.float-cta:hover { color: #fff; }
+@media (max-width: 760px) { .float-cta { display: flex; } }
+
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv, .split .w > span, .fx-funnel .fx-bar { transform: none !important; opacity: 1 !important; transition: none !important; }
+  .marquee__track, .vslot::before, .vslot__play { animation: none !important; }
+}
+
+/* Menú: en móvil se queda solo el logo y el botón */
+@media (max-width: 760px) { nav[aria-label="Principal"] { display: none !important; } header .wrap { flex-wrap: nowrap !important; } header img { height: 24px !important; } header a[href="diagnostico.html"] { font-size: 14px !important; padding: 10px 16px !important; white-space: nowrap; } }

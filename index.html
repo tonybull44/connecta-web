@@ -24,6 +24,7 @@ a{color:#003FFD}a:hover{color:#0032C9}
 ul.l{margin:0;padding-left:18px;display:grid;gap:6px}
 input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;border-radius:10px;background:#fff;color:#0A0A0B;width:100%}
 </style>
+<link rel="stylesheet" href="css/landing-fx.css">
 </head>
 <body>
 <div style="font-family: Manrope, system-ui, sans-serif; color: #0A0A0B; background: #FFFFFF; line-height: 1.55; font-size: 17px">
@@ -43,10 +44,11 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 </div>
 </header>
 
-<section id="inicio" style="padding: clamp(72px,10vw,140px) 0 clamp(64px,8vw,112px)">
-<div class="wrap">
+<section id="inicio" class="hero" style="padding: clamp(72px,10vw,140px) 0 clamp(64px,8vw,112px)">
+<canvas class="hero__fx" id="heroFx" aria-hidden="true"></canvas>
+<div class="wrap hero__copy">
 <p style="margin: 0 0 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Desarrollo empresarial · Innovación · Tecnología</p>
-<h1 class="serif" style="margin: 0; font-size: clamp(48px,8vw,104px); line-height: 1.02; letter-spacing: -0.01em; max-width: 14ch">Conecta con tu valor. <span class="ed" style="color: #003FFD">Crea oportunidades.</span></h1>
+<h1 class="serif split" style="margin: 0; font-size: clamp(48px,8vw,104px); line-height: 1.02; letter-spacing: -0.01em; max-width: 14ch">Conecta con tu valor. <span class="ed" style="color: #003FFD">Crea oportunidades.</span></h1>
 <p style="margin: 32px 0 0; font-size: clamp(18px,2vw,22px); max-width: 640px; color: #3A3A40">Conectamos el potencial humano con la estrategia, la tecnología y las oportunidades de una nueva era.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px">
 <a href="diagnostico.html" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Hacer mi diagnóstico gratis</a>
@@ -55,8 +57,13 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 80px; padding-top: 28px; border-top: 1px solid #E6E6E8; font-weight: 600; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">
 <span>Identifica</span><span style="color: #8A8A90">/</span><span>Comunica</span><span style="color: #8A8A90">/</span><span>Multiplica</span><span style="color: #8A8A90">/</span><span>Evoluciona</span>
 </div>
+<div style="margin-top: clamp(48px,6vw,80px)">
+<figure class="vslot" data-video="presentacion" style="aspect-ratio: 16 / 9; border-radius: 24px"><div class="vslot__ph"><span class="vslot__play" aria-hidden="true"></span><b>Video de presentación de CONNECTA</b><small>Horizontal 16:9 · 60 a 90 segundos</small></div></figure>
+</div>
 </div>
 </section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee__track"><span>Identifica</span><i></i><span class="ed">Comunica</span><i></i><span>Multiplica</span><i></i><span class="ed">Evoluciona</span><i></i><span>Identifica</span><i></i><span class="ed">Comunica</span><i></i><span>Multiplica</span><i></i><span class="ed">Evoluciona</span><i></i></div></div>
 
 
 <section id="diagnostico" style="background: #000000; color: #FFFFFF; padding: clamp(72px,9vw,128px) 0">
@@ -72,17 +79,34 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 </ol>
 <a href="diagnostico.html" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 8px 8px 8px 26px; border-radius: 999px; min-height: 56px; display: inline-flex; align-items: center; gap: 18px; box-shadow: 0 10px 30px rgba(0,63,253,.4)">Quiero mi diagnóstico <span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 50%; background: #FFFFFF; color: #003FFD; display: grid; place-items: center; font-weight: 700">→</span></a>
 </div>
-<div style="background: #121215; border: 1px solid #26262C; border-radius: 24px; padding: clamp(22px,3vw,32px)">
+<div style="display: grid; gap: 16px">
+<div class="fx-funnel" style="background: #121215; border: 1px solid #26262C; border-radius: 24px; padding: clamp(22px,3vw,32px)">
 <p style="margin: 0 0 14px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #A3A3AB; font-family: ui-monospace, Menlo, monospace">Ejemplo ilustrativo de un diagnóstico</p>
 <p class="serif" style="margin: 0 0 4px; font-size: 28px">Tu negocio, leído.</p>
 <p class="ed" style="margin: 0 0 22px; font-size: 26px; color: #8EA6FF">Que se presenten los que ya agendas.</p>
 <div style="display: grid; gap: 6px">
-<div style="display: grid; grid-template-columns: 1fr 84px; gap: 12px; align-items: center"><div style="background: #1A1F3A; height: 60px; border-radius: 6px; display: grid; place-items: center; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Agendadas<b style="display: block; font-size: 22px; letter-spacing: 0">40</b></div><span></span></div>
-<div style="display: grid; grid-template-columns: 1fr 84px; gap: 12px; align-items: center"><div style="background: #003FFD; height: 60px; width: 72%; margin: 0 auto; border-radius: 6px; display: grid; place-items: center; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Se presentaron<b style="display: block; font-size: 22px; letter-spacing: 0">18</b></div><span style="font-size: 13px; color: #A3A3AB">Asistencia<b style="display: block; color: #FFB547; font-size: 18px">45%</b></span></div>
-<div style="display: grid; grid-template-columns: 1fr 84px; gap: 12px; align-items: center"><div style="background: #2A3160; height: 60px; width: 44%; margin: 0 auto; border-radius: 6px; display: grid; place-items: center; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Compraron<b style="display: block; font-size: 22px; letter-spacing: 0">5</b></div><span style="font-size: 13px; color: #A3A3AB">Cierre<b style="display: block; color: #FFFFFF; font-size: 18px">28%</b></span></div>
+<div style="display: grid; grid-template-columns: 1fr 84px; gap: 12px; align-items: center"><div style="background: #1A1F3A; height: 60px; border-radius: 6px; display: grid; place-items: center; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Agendadas<b style="display: block; font-size: 22px; letter-spacing: 0" data-count="40">40</b></div><span></span></div>
+<div style="display: grid; grid-template-columns: 1fr 84px; gap: 12px; align-items: center"><div class="fx-bar" style="background: #003FFD; height: 60px; width: 72%; margin: 0 auto; border-radius: 6px; display: grid; place-items: center; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Se presentaron<b style="display: block; font-size: 22px; letter-spacing: 0" data-count="18">18</b></div><span style="font-size: 13px; color: #A3A3AB">Asistencia<b style="display: block; color: #FFB547; font-size: 18px">45%</b></span></div>
+<div style="display: grid; grid-template-columns: 1fr 84px; gap: 12px; align-items: center"><div class="fx-bar" style="background: #2A3160; height: 60px; width: 44%; margin: 0 auto; border-radius: 6px; display: grid; place-items: center; text-align: center; font-size: 11px; letter-spacing: .12em; text-transform: uppercase">Compraron<b style="display: block; font-size: 22px; letter-spacing: 0" data-count="5">5</b></div><span style="font-size: 13px; color: #A3A3AB">Cierre<b style="display: block; color: #FFFFFF; font-size: 18px">28%</b></span></div>
 </div>
 <p style="margin: 18px 0 0; background: rgba(255,181,71,.08); border: 1px solid rgba(255,181,71,.3); border-radius: 12px; padding: 14px 16px; font-size: 14px; color: #D4D4D8">Se rompe en la asistencia: se presenta el 45% de lo que se agenda.</p>
 </div>
+<div class="roadmap" style="background: #121215; border: 1px solid #26262C; border-radius: 24px; padding: clamp(22px,3vw,32px)">
+<p style="margin: 0 0 16px; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: #A3A3AB; font-family: ui-monospace, Menlo, monospace; text-align: center">Tu ruta de 90 días · ejemplo</p>
+<ol class="roadmap__list">
+<li><span class="roadmap__dot"></span><div><b>Oferta y precio</b><small></small></div></li>
+<li><span class="roadmap__dot"></span><div><b>Marca y mensaje</b><small></small></div></li>
+<li><span class="roadmap__dot"></span><div><b>Guion de ventas</b><small></small></div></li>
+<li><span class="roadmap__dot"></span><div><b>Contenido que vende</b><small></small></div></li>
+<li><span class="roadmap__dot"></span><div><b>Sistema de seguimiento</b><small></small></div></li>
+<li class="is-goal"><span class="roadmap__dot"></span><div><b>Tu meta a 90 días</b><small>Definida en tu diagnóstico</small></div></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="wrap" style="margin-top: clamp(48px,6vw,72px)">
+<p style="margin: 0 0 16px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: #A3A3AB; font-weight: 700">Así funciona el diagnóstico</p>
+<figure class="vslot" data-video="diagnostico" style="aspect-ratio: 16 / 9; border-radius: 24px"><div class="vslot__ph"><span class="vslot__play" aria-hidden="true"></span><b>Video: cómo funciona el diagnóstico</b><small>Horizontal 16:9 · 1 a 2 minutos</small></div></figure>
 </div>
 </section>
 
@@ -293,6 +317,28 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 </div>
 </div>
 <p style="margin: 64px 0 0; padding-top: 28px; border-top: 1px solid #2A2A30; font-size: 18px; color: #FFFFFF; max-width: 860px">Terminas la experiencia con mayor claridad, decisiones estratégicas tomadas, procesos definidos y un plan de ejecución para los siguientes 90 o 180 días.</p>
+<div style="margin-top: 40px"><figure class="vslot" data-video="retiros" style="aspect-ratio: 16 / 9; border-radius: 24px"><div class="vslot__ph"><span class="vslot__play" aria-hidden="true"></span><b>Video: así será la experiencia del retiro</b><small>Horizontal 16:9 · teaser de 30 a 60 segundos</small></div></figure></div>
+</div>
+</section>
+
+<section id="testimonios" style="background: #F4F4F2; padding: clamp(72px,9vw,128px) 0">
+<div class="wrap">
+<div class="cols2" style="align-items: end; margin-bottom: 40px">
+<div>
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Casos y testimonios</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(34px,4vw,48px)">Todo ese conocimiento, <span class="ed" style="color: #003FFD">aplicado a negocios reales.</span></h2>
+</div>
+<p style="margin: 0; color: #3A3A40">Historias de personas y empresas que trabajaron con CONNECTA, contadas por ellas mismas.</p>
+</div>
+<div class="carousel" data-carousel>
+<div class="carousel__track">
+<div class="carousel__item"><figure class="vslot" data-video="testimonio1" style="aspect-ratio: 9 / 16; border-radius: 20px"><div class="vslot__ph"><span class="vslot__play" aria-hidden="true"></span><b>Testimonio de cliente 1</b><small>Vertical 9:16 · 30 a 60 segundos</small></div></figure><p class="carousel__cap"><b>[Nombre del cliente]</b><span>[Empresa · división de CONNECTA]</span></p></div>
+<div class="carousel__item"><figure class="vslot" data-video="testimonio2" style="aspect-ratio: 9 / 16; border-radius: 20px"><div class="vslot__ph"><span class="vslot__play" aria-hidden="true"></span><b>Testimonio de cliente 2</b><small>Vertical 9:16 · 30 a 60 segundos</small></div></figure><p class="carousel__cap"><b>[Nombre del cliente]</b><span>[Empresa · división de CONNECTA]</span></p></div>
+<div class="carousel__item"><figure class="vslot" data-video="testimonio3" style="aspect-ratio: 9 / 16; border-radius: 20px"><div class="vslot__ph"><span class="vslot__play" aria-hidden="true"></span><b>Testimonio de cliente 3</b><small>Vertical 9:16 · 30 a 60 segundos</small></div></figure><p class="carousel__cap"><b>[Nombre del cliente]</b><span>[Empresa · división de CONNECTA]</span></p></div>
+<div class="carousel__item"><figure class="vslot" data-video="testimonio4" style="aspect-ratio: 9 / 16; border-radius: 20px"><div class="vslot__ph"><span class="vslot__play" aria-hidden="true"></span><b>Testimonio de cliente 4</b><small>Vertical 9:16 · 30 a 60 segundos</small></div></figure><p class="carousel__cap"><b>[Nombre del cliente]</b><span>[Empresa · división de CONNECTA]</span></p></div>
+</div>
+<div class="carousel__nav"><button type="button" class="carousel__btn" data-dir="-1" aria-label="Anterior">←</button><div class="carousel__dots"></div><button type="button" class="carousel__btn" data-dir="1" aria-label="Siguiente">→</button></div>
+</div>
 </div>
 </section>
 
@@ -338,7 +384,7 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 
 <section id="fundador" style="background: #F4F4F2; padding: clamp(72px,9vw,128px) 0">
 <div class="wrap cols2" style="align-items: center">
-<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #DCDCE0; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #55555C; font-size: 15px">Foto de Antonio Durán</div>
+<figure class="vslot" data-video="fundador" style="aspect-ratio: 4 / 5; border-radius: 20px"><div class="vslot__ph"><span class="vslot__play" aria-hidden="true"></span><b>Carta del fundador en video</b><small>Vertical 4:5 o 9:16 · Antonio Durán</small></div></figure>
 <div>
 <p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">El fundador</p>
 <h2 class="serif" style="margin: 0 0 24px; font-size: clamp(34px,4vw,48px)">Antonio Durán</h2>
@@ -383,5 +429,8 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 </footer>
 
 </div>
+<a href="diagnostico.html" class="float-cta">Quiero mi diagnóstico <span aria-hidden="true">→</span></a>
+<script src="js/connecta-config.js"></script>
+<script src="js/landing-fx.js"></script>
 </body>
 </html>
