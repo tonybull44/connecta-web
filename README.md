@@ -7,7 +7,9 @@ Sitio estático (HTML + CSS + JS, sin dependencias ni paso de build) — se pued
 ## Estructura
 
 ```
-index.html          # landing pública
+index.html          # landing pública (CONNECTA: filosofía, 4 divisiones, metodología, retiros, fundador)
+diagnostico.html    # diagnóstico paso a paso → lectura del negocio + ruta de 90 días
+privacidad.html     # aviso de privacidad (preliminar)
 login.html           # inicio de sesión
 signup.html          # crear cuenta
 dashboard.html       # dashboard interno (requiere login)
@@ -33,6 +35,24 @@ El hero de la landing usa una escena en **WebGL puro** (sin three.js ni ninguna 
 - Si el navegador no soporta WebGL, cae automáticamente al SVG original (`.hero__canvas-wrap.is-fallback`).
 
 `js/hero-fx.js` añade el preloader animado (contador + barra) y convierte la navegación en un "drag rail" (arrastrable, con un indicador que sigue el link activo con la misma física de resortes). Estos tres archivos (`hero-fx.css`, `hero-helix.js`, `hero-fx.js`) solo se cargan en `index.html` — login, signup y dashboard quedan igual que antes.
+
+## Diagnóstico (`diagnostico.html`)
+
+Flujo de página completa, inspirado en el diagnóstico de referencia del video:
+
+1. **Intro**: qué es y cómo funciona (3 pasos).
+2. **Preguntas una por una** (hasta 17, según la etapa): etapa, qué vende, modelo, facturación, ticket, canales, forma de cierre, embudo de 30 días (agendadas, se presentaron, compraron), principal freno, activos, equipo, horas, meta a 90 días, qué probó y qué pasa si sigue igual. Barra de progreso, botón Atrás, letras del teclado para elegir y el avance se guarda en el navegador.
+3. **Contacto**: correo, WhatsApp, país y consentimiento (enlaza a `privacidad.html`).
+4. **"Estamos armando tu diagnóstico"**: pasos animados y el video del fundador (`VIDEO_FUNDADOR_URL`) o una cita.
+5. **Resultados**: embudo leído con su tasa de asistencia y de cierre, dónde se rompe, la cuenta hacia la meta (ventas y agendas necesarias), puntaje por área, la división de CONNECTA que le corresponde y una ruta de 90 días (fase 1 visible, fases 2 y 3 se desbloquean en la sesión) + botón para agendar.
+
+Archivos: `diagnostico.html`, `css/diagnostico.css`, `js/diagnostico.js`, `js/connecta-config.js`.
+
+**Configurar** (`js/connecta-config.js`): `WHATSAPP_NUMERO`, `CALENDARIO_URL` y `VIDEO_FUNDADOR_URL`.
+
+**Guardar los diagnósticos**: cuando Supabase esté configurado (pasos de abajo), cada diagnóstico se guarda en la tabla `diagnosticos` (incluida en `sql/schema.sql`). El sitio solo puede insertar, no leer; los revisas en Supabase → Table Editor.
+
+**Pendiente de validar**: las referencias de asistencia (60 %) y cierre (20 %) están en `REF_ASISTENCIA` / `REF_CIERRE` de `js/diagnostico.js`; los puntajes son orientativos; las rutas de 90 días son propuestas de catálogo. El aviso de privacidad es una versión preliminar con datos [PENDIENTE].
 
 ## Activar el login y el dashboard (Supabase)
 
@@ -64,5 +84,6 @@ Y abrir `http://localhost:8000`.
 ## Pendiente
 
 - Sección "Resultados" (`#resultados` / prueba y autoridad) tiene tarjetas placeholder — falta contenido real (casos, testimonios, cifras).
-- El botón "Quiero definir mi ruta" del CTA final y el del diagnóstico aún no apuntan a un formulario/CRM real.
-- Falta decidir si el diagnóstico se queda como interacción en la misma landing (estado actual) o se convierte en un flujo de página completa (`/diagnostico`).
+- Completar `js/connecta-config.js` (WhatsApp, calendario y video) y `js/supabase-config.js`.
+- Foto del fundador y datos de contacto reales en `index.html` (marcadores entre corchetes).
+- `hero-fx.css`, `hero-helix.js` y `hero-fx.js` quedaron del landing anterior y la nueva `index.html` ya no los carga.

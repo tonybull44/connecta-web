@@ -62,3 +62,30 @@ create policy "progreso_update_own"
 -- Authentication → Providers → Email → "Confirm email" (apágalo).
 -- Para producción es mejor dejarlo activado.
 -- ============================================================
+
+-- ============================================================
+-- Diagnóstico público (diagnostico.html)
+-- Cualquier visitante puede ENVIAR su diagnóstico (solo si aceptó el
+-- consentimiento), pero nadie puede leerlos desde el sitio: se revisan
+-- en Supabase → Table Editor → diagnosticos (o con la service key).
+-- ============================================================
+create table if not exists public.diagnosticos (
+  id uuid primary key default gen_random_uuid(),
+  creado_en timestamptz default now(),
+  nombre text,
+  email text,
+  whatsapp text,
+  pais text,
+  etapa text,
+  consentimiento boolean not null default false,
+  respuestas jsonb,
+  resultado jsonb
+);
+
+alter table public.diagnosticos enable row level security;
+
+drop policy if exists "diagnosticos_insert_publico" on public.diagnosticos;
+create policy "diagnosticos_insert_publico"
+  on public.diagnosticos for insert
+  to anon, authenticated
+  with check (consentimiento = true);

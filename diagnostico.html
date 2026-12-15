@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Diagnóstico CONNECTA — Descubre qué está frenando tu negocio</title>
+<meta name="description" content="Responde unas preguntas sobre tu negocio y recibe una lectura de tus números, tu principal cuello de botella y una ruta de 90 días.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" type="image/svg+xml" href="assets/isotipo-claro.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/diagnostico.css">
+</head>
+<body>
+<header class="d-top">
+  <a href="index.html" class="d-logo" aria-label="CONNECTA, volver al inicio"><img src="assets/logo-horizontal-oscuro.svg" alt="connecta."></a>
+  <a href="index.html" class="d-exit">Salir</a>
+</header>
+
+<main id="app" class="d-app" aria-live="polite">
+  <noscript><p class="d-wrap">Activa JavaScript para hacer el diagnóstico.</p></noscript>
+</main>
+
+<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="js/supabase-config.js"></script>
+<script src="js/connecta-config.js"></script>
+<script src="js/diagnostico.js"></script>
+</body>
+</html>
