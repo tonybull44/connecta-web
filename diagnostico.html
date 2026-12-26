@@ -50,8 +50,277 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 80px; padding-top: 28px; border-top: 1px solid #E6E6E8; font-weight: 600; font-size: 15px; color: #3A3A40">
 <span>Duración: [60 MINUTOS]</span><span style="color: #8A8A90">/</span><span>Modalidad: [EN LÍNEA O PRESENCIAL]</span><span style="color: #8A8A90">/</span><span>Inversión: [PRECIO O SIN COSTO]</span>
 </div>
+<div class="vph" style="margin-top:48px"><div><div class="play"></div><b>[VIDEO 1: Antonio explica el diagnóstico]</b><span>Espacio para tu video principal, de 1 a 2 minutos</span></div></div>
 </div>
 </section>
+
+<style>
+.vph{position:relative;aspect-ratio:16/9;border-radius:20px;background:#0A0A0B;color:#A9A9B0;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden;border:1px dashed #3A3A40}
+.vph .play{width:64px;height:64px;border-radius:50%;background:#003FFD;display:grid;place-items:center;margin:0 auto 14px}
+.vph .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vph b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
+.vph span{font-size:13px}
+.dx{background:#0A0A0B;color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);max-width:760px;margin:0 auto}
+.dx-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#A9A9B0}
+.dx-top strong{color:#fff;font-size:22px}
+.dx-bar{height:6px;background:#26262B;border-radius:99px;margin:12px 0 28px;overflow:hidden}
+.dx-bar i{display:block;height:100%;width:0;background:#003FFD;border-radius:99px;transition:width .35s ease}
+.dx-step{display:none}
+.dx-step.on{display:grid;gap:22px;animation:dxin .3s ease}
+@keyframes dxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dx-q{display:grid;gap:10px}
+.dx-q>label,.dx-q>p.t{margin:0;font-weight:700;font-size:clamp(18px,2.2vw,22px);line-height:1.3;color:#fff}
+.dx-q .n{color:#6B8FFF;font-weight:700;margin-right:6px}
+.dx-q small{color:#A9A9B0;font-size:14px}
+.dx input[type=text],.dx input[type=email],.dx input[type=tel],.dx input[type=number],.dx textarea{background:#16161A;border:1px solid #2E2E34;color:#fff;border-radius:12px;padding:14px 16px;font:inherit;width:100%}
+.dx input:focus,.dx textarea:focus{outline:none;border-color:#003FFD;box-shadow:0 0 0 3px rgba(0,63,253,.25)}
+.dx textarea{min-height:120px;resize:vertical}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;background:#16161A;border:1px solid #2E2E34;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;color:#E4E4E7}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .k{flex:none;width:26px;height:26px;border-radius:7px;border:1px solid #3A3A40;display:grid;place-items:center;font-size:12px;font-weight:700;color:#A9A9B0}
+.opt:has(input:checked){border-color:#003FFD;background:rgba(0,63,253,.12)}
+.opt:has(input:checked) .k{background:#003FFD;border-color:#003FFD;color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;border:1px solid #2E2E34;background:#16161A;border-radius:999px;padding:10px 16px;font-size:14px;cursor:pointer;color:#E4E4E7}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip:has(input:checked){background:#003FFD;border-color:#003FFD;color:#fff}
+.trio{display:grid;gap:10px}
+.trio label{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#A9A9B0;font-size:15px}
+.trio input{max-width:120px}
+.dx-err{color:#FF8A8A;font-size:13px;min-height:18px;margin:0}
+.dx-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
+.dx-back{background:none;border:0;color:#A9A9B0;font:inherit;cursor:pointer;padding:12px 4px}
+.dx-next{background:#003FFD;color:#fff;border:0;font:inherit;font-weight:700;padding:16px 28px;border-radius:999px;cursor:pointer;display:inline-flex;gap:10px;align-items:center;min-height:52px}
+.dx-next:disabled{opacity:.6;cursor:wait}
+.dx-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#A9A9B0}
+.dx-consent input{margin-top:3px;accent-color:#003FFD}
+.dx-done .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dx-done .steps li{display:flex;gap:10px;align-items:center;color:#A9A9B0;font-size:15px}
+.dx-done .steps li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid #3A3A40;flex:none}
+.dx-done .steps li.ok{color:#fff}
+.dx-done .steps li.ok::before{background:#003FFD;border-color:#003FFD}
+</style>
+<section id="cuestionario" style="padding: clamp(64px,8vw,112px) 0; background: #F4F4F2">
+<div class="wrap">
+<div style="text-align:center;max-width:720px;margin:0 auto 40px">
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #003FFD">Tu diagnóstico</p>
+<h2 class="serif" style="margin: 0 0 16px; font-size: clamp(32px,4.4vw,52px); line-height: 1.08">Cuéntanos dónde estás y armamos tu ruta</h2>
+<p style="margin: 0; color: #3A3A40">Son 6 bloques cortos. Mientras más claro respondas, más preciso sale tu diagnóstico.</p>
+</div>
+
+<form class="dx" id="dx" novalidate>
+<div class="dx-top"><span id="dxLabel">Tu negocio · 1 de 6</span><strong id="dxPct">0%</strong></div>
+<div class="dx-bar"><i id="dxFill"></i></div>
+
+<!-- 1. Tu negocio -->
+<div class="dx-step on" data-label="Tu negocio">
+<div class="dx-q"><label for="q-nombre"><span class="n">1 →</span>¿Cómo te llamas?</label><input id="q-nombre" name="nombre" type="text" placeholder="Tu nombre" required autocomplete="name"></div>
+<div class="dx-q"><p class="t"><span class="n">2 →</span>¿Cuánto vendiste en los últimos 30 días?</p><small>Solo de tu negocio propio, en dólares.</small>
+<div class="opts" data-group="ingresos_30d" data-required>
+<label class="opt"><input type="radio" name="ingresos_30d" value="Aún no vendo"><span class="k">A</span>Aún no vendo</label>
+<label class="opt"><input type="radio" name="ingresos_30d" value="Menos de $1,000"><span class="k">B</span>Menos de $1,000</label>
+<label class="opt"><input type="radio" name="ingresos_30d" value="$1,000 a $5,000"><span class="k">C</span>$1,000 a $5,000</label>
+<label class="opt"><input type="radio" name="ingresos_30d" value="$5,000 a $10,000"><span class="k">D</span>$5,000 a $10,000</label>
+<label class="opt"><input type="radio" name="ingresos_30d" value="$10,000 a $25,000"><span class="k">E</span>$10,000 a $25,000</label>
+<label class="opt"><input type="radio" name="ingresos_30d" value="Más de $25,000"><span class="k">F</span>Más de $25,000</label>
+</div></div>
+<div class="dx-q"><label for="q-oferta"><span class="n">3 →</span>En una línea: qué vendes, a quién y cuánto cobras</label><input id="q-oferta" name="oferta" type="text" placeholder="Ej. mentoría de 3 meses para nutriólogas, $900" required></div>
+<div class="dx-q"><p class="t">¿Cómo vendes?</p>
+<div class="opts" data-group="modelo" data-required>
+<label class="opt"><input type="radio" name="modelo" value="Con mi marca personal"><span class="k">A</span>Con mi marca personal (mentoría, consultoría o curso)</label>
+<label class="opt"><input type="radio" name="modelo" value="Servicios a otros negocios"><span class="k">B</span>Servicios a otros negocios (agencia, consultoría)</label>
+<label class="opt"><input type="radio" name="modelo" value="Producto o tienda"><span class="k">C</span>Producto o tienda</label>
+<label class="opt"><input type="radio" name="modelo" value="Aún no vendo"><span class="k">D</span>Aún no vendo</label>
+</div></div>
+<div class="dx-q"><label for="q-ticket"><span class="n">4 →</span>¿Cuál es tu precio promedio?</label><small>En dólares. Si tienes varios precios, pon el que más te compran.</small><input id="q-ticket" name="ticket" type="number" min="0" inputmode="numeric" placeholder="0"></div>
+</div>
+
+<!-- 2. Tu contenido -->
+<div class="dx-step" data-label="Tu contenido">
+<div class="dx-q"><label for="q-red"><span class="n">5 →</span>¿En qué red publicas más y cuál es tu usuario?</label><input id="q-red" name="red_usuario" type="text" placeholder="Ej. Instagram @tuusuario"></div>
+<div class="dx-q"><p class="t">¿Cuántas veces por semana publicas?</p>
+<div class="chips" data-group="frecuencia" data-required>
+<label class="chip"><input type="radio" name="frecuencia" value="No publico">No publico</label>
+<label class="chip"><input type="radio" name="frecuencia" value="1 a 3">1 a 3</label>
+<label class="chip"><input type="radio" name="frecuencia" value="4 a 7">4 a 7</label>
+<label class="chip"><input type="radio" name="frecuencia" value="Más de 7">Más de 7</label>
+</div></div>
+<div class="vph" style="aspect-ratio:21/9"><div><div class="play"></div><b>[VIDEO 2: por qué el contenido decide tus ventas]</b><span>Espacio para tu video corto</span></div></div>
+</div>
+
+<!-- 3. Tus números -->
+<div class="dx-step" data-label="Tus números">
+<div class="dx-q"><p class="t"><span class="n">6 →</span>¿De dónde te llegan los clientes?</p><small>Puedes marcar varias.</small>
+<div class="chips" data-group="origen_clientes" data-required>
+<label class="chip"><input type="checkbox" name="origen_clientes" value="Recomendaciones">Recomendaciones</label>
+<label class="chip"><input type="checkbox" name="origen_clientes" value="Contenido">Contenido</label>
+<label class="chip"><input type="checkbox" name="origen_clientes" value="Anuncios">Anuncios</label>
+<label class="chip"><input type="checkbox" name="origen_clientes" value="Prospección directa">Prospección directa</label>
+<label class="chip"><input type="checkbox" name="origen_clientes" value="Lanzamientos">Lanzamientos</label>
+<label class="chip"><input type="checkbox" name="origen_clientes" value="Clientes anteriores">Clientes anteriores</label>
+<label class="chip"><input type="checkbox" name="origen_clientes" value="Otro">Otro</label>
+</div></div>
+<div class="dx-q"><label for="q-chats">En el último mes, ¿cuántas conversaciones de venta tuviste?</label><small>Si no sabes el número exacto, pon el más cercano.</small><input id="q-chats" name="chats_mes" type="number" min="0" inputmode="numeric" placeholder="0" style="max-width:200px"></div>
+<div class="dx-q"><p class="t"><span class="n">7 →</span>¿Cómo cierras tus ventas?</p>
+<div class="chips" data-group="cierre" data-required>
+<label class="chip"><input type="radio" name="cierre" value="Por llamada">Por llamada</label>
+<label class="chip"><input type="radio" name="cierre" value="Por chat">Por chat</label>
+<label class="chip"><input type="radio" name="cierre" value="Las dos">Las dos</label>
+<label class="chip"><input type="radio" name="cierre" value="Página con pago">Página con pago</label>
+<label class="chip"><input type="radio" name="cierre" value="Otro">Otro</label>
+</div></div>
+<div class="dx-q"><p class="t">En los últimos 30 días, ¿cuántas llamadas se agendaron, cuántas se presentaron y cuántas compraron?</p>
+<div class="trio">
+<label>Se agendaron <input name="agendadas" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<label>Se presentaron <input name="asistieron" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<label>Compraron <input name="cerradas" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+</div></div>
+<div class="dx-q"><p class="t"><span class="n">8 →</span>¿Cuántos clientes activos tienes hoy y cuántos nuevos sumaste el mes pasado?</p>
+<div class="trio">
+<label>Clientes activos <input name="clientes_activos" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+<label>Nuevos el mes pasado <input name="clientes_nuevos" type="number" min="0" inputmode="numeric" placeholder="0"></label>
+</div></div>
+</div>
+
+<!-- 4. Lo que te frena -->
+<div class="dx-step" data-label="Lo que te frena">
+<div class="dx-q"><p class="t"><span class="n">9 →</span>¿Qué es lo que más te frena hoy?</p><small>Elige una.</small>
+<div class="opts" data-group="freno" data-required>
+<label class="opt"><input type="radio" name="freno" value="No tengo una oferta clara"><span class="k">A</span>No tengo una oferta clara</label>
+<label class="opt"><input type="radio" name="freno" value="No me llegan prospectos"><span class="k">B</span>No me llegan prospectos</label>
+<label class="opt"><input type="radio" name="freno" value="Me escriben pero no compran"><span class="k">C</span>Me escriben pero no compran</label>
+<label class="opt"><input type="radio" name="freno" value="Agendan y no se presentan"><span class="k">D</span>Agendan y no se presentan</label>
+<label class="opt"><input type="radio" name="freno" value="Mi marca no comunica mi valor"><span class="k">E</span>Mi marca no comunica mi valor</label>
+<label class="opt"><input type="radio" name="freno" value="Ya no puedo atender más"><span class="k">F</span>Ya no puedo atender más</label>
+<label class="opt"><input type="radio" name="freno" value="Hago todo yo solo"><span class="k">G</span>Hago todo yo solo</label>
+<label class="opt"><input type="radio" name="freno" value="No sé, por eso pido el diagnóstico"><span class="k">H</span>No sé, por eso pido el diagnóstico</label>
+<label class="opt"><input type="radio" name="freno" value="Otra cosa"><span class="k">I</span>Otra cosa</label>
+</div></div>
+</div>
+
+<!-- 5. Tu equipo y tu tiempo -->
+<div class="dx-step" data-label="Tu equipo y tu tiempo">
+<div class="dx-q"><p class="t"><span class="n">10 →</span>¿Quién contesta los mensajes de venta?</p>
+<div class="opts" data-group="quien_responde" data-required>
+<label class="opt"><input type="radio" name="quien_responde" value="Yo, trabajo solo"><span class="k">A</span>Yo, trabajo solo</label>
+<label class="opt"><input type="radio" name="quien_responde" value="Yo, aunque tengo equipo para otras cosas"><span class="k">B</span>Yo, aunque tengo equipo para otras cosas</label>
+<label class="opt"><input type="radio" name="quien_responde" value="Alguien de mi equipo"><span class="k">C</span>Alguien de mi equipo</label>
+<label class="opt"><input type="radio" name="quien_responde" value="Nadie fijo"><span class="k">D</span>Nadie fijo</label>
+</div></div>
+<div class="dx-q"><label for="q-horas">¿Cuántas horas por semana le dedicas al negocio?</label><input id="q-horas" name="horas_semana" type="number" min="0" inputmode="numeric" placeholder="0" style="max-width:200px"></div>
+<div class="dx-q"><p class="t">¿Qué tienes armado hoy?</p><small>Puedes marcar varias.</small>
+<div class="chips" data-group="activos" data-required>
+<label class="chip"><input type="checkbox" name="activos" value="Página de venta">Página de venta</label>
+<label class="chip"><input type="checkbox" name="activos" value="Video de venta">Video de venta</label>
+<label class="chip"><input type="checkbox" name="activos" value="Calendario para agendar">Calendario para agendar</label>
+<label class="chip"><input type="checkbox" name="activos" value="Guion para chats">Guion para chats</label>
+<label class="chip"><input type="checkbox" name="activos" value="Calendario de contenido">Calendario de contenido</label>
+<label class="chip"><input type="checkbox" name="activos" value="CRM o seguimiento">CRM o seguimiento</label>
+<label class="chip"><input type="checkbox" name="activos" value="Nada todavía">Nada todavía</label>
+</div></div>
+</div>
+
+<!-- 6. A dónde vas -->
+<div class="dx-step" data-label="A dónde vas">
+<div class="dx-q"><label for="q-meta"><span class="n">11 →</span>¿Cuánto quieres vender al mes dentro de 90 días?</label><small>En dólares.</small><input id="q-meta" name="meta_90" type="number" min="0" inputmode="numeric" placeholder="0" style="max-width:200px" required></div>
+<div class="dx-q"><label for="q-intentos"><span class="n">12 →</span>¿Qué has probado que no te funcionó y por qué crees que no funcionó?</label><small>Cuéntalo en 4 líneas o más: es lo que más usamos para armar tu diagnóstico.</small><textarea id="q-intentos" name="intentos" data-min="120" placeholder="Ej. subo 5 reels por semana desde hace 4 meses, cambié los ganchos y sigue sin escribirme nadie" required></textarea></div>
+<div class="dx-q"><label for="q-igual">¿Qué pasa si en 90 días sigues igual?</label><input id="q-igual" name="si_sigue_igual" type="text" required></div>
+</div>
+
+<!-- 7. Contacto -->
+<div class="dx-step" data-label="Tus datos">
+<div class="dx-q"><p class="t">Déjanos tus datos para enviarte tu diagnóstico</p><small>Con esto el equipo te ubica cuando nos escribas por WhatsApp.</small></div>
+<div class="dx-q"><label for="q-correo" style="font-size:15px">Correo</label><input id="q-correo" name="correo" type="email" placeholder="nombre@correo.com" required autocomplete="email"></div>
+<div class="dx-q"><label for="q-wa" style="font-size:15px">WhatsApp con código de país</label><input id="q-wa" name="whatsapp" type="tel" placeholder="+52 55 1234 5678" required autocomplete="tel"></div>
+<label class="dx-consent"><input type="checkbox" name="acepta" value="Sí" required>Acepto que CONNECTA use estos datos para preparar mi diagnóstico y contactarme sobre él.</label>
+</div>
+
+<p class="dx-err" id="dxErr" role="alert"></p>
+<div class="dx-nav" id="dxNav">
+<button type="button" class="dx-back" id="dxBack">← Atrás</button>
+<button type="button" class="dx-next" id="dxNext">Siguiente →</button>
+</div>
+
+<!-- Final -->
+<div class="dx-done" id="dxDone" hidden>
+<p style="margin:0 0 6px;color:#6B8FFF;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">No salgas de la página</p>
+<h3 class="serif" style="margin:0 0 20px;font-size:clamp(26px,3.4vw,38px);line-height:1.1">Estamos preparando tu diagnóstico</h3>
+<div class="vph" style="margin-bottom:24px"><div><div class="play"></div><b>[VIDEO 3: qué sigue después del diagnóstico]</b><span>Espacio para tu video mientras se prepara su diagnóstico</span></div></div>
+<ul class="steps" id="dxSteps">
+<li>Leyendo tus números</li>
+<li>Ubicando dónde se frena tu negocio</li>
+<li>Eligiendo tu división dentro de CONNECTA</li>
+<li>Armando tus siguientes pasos</li>
+</ul>
+<a href="#agendar" class="dx-next" style="margin-top:28px;text-decoration:none">Agendar mi sesión por WhatsApp →</a>
+</div>
+</form>
+</div>
+</section>
+
+<script>
+(function(){
+  // Pega aquí el enlace de tu aplicación web de Apps Script (termina en /exec)
+  var ENDPOINT = "";
+  var form=document.getElementById('dx'), steps=[].slice.call(form.querySelectorAll('.dx-step'));
+  var i=0, total=steps.length;
+  var label=document.getElementById('dxLabel'), pct=document.getElementById('dxPct'), fill=document.getElementById('dxFill');
+  var err=document.getElementById('dxErr'), back=document.getElementById('dxBack'), next=document.getElementById('dxNext');
+  function show(n){
+    steps.forEach(function(s,k){s.classList.toggle('on',k===n)});
+    var p=Math.round(n/total*100);
+    label.textContent=steps[n].dataset.label+' · '+(n+1)+' de '+total;
+    pct.textContent=p+'%'; fill.style.width=p+'%';
+    back.style.visibility=n===0?'hidden':'visible';
+    next.textContent=n===total-1?'Quiero mi diagnóstico →':'Siguiente →';
+    err.textContent='';
+  }
+  function valid(s){
+    var bad=null;
+    s.querySelectorAll('input[required],textarea[required]').forEach(function(el){
+      if(bad) return;
+      if(el.type==='checkbox'){ if(!el.checked) bad='Marca la casilla para continuar.'; return; }
+      var v=el.value.trim();
+      if(!v) bad='Responde las preguntas de este bloque para continuar.';
+      else if(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(v)) bad='Revisa tu correo.';
+      else if(el.dataset.min&&v.length<+el.dataset.min) bad='Cuéntanos un poco más, al menos cuatro líneas: es lo que más usamos para tu diagnóstico.';
+    });
+    s.querySelectorAll('[data-group][data-required]').forEach(function(g){
+      if(bad) return;
+      if(!g.querySelector('input:checked')) bad='Elige una opción en cada pregunta.';
+    });
+    err.textContent=bad||''; return !bad;
+  }
+  function payload(){
+    var fd=new FormData(form), out=new URLSearchParams(), seen={};
+    fd.forEach(function(v,k){ if(seen[k]) return; seen[k]=1; out.append(k, fd.getAll(k).join(', ')); });
+    return out;
+  }
+  function finish(){
+    document.getElementById('dxNav').hidden=true; err.hidden=true;
+    steps.forEach(function(s){s.classList.remove('on')});
+    label.textContent='Listo'; pct.textContent='100%'; fill.style.width='100%';
+    document.getElementById('dxDone').hidden=false;
+    var li=[].slice.call(document.querySelectorAll('#dxSteps li'));
+    li.forEach(function(el,k){ setTimeout(function(){el.classList.add('ok')}, 900*(k+1)); });
+    form.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  back.addEventListener('click',function(){ if(i>0){i--;show(i);} });
+  next.addEventListener('click',function(){
+    if(!valid(steps[i])) return;
+    if(i<total-1){ i++; show(i); form.scrollIntoView({behavior:'smooth',block:'start'}); return; }
+    next.disabled=true; next.textContent='Enviando…';
+    if(!ENDPOINT){ next.disabled=false; next.textContent='Quiero mi diagnóstico →'; err.textContent='Estamos activando el formulario. Mientras tanto, escríbenos por WhatsApp para agendar tu diagnóstico.'; return; }
+    fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:payload()}).then(finish,function(){
+      next.disabled=false; next.textContent='Quiero mi diagnóstico →';
+      err.textContent='No pudimos enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.';
+    });
+  });
+  show(0);
+})();
+</script>
+
 
 <section style="background: #0A0A0B; color: #FFFFFF; padding: clamp(72px,9vw,128px) 0">
 <div class="wrap cols2" style="align-items: start">
@@ -122,34 +391,6 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 </div>
 </section>
 
-<section id="cuestionario" style="padding: clamp(72px,9vw,128px) 0 0">
-<div class="wrap cols2" style="align-items: start">
-<div>
-<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #003FFD">Cuestionario previo</p>
-<h2 class="serif" style="margin: 0 0 24px; font-size: clamp(34px,4.4vw,52px); line-height: 1.08">Cuéntanos dónde estás hoy</h2>
-<p style="margin: 0 0 24px; color: #3A3A40">Con tus respuestas llegamos a la sesión con contexto y aprovechamos el tiempo en lo que de verdad importa. Toma unos 5 minutos.</p>
-<ul class="l" style="color: #3A3A40"><li>Tus datos solo se usan para tu diagnóstico</li><li>Te contactamos para confirmar el horario</li></ul>
-</div>
-<form action="#cuestionario" method="post" target="_blank" accept-charset="UTF-8" style="border: 1px solid #E6E6E8; border-radius: 20px; padding: clamp(24px,3vw,40px); display: grid; gap: 18px">
-<div style="display: grid; gap: 6px"><label for="f-nombre" style="font-size: 14px; font-weight: 600">Nombre completo</label><input id="f-nombre" name="nombre" type="text" placeholder="Tu nombre"></div>
-<div style="display: grid; gap: 6px"><label for="f-correo" style="font-size: 14px; font-weight: 600">Correo electrónico</label><input id="f-correo" name="correo" type="email" placeholder="tu@empresa.com"></div>
-<div style="display: grid; gap: 6px"><label for="f-wa" style="font-size: 14px; font-weight: 600">WhatsApp</label><input id="f-wa" name="whatsapp" type="tel" placeholder="+52 ..."></div>
-<div style="display: grid; gap: 6px"><label for="f-pais" style="font-size: 14px; font-weight: 600">País y ciudad</label><input id="f-pais" name="pais_ciudad" type="text" placeholder="Ej. México, CDMX"></div>
-<div style="display: grid; gap: 6px"><label for="f-empresa" style="font-size: 14px; font-weight: 600">Empresa o proyecto</label><input id="f-empresa" name="empresa" type="text" placeholder="Opcional"></div>
-<div style="display: grid; gap: 6px"><label for="f-etapa" style="font-size: 14px; font-weight: 600">¿En qué etapa estás?</label>
-<select id="f-etapa" name="etapa"><option>Quiero emprender</option><option>Ya tengo un proyecto o negocio</option><option>Dirijo una empresa en operación</option></select></div>
-<div style="display: grid; gap: 6px"><label for="f-oferta" style="font-size: 14px; font-weight: 600">¿A qué te dedicas o qué vendes?</label><textarea id="f-oferta" name="oferta" rows="3" placeholder="Tu producto, servicio o idea"></textarea></div>
-<div style="display: grid; gap: 6px"><label for="f-ingresos" style="font-size: 14px; font-weight: 600">Ingresos mensuales aproximados</label>
-<select id="f-ingresos" name="ingresos"><option>Aún no facturo</option><option>Menos de $1,000 USD</option><option>$1,000 a $5,000 USD</option><option>$5,000 a $20,000 USD</option><option>Más de $20,000 USD</option></select></div>
-<div style="display: grid; gap: 6px"><label for="f-reto" style="font-size: 14px; font-weight: 600">¿Cuál es tu principal reto hoy?</label>
-<select id="f-reto" name="reto"><option>No sé cómo convertir mi idea en oferta</option><option>No consigo clientes de forma constante</option><option>Mi marca no comunica mi valor</option><option>Todo depende de mí y no tengo procesos</option><option>Quiero escalar y dirigir mejor mi empresa</option></select></div>
-<div style="display: grid; gap: 6px"><label for="f-meta" style="font-size: 14px; font-weight: 600">¿Qué quieres lograr en los próximos 90 días?</label><textarea id="f-meta" name="meta_90" rows="3" placeholder="Cuéntanos brevemente"></textarea></div>
-<div style="display: grid; gap: 6px"><label for="f-origen" style="font-size: 14px; font-weight: 600">¿Cómo nos conociste?</label>
-<select id="f-origen" name="origen"><option>Instagram</option><option>Recomendación</option><option>Evento</option><option>LinkedIn</option><option>Otro</option></select></div>
-<button type="submit" style="background: #003FFD; color: #FFFFFF; border: 0; font: inherit; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; cursor: pointer">Enviar y agendar diagnóstico</button>
-</form>
-</div>
-</section>
 
 <section id="agendar" style="padding: clamp(72px,9vw,128px) 0">
 <div class="wrap">
