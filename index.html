@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>CONNECTA — Conecta con tu valor</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+a{color:#003FFD}a:hover{color:#0032C9}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.serif{font-family:'Neue Montreal','Inter Tight',system-ui,sans-serif;font-weight:700;letter-spacing:-0.025em}
+.ed{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:0}
+.cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.cols2{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+ul.l{margin:0;padding-left:18px;display:grid;gap:6px}
+input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;border-radius:10px;background:#fff;color:#0A0A0B;width:100%}
+</style>
+
+</head>
+<body>
+
+<div style="font-family: Manrope, system-ui, sans-serif; color: #0A0A0B; background: #FFFFFF; line-height: 1.55; font-size: 17px">
+
+<header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.94); border-bottom: 1px solid #E6E6E8; backdrop-filter: blur(8px)">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px">
+<a href="#inicio" aria-label="CONNECTA, inicio" style="display: inline-flex; align-items: center; min-height: 44px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MTAgMTYwIiB3aWR0aD0iODEwIiBoZWlnaHQ9IjE2MCI+PHBhdGggZmlsbD0iIzAwMDAwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzQxLDk4IEw3NDEsMTA1IEw3NDAsMTA2IEw3MzksMTA5IEw3MzgsMTEwIEw3MzcsMTEwIEw3MzUsMTEyIEw3MzQsMTEyIEw3MzMsMTEzIEw3MzEsMTEzIEw3MzAsMTE0IEw3MjgsMTE0IEw3MjcsMTEzIEw3MjQsMTEzIEw3MjAsMTA5IEw3MjAsMTA1IEw3MjEsMTA0IEw3MjEsMTAzIEw3MjMsMTAxIEw3MjQsMTAxIEw3MjcsOTkgTDczMiw5OSBMNzMzLDk4IEw3MzcsOTggTDczOCw5NyBMNzQwLDk3IFogTTM4MCw3OCBMMzkwLDc4IEwzOTUsODIgTDM5NSw4MyBMMzk3LDg1IEwzOTcsODcgTDM5OCw4OCBMMzk4LDEwMCBMMzk3LDEwMSBMMzk3LDEwMyBMMzk2LDEwNCBMMzk2LDEwNSBMMzkyLDEwOSBMMzkxLDEwOSBMMzkwLDExMCBMMzg4LDExMCBMMzg3LDExMSBMMzgyLDExMSBMMzgxLDExMCBMMzc5LDExMCBMMzc4LDEwOSBMMzc3LDEwOSBMMzc0LDEwNiBMMzc0LDEwNSBMMzcyLDEwMiBMMzcyLDEwMCBMMzcxLDk5IEwzNzEsODkgTDM3Miw4OCBMMzcyLDg2IEwzNzMsODUgTDM3Myw4NCBMMzc4LDc5IEwzNzksNzkgWiBNNTU5LDg2IEw1NjAsODUgTDU2MCw4MyBMNTY1LDc4IEw1NjYsNzggTDU2Nyw3NyBMNTY5LDc3IEw1NzAsNzYgTDU3NCw3NiBMNTc1LDc3IEw1NzcsNzcgTDU3OCw3OCBMNTc5LDc4IEw1ODMsODIgTDU4Myw4MyBMNTg0LDg0IEw1ODQsODcgTDU4Myw4OCBMNTYwLDg4IEw1NTksODcgWiBNNzEzLDY5IEw3MDksNzMgTDcwOSw3NCBMNzA3LDc3IEw3MDcsODAgTDcwNiw4MSBMNzA2LDgzIEw3MTYsODMgTDcxNyw4NCBMNzIxLDg0IEw3MjEsODIgTDcyMyw4MCBMNzIzLDc5IEw3MjQsNzggTDcyNSw3OCBMNzI4LDc2IEw3MzQsNzYgTDczNSw3NyBMNzM3LDc3IEw3NDAsODAgTDc0MCw4MSBMNzQxLDgyIEw3NDEsODUgTDczOSw4NyBMNzM4LDg3IEw3MzcsODggTDczMyw4OCBMNzMyLDg5IEw3MjQsODkgTDcyMyw5MCBMNzIwLDkwIEw3MTksOTEgTDcxNiw5MSBMNzE1LDkyIEw3MTQsOTIgTDcxMyw5MyBMNzEwLDk0IEw3MDYsOTggTDcwNiw5OSBMNzA1LDEwMCBMNzA1LDEwMiBMNzA0LDEwMyBMNzA0LDExMiBMNzA1LDExMyBMNzA1LDExNSBMNzA2LDExNiBMNzA2LDExNyBMNzExLDEyMiBMNzEyLDEyMiBMNzE1LDEyNCBMNzE4LDEyNCBMNzE5LDEyNSBMNzI3LDEyNSBMNzI4LDEyNCBMNzMxLDEyNCBMNzMyLDEyMyBMNzMzLDEyMyBMNzM0LDEyMiBMNzM3LDEyMSBMNzQxLDExNyBMNzQyLDExOCBMNzQyLDEyMiBMNzQzLDEyMyBMNzU4LDEyMyBMNzU4LDEyMCBMNzU3LDExOSBMNzU3LDgyIEw3NTYsODEgTDc1Niw3NyBMNzU1LDc2IEw3NTQsNzMgTDc0OCw2NyBMNzQ3LDY3IEw3NDYsNjYgTDc0NCw2NiBMNzQzLDY1IEw3NDEsNjUgTDc0MCw2NCBMNzI0LDY0IEw3MjMsNjUgTDcyMCw2NSBMNzE5LDY2IEw3MTYsNjcgTDcxNCw2OSBaIE01MjgsNjYgTDUyNyw2NiBMNTI2LDY1IEw1MjQsNjUgTDUyMyw2NCBMNTEwLDY0IEw1MDksNjUgTDUwNiw2NiBMNTA0LDY4IEw1MDMsNjggTDQ5OSw3MyBMNDk4LDcyIEw0OTgsNjUgTDQ4Miw2NSBMNDgyLDEyMyBMNDk4LDEyMyBMNDk4LDg5IEw0OTksODggTDQ5OSw4NiBMNTAwLDg1IEw1MDEsODIgTDUwNCw3OSBMNTA2LDc5IEw1MDcsNzggTDUxMyw3OCBMNTE0LDc5IEw1MTcsODAgTDUxOSw4MiBMNTE5LDgzIEw1MjAsODQgTDUyMCw4NiBMNTIxLDg3IEw1MjEsMTIzIEw1MzcsMTIzIEw1MzcsODAgTDUzNiw3OSBMNTM2LDc2IEw1MzUsNzUgTDUzNCw3MiBaIE00MjAsNjUgTDQyMCwxMjMgTDQzNiwxMjMgTDQzNiw4OSBMNDM3LDg4IEw0MzcsODUgTDQzOCw4NCBMNDM4LDgzIEw0NDIsNzkgTDQ0NCw3OSBMNDQ1LDc4IEw0NTEsNzggTDQ1Miw3OSBMNDU1LDgwIEw0NTcsODIgTDQ1Nyw4MyBMNDU4LDg0IEw0NTgsODYgTDQ1OSw4NyBMNDU5LDEyMyBMNDYxLDEyMyBMNDYyLDEyNCBMNDYzLDEyMyBMNDY0LDEyMyBMNDY1LDEyNCBMNDY4LDEyNCBMNDY5LDEyMyBMNDczLDEyMyBMNDc0LDEyNCBMNDc1LDEyNCBMNDc1LDgxIEw0NzQsODAgTDQ3NCw3NyBMNDczLDc2IEw0NzMsNzUgTDQ3Miw3NCBMNDcxLDcxIEw0NjcsNjcgTDQ2Niw2NyBMNDYxLDY0IEw0NDgsNjQgTDQ0Nyw2NSBMNDQ2LDY1IEw0NDUsNjYgTDQ0Miw2NyBMNDM3LDcyIEw0MzYsNzEgTDQzNiw2NSBaIE0zNzcsNjQgTDM3Niw2NSBMMzc0LDY1IEwzNzMsNjYgTDM3MSw2NiBMMzcwLDY3IEwzNjksNjcgTDM2Nyw2OSBMMzY2LDY5IEwzNjAsNzUgTDM2MCw3NiBMMzU5LDc3IEwzNTksNzggTDM1Niw4MyBMMzU2LDg2IEwzNTUsODcgTDM1NSwxMDIgTDM1NiwxMDMgTDM1NiwxMDUgTDM1NywxMDYgTDM1NywxMDggTDM1OCwxMDkgTDM1OSwxMTIgTDM2MSwxMTQgTDM2MSwxMTUgTDM2OCwxMjEgTDM2OSwxMjEgTDM3MiwxMjMgTDM3NCwxMjMgTDM3NSwxMjQgTDM3OSwxMjQgTDM4MCwxMjUgTDM5MCwxMjUgTDM5MSwxMjQgTDM5NCwxMjQgTDM5NSwxMjMgTDM5NywxMjMgTDM5OCwxMjIgTDQwMSwxMjEgTDQwMywxMTkgTDQwNCwxMTkgTDQwOSwxMTQgTDQwOSwxMTMgTDQxMSwxMTEgTDQxMSwxMTAgTDQxMywxMDcgTDQxMywxMDUgTDQxNCwxMDQgTDQxNCwxMDAgTDQxNSw5OSBMNDE1LDg5IEw0MTQsODggTDQxNCw4NCBMNDEzLDgzIEw0MTMsODIgTDQxMiw4MSBMNDEyLDc5IEw0MTEsNzggTDQxMSw3NyBMNDA5LDc1IEw0MDksNzQgTDQwNSw3MCBMNDA0LDcwIEw0MDIsNjggTDQwMSw2OCBMMzk2LDY1IEwzOTQsNjUgTDM5Myw2NCBaIE02MjYsNjQgTDYyNSw2NSBMNjIzLDY1IEw2MjIsNjYgTDYyMSw2NiBMNjIwLDY3IEw2MTcsNjggTDYxNSw3MCBMNjE0LDcwIEw2MTEsNzMgTDYxMSw3NCBMNjA5LDc2IEw2MDksNzcgTDYwNiw4MiBMNjA2LDg0IEw2MDUsODUgTDYwNSw4OSBMNjA0LDkwIEw2MDQsOTggTDYwNSw5OSBMNjA1LDEwNCBMNjA2LDEwNSBMNjA2LDEwNyBMNjA3LDEwOCBMNjA3LDExMCBMNjA5LDExMiBMNjA5LDExMyBMNjEyLDExNiBMNjEyLDExNyBMNjEzLDExOCBMNjE0LDExOCBMNjE2LDEyMCBMNjE3LDEyMCBMNjE5LDEyMiBMNjIxLDEyMiBMNjI0LDEyNCBMNjI3LDEyNCBMNjI4LDEyNSBMNjM5LDEyNSBMNjQwLDEyNCBMNjQ0LDEyNCBMNjQ1LDEyMyBMNjQ2LDEyMyBMNjQ3LDEyMiBMNjQ5LDEyMiBMNjUxLDEyMCBMNjUyLDEyMCBMNjU4LDExNCBMNjU4LDExMyBMNjYwLDExMCBMNjYwLDEwOCBMNjYxLDEwNyBMNjYxLDEwNCBMNjU4LDEwNCBMNjU3LDEwMyBMNjUwLDEwMyBMNjQ5LDEwMiBMNjQ2LDEwMiBMNjQ2LDEwMyBMNjQ1LDEwNCBMNjQ0LDEwNyBMNjQyLDEwOSBMNjQxLDEwOSBMNjQwLDExMCBMNjM4LDExMCBMNjM3LDExMSBMNjMxLDExMSBMNjMwLDExMCBMNjI4LDExMCBMNjIzLDEwNSBMNjIzLDEwNCBMNjIxLDEwMSBMNjIxLDg4IEw2MjIsODcgTDYyMiw4NSBMNjI2LDgwIEw2MjcsODAgTDYzMCw3OCBMNjM5LDc4IEw2NDAsNzkgTDY0MSw3OSBMNjQ1LDgzIEw2NDYsODYgTDY1Myw4NiBMNjU0LDg1IEw2NjAsODUgTDY2MSw4NCBMNjYxLDgzIEw2NjAsODIgTDY2MCw3OSBMNjU5LDc4IEw2NTgsNzUgTDY1MSw2OCBMNjUwLDY4IEw2NDUsNjUgTDY0Myw2NSBMNjQyLDY0IEw2MzYsNjQgTDYzNSw2MyBMNjMzLDYzIEw2MzIsNjQgWiBNNTY0LDY0IEw1NjMsNjUgTDU2MSw2NSBMNTYwLDY2IEw1NTksNjYgTDU1OCw2NyBMNTU1LDY4IEw1NTIsNzEgTDU1MSw3MSBMNTUwLDcyIEw1NTAsNzMgTDU0Nyw3NiBMNTQ3LDc3IEw1NDQsODIgTDU0NCw4NSBMNTQzLDg2IEw1NDMsOTAgTDU0Miw5MSBMNTQyLDk3IEw1NDMsOTggTDU0MywxMDMgTDU0NCwxMDQgTDU0NCwxMDYgTDU0NSwxMDcgTDU0NSwxMDkgTDU0NiwxMTAgTDU0NiwxMTEgTDU0OCwxMTMgTDU0OCwxMTQgTDU1NCwxMjAgTDU1NSwxMjAgTDU2MCwxMjMgTDU2MiwxMjMgTDU2MywxMjQgTDU2NiwxMjQgTDU2NywxMjUgTDU3NywxMjUgTDU3OCwxMjQgTDU4MiwxMjQgTDU4MywxMjMgTDU4NSwxMjMgTDU4NiwxMjIgTDU4NywxMjIgTDU4OCwxMjEgTDU5MSwxMjAgTDU5NiwxMTUgTDU5NiwxMTQgTDU5NywxMTMgTDU5NywxMTIgTDU5OCwxMTEgTDU5OSwxMDggTDU5NywxMDggTDU5NiwxMDcgTDU5MiwxMDcgTDU5MSwxMDYgTDU4NywxMDYgTDU4NiwxMDUgTDU4NSwxMDUgTDU3OSwxMTEgTDU3NywxMTEgTDU3NiwxMTIgTDU2OSwxMTIgTDU2OCwxMTEgTDU2NSwxMTAgTDU2MSwxMDYgTDU2MSwxMDUgTDU2MCwxMDQgTDU2MCwxMDIgTDU1OSwxMDEgTDU1OSw5OSBMNTYwLDk4IEw2MDAsOTggTDYwMCw4NyBMNTk5LDg2IEw1OTksODMgTDU5OCw4MiBMNTk4LDgwIEw1OTcsNzkgTDU5Nyw3OCBMNTk2LDc3IEw1OTUsNzQgTDU4OSw2OCBMNTg4LDY4IEw1ODYsNjYgTDU4NCw2NiBMNTgzLDY1IEw1ODEsNjUgTDU4MCw2NCBMNTczLDY0IEw1NzIsNjMgTDU3MSw2MyBMNTcwLDY0IFogTTMxNiw2NCBMMzE1LDY1IEwzMTMsNjUgTDMxMiw2NiBMMzEwLDY2IEwzMDksNjcgTDMwOCw2NyBMMzA2LDY5IEwzMDUsNjkgTDMwMCw3NCBMMzAwLDc1IEwyOTgsNzcgTDI5OCw3OCBMMjk2LDgxIEwyOTYsODMgTDI5NSw4NCBMMjk1LDg2IEwyOTQsODcgTDI5NCwxMDEgTDI5NSwxMDIgTDI5NSwxMDUgTDI5NiwxMDYgTDI5NiwxMDggTDI5NywxMDkgTDI5NywxMTAgTDI5OSwxMTIgTDI5OSwxMTMgTDMwMSwxMTUgTDMwMSwxMTYgTDMwMywxMTggTDMwNCwxMTggTDMwNiwxMjAgTDMwNywxMjAgTDMwOSwxMjIgTDMxMCwxMjIgTDMxMSwxMjMgTDMxMywxMjMgTDMxNCwxMjQgTDMxNywxMjQgTDMxOCwxMjUgTDMzMCwxMjUgTDMzMSwxMjQgTDMzNCwxMjQgTDMzNSwxMjMgTDMzNywxMjMgTDMzOCwxMjIgTDMzOSwxMjIgTDM0MSwxMjAgTDM0MiwxMjAgTDM0OCwxMTQgTDM0OCwxMTMgTDM1MCwxMTAgTDM1MCwxMDggTDM1MSwxMDcgTDM1MSwxMDQgTDM0NiwxMDQgTDM0NSwxMDMgTDMzOSwxMDMgTDMzOCwxMDIgTDMzNiwxMDIgTDMzNSwxMDUgTDMzMCwxMTAgTDMyOCwxMTAgTDMyNywxMTEgTDMyMSwxMTEgTDMyMCwxMTAgTDMxOCwxMTAgTDMxMiwxMDQgTDMxMiwxMDMgTDMxMSwxMDIgTDMxMSw5OSBMMzEwLDk4IEwzMTAsOTAgTDMxMSw4OSBMMzExLDg3IEwzMTIsODYgTDMxMyw4MyBMMzE3LDc5IEwzMTgsNzkgTDMxOSw3OCBMMzI4LDc4IEwzMzMsODEgTDMzMyw4MiBMMzM1LDg0IEwzMzUsODYgTDM0NCw4NiBMMzQ1LDg1IEwzNTEsODUgTDM1MSw4MiBMMzUwLDgxIEwzNTAsNzkgTDM0OSw3OCBMMzQ4LDc1IEwzNDYsNzMgTDM0Niw3MiBMMzQ0LDcwIEwzNDMsNzAgTDM0MCw2NyBMMzM5LDY3IEwzMzgsNjYgTDMzNiw2NiBMMzM1LDY1IEwzMzMsNjUgTDMzMiw2NCBMMzI3LDY0IEwzMjYsNjMgTDMyMyw2MyBMMzIyLDY0IFogTTY3Miw0NiBMNjcyLDY0IEw2NzEsNjUgTDY2Myw2NSBMNjYzLDc4IEw2NzEsNzggTDY3Miw3OSBMNjcyLDExMSBMNjczLDExMiBMNjczLDExNSBMNjc0LDExNiBMNjc1LDExOSBMNjc3LDEyMSBMNjc4LDEyMSBMNjgxLDEyMyBMNjgzLDEyMyBMNjg0LDEyNCBMNjk4LDEyNCBMNjk5LDEyMyBMNzAwLDEyMyBMNzAwLDExMCBMNjk5LDExMCBMNjk4LDExMSBMNjkzLDExMSBMNjkyLDExMCBMNjkxLDExMCBMNjg5LDEwOCBMNjg5LDEwNyBMNjg4LDEwNiBMNjg4LDc5IEw2ODksNzggTDcwMCw3OCBMNzAwLDY1IEw2ODksNjUgTDY4OCw2NCBMNjg4LDQ2IFogTTIyMSwxNiBMMjIxLDE0NyBMMjIyLDE0NyBMMjIyLDE2IFogTTkyLDE0IEw4MywxNCBMODIsMTMgTDgxLDEzIEw4MCwxNCBMNzAsMTQgTDY5LDE1IEw2NSwxNSBMNjQsMTYgTDYxLDE2IEw2MCwxNyBMNTgsMTcgTDU1LDE5IEw1MywxOSBMNTIsMjAgTDUxLDIwIEw1MCwyMSBMNDcsMjIgTDQ1LDI0IEw0MiwyNSBMMzksMjggTDM4LDI4IEwyOSwzNyBMMjksMzggTDI2LDQxIEwyNiw0MiBMMjQsNDQgTDIzLDQ3IEwyMSw0OSBMMjEsNTAgTDIwLDUxIEwyMCw1MyBMMTgsNTYgTDE4LDU4IEwxNyw1OSBMMTcsNjEgTDE2LDYyIEwxNiw2NCBMMTUsNjUgTDE1LDcwIEwxNCw3MSBMMTQsOTAgTDE1LDkxIEwxNSw5NSBMMTYsOTYgTDE2LDk5IEwxNywxMDAgTDE3LDEwMiBMMTgsMTAzIEwxOCwxMDUgTDE5LDEwNiBMMTksMTA3IEwyMCwxMDggTDIwLDEwOSBMMjEsMTEwIEwyMSwxMTEgTDIyLDExMiBMMjMsMTE1IEwyNSwxMTcgTDI1LDExOCBMMjgsMTIxIEwyOCwxMjIgTDM5LDEzMyBMNDAsMTMzIEw0MiwxMzUgTDQzLDEzNSBMNDUsMTM3IEw0NiwxMzcgTDQ4LDEzOSBMNDksMTM5IEw1MiwxNDEgTDU0LDE0MSBMNTUsMTQyIEw1NiwxNDIgTDU3LDE0MyBMNTksMTQzIEw2MCwxNDQgTDYzLDE0NCBMNjQsMTQ1IEw2OCwxNDUgTDY5LDE0NiBMODIsMTQ2IEw4MiwxMjQgTDcyLDEyNCBMNzEsMTIzIEw2OCwxMjMgTDY3LDEyMiBMNjUsMTIyIEw2NCwxMjEgTDYyLDEyMSBMNjEsMTIwIEw1OCwxMTkgTDU2LDExNyBMNTUsMTE3IEw0NiwxMDkgTDQ2LDEwOCBMNDIsMTAzIEw0MiwxMDIgTDQxLDEwMSBMNDEsMTAwIEwzOCw5NSBMMzgsOTMgTDM3LDkyIEwzNyw4OSBMMzYsODggTDM2LDczIEwzNyw3MiBMMzcsNjggTDM4LDY3IEwzOCw2NSBMMzksNjQgTDM5LDYzIEw0MCw2MiBMNDAsNjEgTDQxLDYwIEw0Miw1NyBMNDQsNTUgTDQ0LDU0IEw1NCw0NCBMNTUsNDQgTDU3LDQyIEw1OCw0MiBMNTksNDEgTDYwLDQxIEw2NSwzOCBMNjcsMzggTDY4LDM3IEw3MSwzNyBMNzIsMzYgTDg5LDM2IEw5MCwzNyBMOTMsMzcgTDk2LDM5IEw5OCwzOSBMOTksNDAgTDEwMiw0MSBMMTA0LDQzIEwxMDUsNDMgTDEwNyw0NSBMMTA4LDQ1IEwxMTYsNTMgTDExNiw1NCBMMTE4LDU2IEwxMTgsNTcgTDExOSw1OCBMMTE5LDU5IEwxMjIsNjQgTDEyMiw2NiBMMTIzLDY3IEwxMjMsNzAgTDEyNCw3MSBMMTQ1LDcxIEwxNDUsNjUgTDE0NCw2NCBMMTQ0LDYxIEwxNDMsNjAgTDE0Myw1OCBMMTQyLDU3IEwxNDIsNTUgTDE0MCw1MiBMMTQwLDUwIEwxMzksNDkgTDEzOSw0OCBMMTM3LDQ2IEwxMzYsNDMgTDEzNCw0MSBMMTM0LDQwIEwxMzEsMzcgTDEzMSwzNiBMMTI0LDI5IEwxMjMsMjkgTDExOSwyNSBMMTE4LDI1IEwxMTYsMjMgTDExNSwyMyBMMTE0LDIyIEwxMTMsMjIgTDExMiwyMSBMMTExLDIxIEwxMDYsMTggTDEwNCwxOCBMMTAzLDE3IEwxMDEsMTcgTDEwMCwxNiBMOTgsMTYgTDk3LDE1IEw5MywxNSBaIi8+PHBhdGggZmlsbD0iIzAwM0ZGRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTI3LDExMiBMMTI2LDExMyBMMTI0LDExMyBMMTIzLDExNCBMMTIwLDExNSBMMTE3LDExOCBMMTE3LDExOSBMMTE1LDEyMSBMMTE1LDEyMiBMMTE0LDEyMyBMMTE0LDEyNSBMMTEzLDEyNiBMMTEzLDEzNCBMMTE0LDEzNSBMMTE0LDEzNyBMMTE1LDEzOCBMMTE1LDEzOSBMMTIxLDE0NSBMMTIyLDE0NSBMMTIzLDE0NiBMMTI1LDE0NiBMMTI2LDE0NyBMMTM0LDE0NyBMMTM1LDE0NiBMMTM3LDE0NiBMMTM4LDE0NSBMMTM5LDE0NSBMMTQ1LDEzOSBMMTQ1LDEzOCBMMTQ3LDEzNSBMMTQ3LDEyNCBMMTQ2LDEyMyBMMTQ2LDEyMSBMMTQzLDExOCBMMTQzLDExNyBMMTQyLDExNiBMMTQxLDExNiBMMTM5LDExNCBMMTM4LDExNCBMMTM3LDExMyBMMTM1LDExMyBMMTM0LDExMiBaIE03NzcsMTAwIEw3NzYsMTAxIEw3NzMsMTAyIEw3NzEsMTA0IEw3NzEsMTA1IEw3NjksMTA4IEw3NjksMTE2IEw3NzAsMTE3IEw3NzEsMTIwIEw3NzYsMTI0IEw3NzksMTI0IEw3ODAsMTI1IEw3ODMsMTI1IEw3ODQsMTI0IEw3ODYsMTI0IEw3ODcsMTIzIEw3OTAsMTIyIEw3OTIsMTIwIEw3OTIsMTE5IEw3OTQsMTE2IEw3OTQsMTA4IEw3OTMsMTA3IEw3OTMsMTA2IEw3OTEsMTA0IEw3OTEsMTAzIEw3OTAsMTAzIEw3ODgsMTAxIEw3ODcsMTAxIEw3ODYsMTAwIFoiLz48L3N2Zz4=" alt="connecta." style="height: 32px; width: auto; display: block"></a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
+<a href="#filosofia" style="color: #3A3A40; text-decoration: none">Filosofía</a>
+<a href="#ecosistema" style="color: #3A3A40; text-decoration: none">Ecosistema</a>
+<a href="#business" style="color: #3A3A40; text-decoration: none">Metodología</a>
+<a href="#arquitectos" style="color: #3A3A40; text-decoration: none">Retiros</a>
+<a href="#fundador" style="color: #3A3A40; text-decoration: none">Fundador</a>
+<a href="diagnostico.html" style="color: #3A3A40; text-decoration: none">Diagnóstico</a>
+</nav>
+<a href="diagnostico.html" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">Agendar diagnóstico</a>
+</div>
+</header>
+
+<section id="inicio" style="padding: clamp(72px,10vw,140px) 0 clamp(64px,8vw,112px)">
+<div class="wrap">
+<p style="margin: 0 0 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Desarrollo empresarial · Innovación · Tecnología</p>
+<h1 class="serif" style="margin: 0; font-size: clamp(48px,8vw,104px); line-height: 1.02; letter-spacing: -0.01em; max-width: 14ch">Conecta con tu valor. <span class="ed" style="color: #003FFD">Crea oportunidades.</span></h1>
+<p style="margin: 32px 0 0; font-size: clamp(18px,2vw,22px); max-width: 640px; color: #3A3A40">Conectamos el potencial humano con la estrategia, la tecnología y las oportunidades de una nueva era.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px">
+<a href="diagnostico.html" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Agendar diagnóstico</a>
+<a href="#ecosistema" style="border: 1px solid #0A0A0B; color: #0A0A0B; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Conocer el ecosistema</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 80px; padding-top: 28px; border-top: 1px solid #E6E6E8; font-weight: 600; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase">
+<span>Identifica</span><span style="color: #8A8A90">/</span><span>Comunica</span><span style="color: #8A8A90">/</span><span>Multiplica</span><span style="color: #8A8A90">/</span><span>Evoluciona</span>
+</div>
+</div>
+</section>
+
+<section id="filosofia" style="background: #0A0A0B; color: #FFFFFF; padding: clamp(72px,9vw,128px) 0">
+<div class="wrap cols2" style="align-items: start">
+<div>
+<p style="margin: 0 0 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A9A9B0">Manifiesto</p>
+<p class="serif" style="margin: 0; font-size: clamp(34px,4.4vw,56px); line-height: 1.15">Nuestra naturaleza es crear.<br>Nuestra capacidad es evolucionar.<br><span class="ed" style="color: #8EA0FF">Nuestro potencial está en conectar.</span></p>
+</div>
+<div style="display: grid; gap: 20px; color: #D4D4D8; font-size: 18px">
+<p style="margin: 0">Creemos que la naturaleza humana está orientada a crear, conectar y evolucionar. Cada persona posee conocimientos, experiencias y capacidades que se convierten en oportunidades cuando se identifican, se desarrollan y se conectan con los recursos adecuados.</p>
+<p style="margin: 0">La inteligencia artificial, la automatización y los nuevos modelos de negocio están redefiniendo cómo trabajamos y generamos valor. CONNECTA nace para conectar el potencial humano con las oportunidades de esta nueva era.</p>
+<p style="margin: 0; color: #FFFFFF; font-weight: 600">La tecnología no sustituye el valor humano: lo potencia.</p>
+</div>
+</div>
+</section>
+
+<section style="padding: clamp(72px,9vw,128px) 0">
+<div class="wrap">
+<div class="cols">
+<div style="border-top: 2px solid #003FFD; padding-top: 24px">
+<h2 class="serif" style="margin: 0 0 12px; font-size: 32px">Propósito</h2>
+<p style="margin: 0; color: #3A3A40">Conectar a las personas y empresas con su propio valor y proporcionarles las herramientas, el conocimiento y las conexiones para transformarlo en oportunidades.</p>
+</div>
+<div style="border-top: 2px solid #0A0A0B; padding-top: 24px">
+<h2 class="serif" style="margin: 0 0 12px; font-size: 32px">Misión</h2>
+<p style="margin: 0; color: #3A3A40">Desarrollar personas, marcas y empresas integrando estrategia, conocimiento, ejecución, tecnología y relaciones que impulsen su crecimiento y evolución.</p>
+</div>
+<div style="border-top: 2px solid #0A0A0B; padding-top: 24px">
+<h2 class="serif" style="margin: 0 0 12px; font-size: 32px">Visión</h2>
+<p style="margin: 0; color: #3A3A40">Construir un ecosistema que conecte el potencial humano con las nuevas tecnologías y oportunidades económicas, formando empresarios capaces de evolucionar y generar valor sostenible.</p>
+</div>
+</div>
+
+<h2 class="serif" style="margin: clamp(72px,8vw,112px) 0 32px; font-size: clamp(34px,4vw,48px)">Seis pilares</h2>
+<div class="cols" style="gap: 1px; background: #E6E6E8; border: 1px solid #E6E6E8">
+<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Naturaleza humana</p><p style="margin: 0; color: #55555C; font-size: 15px">Reconocer la identidad, las capacidades y el potencial de cada persona.</p></div>
+<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Conexión</p><p style="margin: 0; color: #55555C; font-size: 15px">Vincular personas, conocimiento, recursos, tecnología y oportunidades.</p></div>
+<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Creación</p><p style="margin: 0; color: #55555C; font-size: 15px">Transformar ideas, habilidades y conocimientos en productos, servicios y negocios.</p></div>
+<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Innovación</p><p style="margin: 0; color: #55555C; font-size: 15px">Aprovechar las nuevas tecnologías para resolver problemas y ampliar posibilidades.</p></div>
+<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Evolución</p><p style="margin: 0; color: #55555C; font-size: 15px">Desarrollar continuamente las capacidades de personas y organizaciones.</p></div>
+<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Ejecución</p><p style="margin: 0; color: #55555C; font-size: 15px">Transformar conocimiento y estrategia en acciones, sistemas y resultados.</p></div>
+</div>
+</div>
+</section>
+
+<section style="background: #F4F4F2; padding: clamp(72px,9vw,128px) 0">
+<div class="wrap">
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Para quién es CONNECTA</p>
+<h2 class="serif" style="margin: 0 0 48px; font-size: clamp(34px,4vw,48px); max-width: 20ch">Acompañamos cada etapa de la evolución empresarial</h2>
+<div class="cols">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 32px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; color: #003FFD">01</p>
+<h3 style="margin: 0 0 12px; font-size: 22px">Personas que quieren emprender</h3>
+<p style="margin: 0 0 16px; color: #3A3A40">Tienes habilidades, conocimientos o ambición empresarial, pero aún no sabes cómo convertirlos en un negocio.</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600">Necesitas: claridad, dirección, formación y herramientas.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 32px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; color: #003FFD">02</p>
+<h3 style="margin: 0 0 12px; font-size: 22px">Emprendedores y profesionales</h3>
+<p style="margin: 0 0 16px; color: #3A3A40">Ya tienes una idea, producto o negocio, pero necesitas estructurar tu propuesta, comunicarla, posicionarte y generar ingresos.</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600">Necesitas: estrategia, comunicación y estructura comercial.</p>
+</div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 32px">
+<p style="margin: 0 0 16px; font-size: 14px; font-weight: 700; color: #003FFD">03</p>
+<h3 style="margin: 0 0 12px; font-size: 22px">Empresarios y founders</h3>
+<p style="margin: 0 0 16px; color: #3A3A40">Tu negocio ya opera y necesitas optimizar procesos, aumentar ingresos, incorporar tecnología, desarrollar equipos y escalar.</p>
+<p style="margin: 0; font-size: 15px; font-weight: 600">Necesitas: ejecución, sistemas, automatización y dirección estratégica.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="ecosistema" style="padding: clamp(72px,9vw,128px) 0">
+<div class="wrap">
+<div class="cols2" style="align-items: end; margin-bottom: 56px">
+<div>
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">El ecosistema</p>
+<h2 class="serif" style="margin: 0; font-size: clamp(34px,4vw,48px)">Cuatro divisiones, una forma de desarrollar el valor</h2>
+</div>
+<p style="margin: 0; color: #3A3A40">Cada división cumple una función específica y opera de forma independiente. Puedes entrar directamente por la que necesites según tu etapa: no es una secuencia obligatoria.</p>
+</div>
+<div class="cols2">
+<article style="border: 1px solid #E6E6E8; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #003FFD">Conecta con tu valor</p>
+<h3 class="serif" style="margin: 0; font-size: 36px">CONNECTA Creadores</h3>
+<p style="margin: 0; color: #3A3A40">Identificamos tus capacidades y oportunidades para transformarlas en productos, servicios y modelos de negocio.</p>
+<ul class="l" style="font-size: 15px; color: #3A3A40">
+<li>Programas de formación empresarial y mentorías</li>
+<li>Identificación de habilidades monetizables</li>
+<li>Investigación y validación de mercado, nicho y cliente ideal</li>
+<li>Diseño de productos, ofertas, pricing y modelo de negocio</li>
+<li>Introducción a IA aplicada al emprendimiento</li>
+</ul>
+<p style="margin: auto 0 0; padding-top: 16px; border-top: 1px solid #E6E6E8; font-size: 15px"><strong>Resultado:</strong> claridad sobre tu valor, una oportunidad identificada, una oferta estructurada y una ruta para comercializarla.</p>
+</article>
+<article style="border: 1px solid #E6E6E8; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #003FFD">Comunica tu valor</p>
+<h3 class="serif" style="margin: 0; font-size: 36px">CONNECTA Comunicación</h3>
+<p style="margin: 0; color: #3A3A40">Convertimos tu valor en identidad, mensaje y estrategia de comunicación alineada con tus objetivos comerciales.</p>
+<ul class="l" style="font-size: 15px; color: #3A3A40">
+<li>Estrategia de marca personal y empresarial</li>
+<li>Branding, identidad visual y posicionamiento</li>
+<li>Storytelling, copywriting y guiones</li>
+<li>Producción audiovisual, fotografía, video y contenido</li>
+<li>Redes sociales, páginas web, landing pages e IA para contenido</li>
+</ul>
+<p style="margin: auto 0 0; padding-top: 16px; border-top: 1px solid #E6E6E8; font-size: 15px"><strong>Resultado:</strong> una marca estructurada y diferenciada, con estrategia y activos para posicionarte y conectar con tu mercado.</p>
+</article>
+<article style="background: #0A0A0B; color: #FFFFFF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #8EA0FF">Multiplica tu valor</p>
+<h3 class="serif" style="margin: 0; font-size: 36px">CONNECTA Business</h3>
+<p style="margin: 0; color: #D4D4D8">No solo recomendamos: ejecutamos las soluciones y después construimos la infraestructura tecnológica para que tu empresa opere, controle y escale sus propios procesos.</p>
+<ul class="l" style="font-size: 15px; color: #D4D4D8">
+<li>Business Solutions: ejecución comercial y operativa</li>
+<li>Business Systems: CRM, automatización, agentes de IA y dashboards</li>
+</ul>
+<a href="#business" style="margin-top: auto; color: #FFFFFF; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Ver metodología →</a>
+</article>
+<article style="background: #003FFD; color: #FFFFFF; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: #FFFFFF">Evoluciona tu valor</p>
+<h3 class="serif" style="margin: 0; font-size: 36px">CONNECTA Arquitectos</h3>
+<p style="margin: 0; color: #FFFFFF">La división premium: retiros empresariales inmersivos para empresarios, founders y líderes que trabajan sobre sus negocios reales.</p>
+<ul class="l" style="font-size: 15px; color: #FFFFFF">
+<li>Coaching empresarial intensivo</li>
+<li>Grupos reducidos y networking estratégico</li>
+<li>Plan de ejecución a 90 o 180 días</li>
+</ul>
+<a href="#arquitectos" style="margin-top: auto; color: #FFFFFF; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center">Unirme a la lista de espera →</a>
+</article>
+</div>
+</div>
+</section>
+
+<section style="background: #F4F4F2; padding: clamp(64px,8vw,104px) 0">
+<div class="wrap">
+<h2 class="serif" style="margin: 0 0 40px; font-size: clamp(30px,3.6vw,42px)">Del conocimiento al liderazgo estratégico</h2>
+<div class="cols" style="gap: 16px">
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px"><p style="margin: 0 0 4px; font-weight: 700">Creadores</p><p style="margin: 0 0 16px; font-size: 14px; color: #55555C">Identificar y estructurar</p><p class="serif" style="margin: 0; font-size: 22px; line-height: 1.25">Del conocimiento al negocio</p></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px"><p style="margin: 0 0 4px; font-weight: 700">Comunicación</p><p style="margin: 0 0 16px; font-size: 14px; color: #55555C">Comunicar y posicionar</p><p class="serif" style="margin: 0; font-size: 22px; line-height: 1.25">Del negocio a la marca</p></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px"><p style="margin: 0 0 4px; font-weight: 700">Business</p><p style="margin: 0 0 16px; font-size: 14px; color: #55555C">Ejecutar y sistematizar</p><p class="serif" style="margin: 0; font-size: 22px; line-height: 1.25">De la marca a una empresa escalable</p></div>
+<div style="background: #FFFFFF; border-radius: 16px; padding: 28px"><p style="margin: 0 0 4px; font-weight: 700">Arquitectos</p><p style="margin: 0 0 16px; font-size: 14px; color: #55555C">Desarrollar y evolucionar</p><p class="serif" style="margin: 0; font-size: 22px; line-height: 1.25">Del empresario operativo al líder estratégico</p></div>
+</div>
+</div>
+</section>
+
+<section id="business" style="padding: clamp(72px,9vw,128px) 0">
+<div class="wrap">
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">CONNECTA Business</p>
+<h2 class="serif" style="margin: 0 0 20px; font-size: clamp(34px,4vw,48px); max-width: 22ch">De proveedor de servicios a socio estratégico y tecnológico</h2>
+<p style="margin: 0 0 56px; max-width: 720px; color: #3A3A40">En lugar de cobrar indefinidamente por ejecutar la misma actividad, construimos capacidades y activos para tu empresa: resultados, conocimiento, procesos documentados, herramientas e infraestructura.</p>
+<div class="cols2" style="margin-bottom: 72px">
+<div style="border: 1px solid #E6E6E8; border-radius: 20px; padding: 36px">
+<h3 style="margin: 0 0 4px; font-size: 22px">Business Solutions</h3>
+<p style="margin: 0 0 20px; color: #003FFD; font-weight: 600; font-size: 15px">Ejecución empresarial</p>
+<ul class="l" style="font-size: 15px; color: #3A3A40">
+<li>Diagnóstico empresarial y consultoría estratégica</li>
+<li>Desarrollo comercial y estrategias de adquisición de clientes</li>
+<li>Estructuras de ventas y optimización de procesos comerciales</li>
+<li>Gestión de proyectos e implementación de estrategias de crecimiento</li>
+<li>Capacitación de equipos comerciales y partnerships estratégicos</li>
+<li>Procesos operativos, indicadores y experiencia del cliente</li>
+<li>Identificación de oportunidades de expansión</li>
+</ul>
+</div>
+<div style="border: 1px solid #E6E6E8; border-radius: 20px; padding: 36px">
+<h3 style="margin: 0 0 4px; font-size: 22px">Business Systems</h3>
+<p style="margin: 0 0 20px; color: #003FFD; font-weight: 600; font-size: 15px">Tecnología e infraestructura</p>
+<ul class="l" style="font-size: 15px; color: #3A3A40">
+<li>Implementación y personalización de CRM</li>
+<li>Automatización de procesos, reportes y atención al cliente</li>
+<li>Integración de IA y agentes para procesos empresariales</li>
+<li>Embudos de venta y sistemas de seguimiento comercial</li>
+<li>Dashboards, integraciones y sistemas de gestión interna</li>
+<li>Bases de conocimiento y herramientas digitales a medida</li>
+<li>Capacitación, soporte y mantenimiento de sistemas</li>
+</ul>
+</div>
+</div>
+<h3 class="serif" style="margin: 0 0 32px; font-size: clamp(28px,3vw,36px)">Metodología en seis etapas</h3>
+<ol style="list-style: none; margin: 0; padding: 0; display: grid; gap: 1px; background: #E6E6E8; border: 1px solid #E6E6E8; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))">
+<li style="background: #FFFFFF; padding: 28px"><p class="serif" style="margin: 0 0 8px; font-size: 40px; color: #003FFD; line-height: 1">1</p><p style="margin: 0 0 6px; font-weight: 700">Diagnóstico</p><p style="margin: 0; font-size: 15px; color: #55555C">Identificar problemas, necesidades, recursos y oportunidades.</p></li>
+<li style="background: #FFFFFF; padding: 28px"><p class="serif" style="margin: 0 0 8px; font-size: 40px; color: #003FFD; line-height: 1">2</p><p style="margin: 0 0 6px; font-weight: 700">Estrategia</p><p style="margin: 0; font-size: 15px; color: #55555C">Diseñar una solución personalizada con objetivos e indicadores.</p></li>
+<li style="background: #FFFFFF; padding: 28px"><p class="serif" style="margin: 0 0 8px; font-size: 40px; color: #003FFD; line-height: 1">3</p><p style="margin: 0 0 6px; font-weight: 700">Ejecución</p><p style="margin: 0; font-size: 15px; color: #55555C">Implementar y ejecutar directamente los procesos necesarios.</p></li>
+<li style="background: #FFFFFF; padding: 28px"><p class="serif" style="margin: 0 0 8px; font-size: 40px; color: #003FFD; line-height: 1">4</p><p style="margin: 0 0 6px; font-weight: 700">Sistematización</p><p style="margin: 0; font-size: 15px; color: #55555C">Convertir lo implementado en sistemas, automatizaciones e infraestructura.</p></li>
+<li style="background: #FFFFFF; padding: 28px"><p class="serif" style="margin: 0 0 8px; font-size: 40px; color: #003FFD; line-height: 1">5</p><p style="margin: 0 0 6px; font-weight: 700">Transferencia</p><p style="margin: 0; font-size: 15px; color: #55555C">Capacitar a tu equipo para operar y gestionar sus propios procesos.</p></li>
+<li style="background: #FFFFFF; padding: 28px"><p class="serif" style="margin: 0 0 8px; font-size: 40px; color: #003FFD; line-height: 1">6</p><p style="margin: 0 0 6px; font-weight: 700">Mantenimiento y evolución</p><p style="margin: 0; font-size: 15px; color: #55555C">Soporte, actualizaciones, nuevas funcionalidades y optimización continua.</p></li>
+</ol>
+</div>
+</section>
+
+<section id="arquitectos" style="background: #0A0A0B; color: #FFFFFF; padding: clamp(72px,9vw,128px) 0">
+<div class="wrap">
+<div class="cols2" style="align-items: start">
+<div>
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #8EA0FF">CONNECTA Arquitectos · Lista de espera</p>
+<h2 class="serif" style="margin: 0 0 24px; font-size: clamp(36px,4.4vw,56px); line-height: 1.08">Retiros empresariales para evolucionar tu valor</h2>
+<p style="margin: 0 0 20px; color: #D4D4D8">No son retiros motivacionales. Son espacios de trabajo intensivo donde te alejas de la operación diaria para analizar, desarrollar y transformar tu negocio, junto a un grupo reducido de empresarios.</p>
+<p style="margin: 0 0 32px; color: #D4D4D8">Formato en diseño: experiencias presenciales trimestrales o semestrales, con una duración propuesta de 3 a 5 días.</p>
+<a href="#contacto" style="background: #FFFFFF; color: #0A0A0B; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Quiero estar en la lista de espera</a>
+</div>
+<div style="display: grid; gap: 1px; background: #2A2A30; border: 1px solid #2A2A30; border-radius: 16px; overflow: hidden">
+<div style="background: #121214; padding: 22px 26px"><p style="margin: 0 0 4px; font-weight: 700">Identidad y visión</p><p style="margin: 0; font-size: 15px; color: #A9A9B0">Claridad personal, dirección empresarial y evolución del fundador.</p></div>
+<div style="background: #121214; padding: 22px 26px"><p style="margin: 0 0 4px; font-weight: 700">Liderazgo</p><p style="margin: 0; font-size: 15px; color: #A9A9B0">Decisiones, gestión de equipos, delegación y desarrollo organizacional.</p></div>
+<div style="background: #121214; padding: 22px 26px"><p style="margin: 0 0 4px; font-weight: 700">Negocio</p><p style="margin: 0; font-size: 15px; color: #A9A9B0">Modelo de negocio, rentabilidad, estructura comercial y crecimiento.</p></div>
+<div style="background: #121214; padding: 22px 26px"><p style="margin: 0 0 4px; font-weight: 700">Procesos</p><p style="margin: 0; font-size: 15px; color: #A9A9B0">Sistematización, eficiencia operativa, automatización y nuevas tecnologías.</p></div>
+<div style="background: #121214; padding: 22px 26px"><p style="margin: 0 0 4px; font-weight: 700">Expansión</p><p style="margin: 0; font-size: 15px; color: #A9A9B0">Partnerships, nuevos mercados, innovación y nuevas oportunidades.</p></div>
+</div>
+</div>
+<p style="margin: 64px 0 0; padding-top: 28px; border-top: 1px solid #2A2A30; font-size: 18px; color: #FFFFFF; max-width: 860px">Terminas la experiencia con mayor claridad, decisiones estratégicas tomadas, procesos definidos y un plan de ejecución para los siguientes 90 o 180 días.</p>
+</div>
+</section>
+
+<section style="padding: clamp(72px,9vw,128px) 0">
+<div class="wrap cols2" style="align-items: start">
+<div>
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Tecnología transversal</p>
+<h2 class="serif" style="margin: 0 0 20px; font-size: clamp(34px,4vw,48px)">La tecnología como multiplicador del potencial humano</h2>
+<p style="margin: 0; color: #3A3A40">La tecnología no es solo un servicio: atraviesa todo el ecosistema para reducir las barreras de entrada al emprendimiento y facilitar el crecimiento de las empresas.</p>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-content: start">
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">IA generativa</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Agentes de IA</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Automatización empresarial</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Desarrollo de software</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Sistemas de gestión</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Análisis de datos</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Plataformas educativas</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Infraestructura comercial digital</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Integraciones</span>
+<span style="border: 1px solid #C9C9CE; border-radius: 999px; padding: 10px 18px; font-size: 15px; font-weight: 500">Nuevos modelos de negocio digitales</span>
+</div>
+</div>
+
+<div class="wrap" style="margin-top: clamp(64px,8vw,104px)">
+<div style="border: 1px solid #E6E6E8; border-radius: 24px; padding: clamp(28px,4vw,56px); background: #F4F4F2">
+<span style="display: inline-block; background: #0A0A0B; color: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; margin-bottom: 20px">Próximamente</span>
+<h2 class="serif" style="margin: 0 0 16px; font-size: clamp(30px,3.6vw,42px)">Plataforma digital CONNECTA</h2>
+<p style="margin: 0 0 28px; max-width: 720px; color: #3A3A40">Estamos construyendo una plataforma que centralizará tu relación con CONNECTA y sus divisiones. Es una visión en desarrollo: estas son algunas de las funciones que contemplamos.</p>
+<div class="cols" style="gap: 12px; font-size: 15px">
+<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 16px 20px">Perfil personal y empresarial</p>
+<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 16px 20px">Diagnósticos y seguimiento de objetivos</p>
+<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 16px 20px">Programas educativos</p>
+<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 16px 20px">Dashboards y seguimiento de proyectos</p>
+<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 16px 20px">Asistentes de inteligencia artificial</p>
+<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 16px 20px">Comunidad y directorio de partners</p>
+<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 16px 20px">Reservación de mentorías y retiros</p>
+<p style="margin: 0; background: #FFFFFF; border-radius: 12px; padding: 16px 20px">Oportunidades de colaboración</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="fundador" style="background: #F4F4F2; padding: clamp(72px,9vw,128px) 0">
+<div class="wrap cols2" style="align-items: center">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 5; background: #DCDCE0; border-radius: 20px; display: flex; align-items: center; justify-content: center; color: #55555C; font-size: 15px">Foto de Antonio Durán</div>
+<div>
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">El fundador</p>
+<h2 class="serif" style="margin: 0 0 24px; font-size: clamp(34px,4vw,48px)">Antonio Durán</h2>
+<p style="margin: 0 0 20px; color: #3A3A40">Emprendedor con experiencia en desarrollo comercial, inversiones, ventas, relaciones estratégicas e identificación de oportunidades empresariales. Su filosofía: conectar personas, conocimiento, capital, recursos y oportunidades para generar valor.</p>
+<p style="margin: 0 0 28px; color: #3A3A40">CONNECTA institucionaliza esa filosofía y la convierte en una metodología, una estructura empresarial y un ecosistema que puede crecer más allá de su fundador.</p>
+<p class="ed" style="margin: 0; font-size: 26px; line-height: 1.3; border-left: 0; padding-top: 20px; border-top: 2px solid #003FFD">La marca personal representa la filosofía. CONNECTA, la estructura que la lleva a la práctica.</p>
+</div>
+</div>
+</section>
+
+<section id="contacto" style="padding: clamp(72px,9vw,128px) 0">
+<div class="wrap cols2" style="align-items: start">
+<div>
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #003FFD">Agenda tu diagnóstico</p>
+<h2 class="serif" style="margin: 0 0 24px; font-size: clamp(36px,4.4vw,56px); line-height: 1.08">Identificamos tu valor y lo convertimos en oportunidades</h2>
+<p style="margin: 0 0 36px; color: #3A3A40">Cuéntanos en qué etapa estás. En una sesión de diagnóstico revisamos tu situación y te proponemos la ruta y la división adecuadas.</p>
+<div style="display: grid; gap: 10px; font-size: 15px; color: #3A3A40">
+<p style="margin: 0"><strong style="color: #0A0A0B">Correo:</strong> [CORREO DE CONTACTO]</p>
+<p style="margin: 0"><strong style="color: #0A0A0B">WhatsApp:</strong> [NÚMERO DE WHATSAPP]</p>
+<p style="margin: 0"><strong style="color: #0A0A0B">Instagram:</strong> [@USUARIO]</p>
+<p style="margin: 0"><strong style="color: #0A0A0B">Ubicación:</strong> [CIUDAD]</p>
+</div>
+</div>
+<div style="border: 1px solid #E6E6E8; border-radius: 20px; padding: clamp(24px,3vw,40px); display: grid; gap: 18px; background: #F4F4F2">
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #003FFD">Diagnóstico CONNECTA</p>
+<p class="serif" style="margin: 0; font-size: clamp(26px,3vw,34px); line-height: 1.15">Una sesión para saber dónde estás y cuál es tu siguiente paso.</p>
+<ul class="l" style="color: #3A3A40"><li>Revisamos tu situación, recursos y objetivos</li><li>Identificamos tu oportunidad principal</li><li>Te proponemos la ruta y la división adecuadas</li></ul>
+<a href="diagnostico.html" style="justify-self: start; background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Ver cómo funciona el diagnóstico</a>
+</div>
+</div>
+</section>
+
+<footer style="background: #0A0A0B; color: #A9A9B0; padding: 56px 0 40px; font-size: 14px">
+<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end">
+<div>
+<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MTAgMTYwIiB3aWR0aD0iODEwIiBoZWlnaHQ9IjE2MCI+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzQxLDk4IEw3NDEsMTA1IEw3NDAsMTA2IEw3MzksMTA5IEw3MzgsMTEwIEw3MzcsMTEwIEw3MzUsMTEyIEw3MzQsMTEyIEw3MzMsMTEzIEw3MzEsMTEzIEw3MzAsMTE0IEw3MjgsMTE0IEw3MjcsMTEzIEw3MjQsMTEzIEw3MjAsMTA5IEw3MjAsMTA1IEw3MjEsMTA0IEw3MjEsMTAzIEw3MjMsMTAxIEw3MjQsMTAxIEw3MjcsOTkgTDczMiw5OSBMNzMzLDk4IEw3MzcsOTggTDczOCw5NyBMNzQwLDk3IFogTTM4MCw3OCBMMzkwLDc4IEwzOTUsODIgTDM5NSw4MyBMMzk3LDg1IEwzOTcsODcgTDM5OCw4OCBMMzk4LDEwMCBMMzk3LDEwMSBMMzk3LDEwMyBMMzk2LDEwNCBMMzk2LDEwNSBMMzkyLDEwOSBMMzkxLDEwOSBMMzkwLDExMCBMMzg4LDExMCBMMzg3LDExMSBMMzgyLDExMSBMMzgxLDExMCBMMzc5LDExMCBMMzc4LDEwOSBMMzc3LDEwOSBMMzc0LDEwNiBMMzc0LDEwNSBMMzcyLDEwMiBMMzcyLDEwMCBMMzcxLDk5IEwzNzEsODkgTDM3Miw4OCBMMzcyLDg2IEwzNzMsODUgTDM3Myw4NCBMMzc4LDc5IEwzNzksNzkgWiBNNTU5LDg2IEw1NjAsODUgTDU2MCw4MyBMNTY1LDc4IEw1NjYsNzggTDU2Nyw3NyBMNTY5LDc3IEw1NzAsNzYgTDU3NCw3NiBMNTc1LDc3IEw1NzcsNzcgTDU3OCw3OCBMNTc5LDc4IEw1ODMsODIgTDU4Myw4MyBMNTg0LDg0IEw1ODQsODcgTDU4Myw4OCBMNTYwLDg4IEw1NTksODcgWiBNNzEzLDY5IEw3MDksNzMgTDcwOSw3NCBMNzA3LDc3IEw3MDcsODAgTDcwNiw4MSBMNzA2LDgzIEw3MTYsODMgTDcxNyw4NCBMNzIxLDg0IEw3MjEsODIgTDcyMyw4MCBMNzIzLDc5IEw3MjQsNzggTDcyNSw3OCBMNzI4LDc2IEw3MzQsNzYgTDczNSw3NyBMNzM3LDc3IEw3NDAsODAgTDc0MCw4MSBMNzQxLDgyIEw3NDEsODUgTDczOSw4NyBMNzM4LDg3IEw3MzcsODggTDczMyw4OCBMNzMyLDg5IEw3MjQsODkgTDcyMyw5MCBMNzIwLDkwIEw3MTksOTEgTDcxNiw5MSBMNzE1LDkyIEw3MTQsOTIgTDcxMyw5MyBMNzEwLDk0IEw3MDYsOTggTDcwNiw5OSBMNzA1LDEwMCBMNzA1LDEwMiBMNzA0LDEwMyBMNzA0LDExMiBMNzA1LDExMyBMNzA1LDExNSBMNzA2LDExNiBMNzA2LDExNyBMNzExLDEyMiBMNzEyLDEyMiBMNzE1LDEyNCBMNzE4LDEyNCBMNzE5LDEyNSBMNzI3LDEyNSBMNzI4LDEyNCBMNzMxLDEyNCBMNzMyLDEyMyBMNzMzLDEyMyBMNzM0LDEyMiBMNzM3LDEyMSBMNzQxLDExNyBMNzQyLDExOCBMNzQyLDEyMiBMNzQzLDEyMyBMNzU4LDEyMyBMNzU4LDEyMCBMNzU3LDExOSBMNzU3LDgyIEw3NTYsODEgTDc1Niw3NyBMNzU1LDc2IEw3NTQsNzMgTDc0OCw2NyBMNzQ3LDY3IEw3NDYsNjYgTDc0NCw2NiBMNzQzLDY1IEw3NDEsNjUgTDc0MCw2NCBMNzI0LDY0IEw3MjMsNjUgTDcyMCw2NSBMNzE5LDY2IEw3MTYsNjcgTDcxNCw2OSBaIE01MjgsNjYgTDUyNyw2NiBMNTI2LDY1IEw1MjQsNjUgTDUyMyw2NCBMNTEwLDY0IEw1MDksNjUgTDUwNiw2NiBMNTA0LDY4IEw1MDMsNjggTDQ5OSw3MyBMNDk4LDcyIEw0OTgsNjUgTDQ4Miw2NSBMNDgyLDEyMyBMNDk4LDEyMyBMNDk4LDg5IEw0OTksODggTDQ5OSw4NiBMNTAwLDg1IEw1MDEsODIgTDUwNCw3OSBMNTA2LDc5IEw1MDcsNzggTDUxMyw3OCBMNTE0LDc5IEw1MTcsODAgTDUxOSw4MiBMNTE5LDgzIEw1MjAsODQgTDUyMCw4NiBMNTIxLDg3IEw1MjEsMTIzIEw1MzcsMTIzIEw1MzcsODAgTDUzNiw3OSBMNTM2LDc2IEw1MzUsNzUgTDUzNCw3MiBaIE00MjAsNjUgTDQyMCwxMjMgTDQzNiwxMjMgTDQzNiw4OSBMNDM3LDg4IEw0MzcsODUgTDQzOCw4NCBMNDM4LDgzIEw0NDIsNzkgTDQ0NCw3OSBMNDQ1LDc4IEw0NTEsNzggTDQ1Miw3OSBMNDU1LDgwIEw0NTcsODIgTDQ1Nyw4MyBMNDU4LDg0IEw0NTgsODYgTDQ1OSw4NyBMNDU5LDEyMyBMNDYxLDEyMyBMNDYyLDEyNCBMNDYzLDEyMyBMNDY0LDEyMyBMNDY1LDEyNCBMNDY4LDEyNCBMNDY5LDEyMyBMNDczLDEyMyBMNDc0LDEyNCBMNDc1LDEyNCBMNDc1LDgxIEw0NzQsODAgTDQ3NCw3NyBMNDczLDc2IEw0NzMsNzUgTDQ3Miw3NCBMNDcxLDcxIEw0NjcsNjcgTDQ2Niw2NyBMNDYxLDY0IEw0NDgsNjQgTDQ0Nyw2NSBMNDQ2LDY1IEw0NDUsNjYgTDQ0Miw2NyBMNDM3LDcyIEw0MzYsNzEgTDQzNiw2NSBaIE0zNzcsNjQgTDM3Niw2NSBMMzc0LDY1IEwzNzMsNjYgTDM3MSw2NiBMMzcwLDY3IEwzNjksNjcgTDM2Nyw2OSBMMzY2LDY5IEwzNjAsNzUgTDM2MCw3NiBMMzU5LDc3IEwzNTksNzggTDM1Niw4MyBMMzU2LDg2IEwzNTUsODcgTDM1NSwxMDIgTDM1NiwxMDMgTDM1NiwxMDUgTDM1NywxMDYgTDM1NywxMDggTDM1OCwxMDkgTDM1OSwxMTIgTDM2MSwxMTQgTDM2MSwxMTUgTDM2OCwxMjEgTDM2OSwxMjEgTDM3MiwxMjMgTDM3NCwxMjMgTDM3NSwxMjQgTDM3OSwxMjQgTDM4MCwxMjUgTDM5MCwxMjUgTDM5MSwxMjQgTDM5NCwxMjQgTDM5NSwxMjMgTDM5NywxMjMgTDM5OCwxMjIgTDQwMSwxMjEgTDQwMywxMTkgTDQwNCwxMTkgTDQwOSwxMTQgTDQwOSwxMTMgTDQxMSwxMTEgTDQxMSwxMTAgTDQxMywxMDcgTDQxMywxMDUgTDQxNCwxMDQgTDQxNCwxMDAgTDQxNSw5OSBMNDE1LDg5IEw0MTQsODggTDQxNCw4NCBMNDEzLDgzIEw0MTMsODIgTDQxMiw4MSBMNDEyLDc5IEw0MTEsNzggTDQxMSw3NyBMNDA5LDc1IEw0MDksNzQgTDQwNSw3MCBMNDA0LDcwIEw0MDIsNjggTDQwMSw2OCBMMzk2LDY1IEwzOTQsNjUgTDM5Myw2NCBaIE02MjYsNjQgTDYyNSw2NSBMNjIzLDY1IEw2MjIsNjYgTDYyMSw2NiBMNjIwLDY3IEw2MTcsNjggTDYxNSw3MCBMNjE0LDcwIEw2MTEsNzMgTDYxMSw3NCBMNjA5LDc2IEw2MDksNzcgTDYwNiw4MiBMNjA2LDg0IEw2MDUsODUgTDYwNSw4OSBMNjA0LDkwIEw2MDQsOTggTDYwNSw5OSBMNjA1LDEwNCBMNjA2LDEwNSBMNjA2LDEwNyBMNjA3LDEwOCBMNjA3LDExMCBMNjA5LDExMiBMNjA5LDExMyBMNjEyLDExNiBMNjEyLDExNyBMNjEzLDExOCBMNjE0LDExOCBMNjE2LDEyMCBMNjE3LDEyMCBMNjE5LDEyMiBMNjIxLDEyMiBMNjI0LDEyNCBMNjI3LDEyNCBMNjI4LDEyNSBMNjM5LDEyNSBMNjQwLDEyNCBMNjQ0LDEyNCBMNjQ1LDEyMyBMNjQ2LDEyMyBMNjQ3LDEyMiBMNjQ5LDEyMiBMNjUxLDEyMCBMNjUyLDEyMCBMNjU4LDExNCBMNjU4LDExMyBMNjYwLDExMCBMNjYwLDEwOCBMNjYxLDEwNyBMNjYxLDEwNCBMNjU4LDEwNCBMNjU3LDEwMyBMNjUwLDEwMyBMNjQ5LDEwMiBMNjQ2LDEwMiBMNjQ2LDEwMyBMNjQ1LDEwNCBMNjQ0LDEwNyBMNjQyLDEwOSBMNjQxLDEwOSBMNjQwLDExMCBMNjM4LDExMCBMNjM3LDExMSBMNjMxLDExMSBMNjMwLDExMCBMNjI4LDExMCBMNjIzLDEwNSBMNjIzLDEwNCBMNjIxLDEwMSBMNjIxLDg4IEw2MjIsODcgTDYyMiw4NSBMNjI2LDgwIEw2MjcsODAgTDYzMCw3OCBMNjM5LDc4IEw2NDAsNzkgTDY0MSw3OSBMNjQ1LDgzIEw2NDYsODYgTDY1Myw4NiBMNjU0LDg1IEw2NjAsODUgTDY2MSw4NCBMNjYxLDgzIEw2NjAsODIgTDY2MCw3OSBMNjU5LDc4IEw2NTgsNzUgTDY1MSw2OCBMNjUwLDY4IEw2NDUsNjUgTDY0Myw2NSBMNjQyLDY0IEw2MzYsNjQgTDYzNSw2MyBMNjMzLDYzIEw2MzIsNjQgWiBNNTY0LDY0IEw1NjMsNjUgTDU2MSw2NSBMNTYwLDY2IEw1NTksNjYgTDU1OCw2NyBMNTU1LDY4IEw1NTIsNzEgTDU1MSw3MSBMNTUwLDcyIEw1NTAsNzMgTDU0Nyw3NiBMNTQ3LDc3IEw1NDQsODIgTDU0NCw4NSBMNTQzLDg2IEw1NDMsOTAgTDU0Miw5MSBMNTQyLDk3IEw1NDMsOTggTDU0MywxMDMgTDU0NCwxMDQgTDU0NCwxMDYgTDU0NSwxMDcgTDU0NSwxMDkgTDU0NiwxMTAgTDU0NiwxMTEgTDU0OCwxMTMgTDU0OCwxMTQgTDU1NCwxMjAgTDU1NSwxMjAgTDU2MCwxMjMgTDU2MiwxMjMgTDU2MywxMjQgTDU2NiwxMjQgTDU2NywxMjUgTDU3NywxMjUgTDU3OCwxMjQgTDU4MiwxMjQgTDU4MywxMjMgTDU4NSwxMjMgTDU4NiwxMjIgTDU4NywxMjIgTDU4OCwxMjEgTDU5MSwxMjAgTDU5NiwxMTUgTDU5NiwxMTQgTDU5NywxMTMgTDU5NywxMTIgTDU5OCwxMTEgTDU5OSwxMDggTDU5NywxMDggTDU5NiwxMDcgTDU5MiwxMDcgTDU5MSwxMDYgTDU4NywxMDYgTDU4NiwxMDUgTDU4NSwxMDUgTDU3OSwxMTEgTDU3NywxMTEgTDU3NiwxMTIgTDU2OSwxMTIgTDU2OCwxMTEgTDU2NSwxMTAgTDU2MSwxMDYgTDU2MSwxMDUgTDU2MCwxMDQgTDU2MCwxMDIgTDU1OSwxMDEgTDU1OSw5OSBMNTYwLDk4IEw2MDAsOTggTDYwMCw4NyBMNTk5LDg2IEw1OTksODMgTDU5OCw4MiBMNTk4LDgwIEw1OTcsNzkgTDU5Nyw3OCBMNTk2LDc3IEw1OTUsNzQgTDU4OSw2OCBMNTg4LDY4IEw1ODYsNjYgTDU4NCw2NiBMNTgzLDY1IEw1ODEsNjUgTDU4MCw2NCBMNTczLDY0IEw1NzIsNjMgTDU3MSw2MyBMNTcwLDY0IFogTTMxNiw2NCBMMzE1LDY1IEwzMTMsNjUgTDMxMiw2NiBMMzEwLDY2IEwzMDksNjcgTDMwOCw2NyBMMzA2LDY5IEwzMDUsNjkgTDMwMCw3NCBMMzAwLDc1IEwyOTgsNzcgTDI5OCw3OCBMMjk2LDgxIEwyOTYsODMgTDI5NSw4NCBMMjk1LDg2IEwyOTQsODcgTDI5NCwxMDEgTDI5NSwxMDIgTDI5NSwxMDUgTDI5NiwxMDYgTDI5NiwxMDggTDI5NywxMDkgTDI5NywxMTAgTDI5OSwxMTIgTDI5OSwxMTMgTDMwMSwxMTUgTDMwMSwxMTYgTDMwMywxMTggTDMwNCwxMTggTDMwNiwxMjAgTDMwNywxMjAgTDMwOSwxMjIgTDMxMCwxMjIgTDMxMSwxMjMgTDMxMywxMjMgTDMxNCwxMjQgTDMxNywxMjQgTDMxOCwxMjUgTDMzMCwxMjUgTDMzMSwxMjQgTDMzNCwxMjQgTDMzNSwxMjMgTDMzNywxMjMgTDMzOCwxMjIgTDMzOSwxMjIgTDM0MSwxMjAgTDM0MiwxMjAgTDM0OCwxMTQgTDM0OCwxMTMgTDM1MCwxMTAgTDM1MCwxMDggTDM1MSwxMDcgTDM1MSwxMDQgTDM0NiwxMDQgTDM0NSwxMDMgTDMzOSwxMDMgTDMzOCwxMDIgTDMzNiwxMDIgTDMzNSwxMDUgTDMzMCwxMTAgTDMyOCwxMTAgTDMyNywxMTEgTDMyMSwxMTEgTDMyMCwxMTAgTDMxOCwxMTAgTDMxMiwxMDQgTDMxMiwxMDMgTDMxMSwxMDIgTDMxMSw5OSBMMzEwLDk4IEwzMTAsOTAgTDMxMSw4OSBMMzExLDg3IEwzMTIsODYgTDMxMyw4MyBMMzE3LDc5IEwzMTgsNzkgTDMxOSw3OCBMMzI4LDc4IEwzMzMsODEgTDMzMyw4MiBMMzM1LDg0IEwzMzUsODYgTDM0NCw4NiBMMzQ1LDg1IEwzNTEsODUgTDM1MSw4MiBMMzUwLDgxIEwzNTAsNzkgTDM0OSw3OCBMMzQ4LDc1IEwzNDYsNzMgTDM0Niw3MiBMMzQ0LDcwIEwzNDMsNzAgTDM0MCw2NyBMMzM5LDY3IEwzMzgsNjYgTDMzNiw2NiBMMzM1LDY1IEwzMzMsNjUgTDMzMiw2NCBMMzI3LDY0IEwzMjYsNjMgTDMyMyw2MyBMMzIyLDY0IFogTTY3Miw0NiBMNjcyLDY0IEw2NzEsNjUgTDY2Myw2NSBMNjYzLDc4IEw2NzEsNzggTDY3Miw3OSBMNjcyLDExMSBMNjczLDExMiBMNjczLDExNSBMNjc0LDExNiBMNjc1LDExOSBMNjc3LDEyMSBMNjc4LDEyMSBMNjgxLDEyMyBMNjgzLDEyMyBMNjg0LDEyNCBMNjk4LDEyNCBMNjk5LDEyMyBMNzAwLDEyMyBMNzAwLDExMCBMNjk5LDExMCBMNjk4LDExMSBMNjkzLDExMSBMNjkyLDExMCBMNjkxLDExMCBMNjg5LDEwOCBMNjg5LDEwNyBMNjg4LDEwNiBMNjg4LDc5IEw2ODksNzggTDcwMCw3OCBMNzAwLDY1IEw2ODksNjUgTDY4OCw2NCBMNjg4LDQ2IFogTTIyMSwxNiBMMjIxLDE0NyBMMjIyLDE0NyBMMjIyLDE2IFogTTkyLDE0IEw4MywxNCBMODIsMTMgTDgxLDEzIEw4MCwxNCBMNzAsMTQgTDY5LDE1IEw2NSwxNSBMNjQsMTYgTDYxLDE2IEw2MCwxNyBMNTgsMTcgTDU1LDE5IEw1MywxOSBMNTIsMjAgTDUxLDIwIEw1MCwyMSBMNDcsMjIgTDQ1LDI0IEw0MiwyNSBMMzksMjggTDM4LDI4IEwyOSwzNyBMMjksMzggTDI2LDQxIEwyNiw0MiBMMjQsNDQgTDIzLDQ3IEwyMSw0OSBMMjEsNTAgTDIwLDUxIEwyMCw1MyBMMTgsNTYgTDE4LDU4IEwxNyw1OSBMMTcsNjEgTDE2LDYyIEwxNiw2NCBMMTUsNjUgTDE1LDcwIEwxNCw3MSBMMTQsOTAgTDE1LDkxIEwxNSw5NSBMMTYsOTYgTDE2LDk5IEwxNywxMDAgTDE3LDEwMiBMMTgsMTAzIEwxOCwxMDUgTDE5LDEwNiBMMTksMTA3IEwyMCwxMDggTDIwLDEwOSBMMjEsMTEwIEwyMSwxMTEgTDIyLDExMiBMMjMsMTE1IEwyNSwxMTcgTDI1LDExOCBMMjgsMTIxIEwyOCwxMjIgTDM5LDEzMyBMNDAsMTMzIEw0MiwxMzUgTDQzLDEzNSBMNDUsMTM3IEw0NiwxMzcgTDQ4LDEzOSBMNDksMTM5IEw1MiwxNDEgTDU0LDE0MSBMNTUsMTQyIEw1NiwxNDIgTDU3LDE0MyBMNTksMTQzIEw2MCwxNDQgTDYzLDE0NCBMNjQsMTQ1IEw2OCwxNDUgTDY5LDE0NiBMODIsMTQ2IEw4MiwxMjQgTDcyLDEyNCBMNzEsMTIzIEw2OCwxMjMgTDY3LDEyMiBMNjUsMTIyIEw2NCwxMjEgTDYyLDEyMSBMNjEsMTIwIEw1OCwxMTkgTDU2LDExNyBMNTUsMTE3IEw0NiwxMDkgTDQ2LDEwOCBMNDIsMTAzIEw0MiwxMDIgTDQxLDEwMSBMNDEsMTAwIEwzOCw5NSBMMzgsOTMgTDM3LDkyIEwzNyw4OSBMMzYsODggTDM2LDczIEwzNyw3MiBMMzcsNjggTDM4LDY3IEwzOCw2NSBMMzksNjQgTDM5LDYzIEw0MCw2MiBMNDAsNjEgTDQxLDYwIEw0Miw1NyBMNDQsNTUgTDQ0LDU0IEw1NCw0NCBMNTUsNDQgTDU3LDQyIEw1OCw0MiBMNTksNDEgTDYwLDQxIEw2NSwzOCBMNjcsMzggTDY4LDM3IEw3MSwzNyBMNzIsMzYgTDg5LDM2IEw5MCwzNyBMOTMsMzcgTDk2LDM5IEw5OCwzOSBMOTksNDAgTDEwMiw0MSBMMTA0LDQzIEwxMDUsNDMgTDEwNyw0NSBMMTA4LDQ1IEwxMTYsNTMgTDExNiw1NCBMMTE4LDU2IEwxMTgsNTcgTDExOSw1OCBMMTE5LDU5IEwxMjIsNjQgTDEyMiw2NiBMMTIzLDY3IEwxMjMsNzAgTDEyNCw3MSBMMTQ1LDcxIEwxNDUsNjUgTDE0NCw2NCBMMTQ0LDYxIEwxNDMsNjAgTDE0Myw1OCBMMTQyLDU3IEwxNDIsNTUgTDE0MCw1MiBMMTQwLDUwIEwxMzksNDkgTDEzOSw0OCBMMTM3LDQ2IEwxMzYsNDMgTDEzNCw0MSBMMTM0LDQwIEwxMzEsMzcgTDEzMSwzNiBMMTI0LDI5IEwxMjMsMjkgTDExOSwyNSBMMTE4LDI1IEwxMTYsMjMgTDExNSwyMyBMMTE0LDIyIEwxMTMsMjIgTDExMiwyMSBMMTExLDIxIEwxMDYsMTggTDEwNCwxOCBMMTAzLDE3IEwxMDEsMTcgTDEwMCwxNiBMOTgsMTYgTDk3LDE1IEw5MywxNSBaIi8+PHBhdGggZmlsbD0iIzAwM0ZGRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTI3LDExMiBMMTI2LDExMyBMMTI0LDExMyBMMTIzLDExNCBMMTIwLDExNSBMMTE3LDExOCBMMTE3LDExOSBMMTE1LDEyMSBMMTE1LDEyMiBMMTE0LDEyMyBMMTE0LDEyNSBMMTEzLDEyNiBMMTEzLDEzNCBMMTE0LDEzNSBMMTE0LDEzNyBMMTE1LDEzOCBMMTE1LDEzOSBMMTIxLDE0NSBMMTIyLDE0NSBMMTIzLDE0NiBMMTI1LDE0NiBMMTI2LDE0NyBMMTM0LDE0NyBMMTM1LDE0NiBMMTM3LDE0NiBMMTM4LDE0NSBMMTM5LDE0NSBMMTQ1LDEzOSBMMTQ1LDEzOCBMMTQ3LDEzNSBMMTQ3LDEyNCBMMTQ2LDEyMyBMMTQ2LDEyMSBMMTQzLDExOCBMMTQzLDExNyBMMTQyLDExNiBMMTQxLDExNiBMMTM5LDExNCBMMTM4LDExNCBMMTM3LDExMyBMMTM1LDExMyBMMTM0LDExMiBaIE03NzcsMTAwIEw3NzYsMTAxIEw3NzMsMTAyIEw3NzEsMTA0IEw3NzEsMTA1IEw3NjksMTA4IEw3NjksMTE2IEw3NzAsMTE3IEw3NzEsMTIwIEw3NzYsMTI0IEw3NzksMTI0IEw3ODAsMTI1IEw3ODMsMTI1IEw3ODQsMTI0IEw3ODYsMTI0IEw3ODcsMTIzIEw3OTAsMTIyIEw3OTIsMTIwIEw3OTIsMTE5IEw3OTQsMTE2IEw3OTQsMTA4IEw3OTMsMTA3IEw3OTMsMTA2IEw3OTEsMTA0IEw3OTEsMTAzIEw3OTAsMTAzIEw3ODgsMTAxIEw3ODcsMTAxIEw3ODYsMTAwIFoiLz48L3N2Zz4=" alt="connecta." style="height: 36px; width: auto; display: block; margin-bottom: 16px">
+<p style="margin: 0">Conecta con tu valor. Crea oportunidades.</p>
+</div>
+<p style="margin: 0">Creadores · Comunicación · Business · Arquitectos</p>
+<p style="margin: 0">© 2026 CONNECTA</p>
+</div>
+</footer>
+
+</div>
+
+</body>
+</html>
