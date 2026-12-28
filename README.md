@@ -4,6 +4,13 @@ Landing page de CONNECTA: sistema de claridad y dirección para convertir conoci
 
 Sitio estático (HTML + CSS + JS, sin dependencias ni paso de build) — se puede abrir directamente o servir con cualquier hosting estático (GitHub Pages, Netlify, Vercel, etc.).
 
+## Sitio nuevo (dic 2026)
+
+Páginas públicas: `index.html` (portada), `diagnostico.html` (diagnóstico interactivo), `divisiones.html` y `antonio.html`.
+Estilos en `css/site.css`; escenas 3D en `js/scenes.js` (Three.js r128 desde cdnjs), animaciones en `js/site.js` (GSAP 3.12.5) y el diagnóstico en `js/diagnostico.js`.
+En `js/diagnostico.js` faltan tres enlaces: `ENDPOINT` (a dónde llegan las respuestas), `LINK_LLAMADA` (calendario) y `LINK_REPORTE` (pago del reporte).
+`login.html`, `signup.html` y `dashboard.html` siguen igual.
+
 ## Estructura
 
 ```

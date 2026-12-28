@@ -2,424 +2,167 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Diagnóstico CONNECTA</title>
-
+<meta name="claude:search" content="Diagnóstico interactivo de CONNECTA: preguntas cortas sobre un negocio, una por pantalla, con botones, regla deslizable para números y una red 3D de cinco áreas que se enciende con cada respuesta. Al final muestra una lectura con los dos frenos principales y la división recomendada. Parecido a un cuestionario o quiz de evaluación de negocio.">
+<meta name="theme-color" content="#05060a">
+<link rel="icon" href="assets/icon-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter+Tight:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Sora:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
-body{margin:0;background:#fff}
-html{scroll-behavior:smooth}
-*{box-sizing:border-box}
-a{color:#003FFD}a:hover{color:#0032C9}
-.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
-.serif{font-family:'Neue Montreal','Inter Tight',system-ui,sans-serif;font-weight:700;letter-spacing:-0.025em}
-.ed{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:0}
-.cols{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-.cols2{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
-ul.l{margin:0;padding-left:18px;display:grid;gap:6px}
-input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;border-radius:10px;background:#fff;color:#0A0A0B;width:100%}
-</style>
+  body { min-height: 100svh; }
+  .dx-scene { position: fixed; inset: 0; z-index: 0; }
+  .dx-scene canvas { width: 100%; height: 100%; }
+  .dx-scene .poster { position: absolute; inset: 0; }
+  .dx-labels { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  .dx-labels span { position: absolute; transform: translate(-50%, 18px); font-size: 13px; color: var(--ink-2); white-space: nowrap; opacity: 0; transition: opacity var(--t-slow) var(--ease), color var(--t-std) var(--ease); }
+  .dx-labels span.on { opacity: 1; }
+  .dx-labels span.weak { color: var(--warn); }
 
+  .dx { position: relative; z-index: 2; min-height: 100svh; display: grid; place-items: center; padding: 24px; }
+  .dx__panel {
+    position: relative; width: min(100%, 460px); height: min(860px, calc(100svh - 48px));
+    border-radius: 40px; overflow: hidden; display: flex; flex-direction: column;
+    background: linear-gradient(180deg, rgba(10,12,20,.55), rgba(5,6,10,.82));
+    box-shadow: 0 0 0 1px rgba(255,255,255,.07) inset, 0 40px 120px -30px rgba(0,0,0,.9);
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  @media (min-width: 900px) { .dx { place-items: center end; padding-right: max(5vw, 32px); } }
+  @media (max-width: 620px) {
+    .dx { padding: 0; }
+    .dx__panel { width: 100%; height: 100svh; border-radius: 0; background: linear-gradient(180deg, rgba(5,6,10,.25) 0%, rgba(5,6,10,0) 35%, rgba(5,6,10,.7) 62%, rgba(5,6,10,.95) 100%); backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none;
+      padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+  }
+  .dx__bar { padding: 18px 22px 0; }
+  .dx__progress { height: 2px; border-radius: 2px; background: rgba(255,255,255,.12); overflow: hidden; }
+  .dx__progress i { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); transition: transform var(--t-slow) var(--ease-out); }
+  .dx__top { display: flex; align-items: center; gap: 8px; height: 52px; }
+  .dx__top img { height: 18px; width: auto; }
+  .icon-btn { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; border: 0; background: transparent; color: var(--ink); cursor: pointer; transition: transform var(--t-fast) var(--ease-out), background-color var(--t-std) var(--ease); }
+  .icon-btn:hover { background: rgba(255,255,255,.07); }
+  .icon-btn:active { transform: scale(.92); }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .icon-btn[hidden] { display: none; }
+  .dx__voice { margin-left: auto; }
+  .dx__voice[aria-pressed=false] .on, .dx__voice[aria-pressed=true] .off { display: none; }
+
+  .dx__stage { position: relative; flex: 1; }
+  .scr { position: absolute; inset: 0; display: flex; flex-direction: column; padding: 8px 24px 24px; }
+  .scr h1, .scr h2 { font-size: clamp(30px, 8vw, 38px); line-height: 1.08; letter-spacing: -.03em; }
+  .scr h1 .soft, .scr h2 .soft { color: var(--ink-3); }
+  .scr .hint { margin-top: 12px; color: var(--ink-2); font-size: 15px; }
+  .scr__foot { margin-top: auto; display: grid; gap: 10px; }
+  .scr__note { text-align: center; color: var(--ink-3); font-size: 14px; line-height: 1.5; }
+  .btn--block { width: 100%; --h: 56px; font-size: 17px; }
+
+  .chips { display: grid; gap: 9px; }
+  .chips--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chip {
+    min-height: 50px; padding: 12px 18px; border-radius: 26px; border: 0; cursor: pointer;
+    font: 500 15.5px/1.25 var(--font-body); color: var(--ink); text-align: center;
+    background: rgba(18,21,33,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.1);
+    transition: transform var(--t-fast) var(--ease-out), background-color var(--t-std) var(--ease), color var(--t-std) var(--ease), box-shadow var(--t-std) var(--ease), opacity var(--t-std) var(--ease);
+  }
+  .chip:hover { background: rgba(30,35,54,.9); }
+  .chip:active { transform: scale(.97); }
+  .chip[aria-pressed=true] { background: var(--blue-ice); color: #070a1c; box-shadow: 0 0 0 1px var(--blue-ice), 0 0 34px rgba(143,160,255,.55); }
+  .chips.is-picked .chip[aria-pressed=false] { opacity: .45; }
+  .chips--grid .chip { font-size: 14.5px; padding: 10px 12px; }
+
+  /* Regla con imán: un scroller nativo con snap a cada marca */
+  .dial { position: relative; margin: 0 -24px; }
+  .dial__val { text-align: center; font: 600 clamp(46px, 13vw, 64px)/1 var(--font-display); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+  .dial__val small { font-size: .42em; color: var(--ink-2); letter-spacing: 0; margin-left: 6px; }
+  .dial__rail { margin-top: 18px; display: flex; align-items: flex-end; height: 46px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; cursor: grab;
+    -webkit-mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); mask: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent); }
+  .dial__rail::-webkit-scrollbar { display: none; }
+  .dial__rail::before, .dial__rail::after { content: ""; flex: 0 0 calc(50% - 6px); }
+  .dial__rail i { flex: 0 0 12px; height: 14px; scroll-snap-align: center; position: relative; }
+  .dial__rail i::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 1px; height: 100%; background: rgba(255,255,255,.28); }
+  .dial__rail i.mj { height: 28px; } .dial__rail i.mj::after { background: rgba(255,255,255,.7); width: 1.5px; }
+  .dial__needle { position: absolute; left: 50%; bottom: 0; width: 3px; height: 42px; margin-left: -1.5px; border-radius: 2px; background: var(--blue-glow); box-shadow: 0 0 16px var(--blue-hi); pointer-events: none; }
+  .dial__fb { margin-top: 14px; text-align: center; color: var(--ink-2); font-size: 15px; min-height: 1.5em; transition: color var(--t-std) var(--ease); }
+  .dial__fb.ask { color: var(--blue-glow); }
+  .dial:focus-visible { outline: none; }
+  .dial:focus-visible .dial__needle { box-shadow: 0 0 0 3px rgba(143,160,255,.5), 0 0 16px var(--blue-hi); }
+
+  .field { position: relative; }
+  .field input, .field textarea {
+    width: 100%; border: 0; border-radius: 28px; padding: 16px 22px; font: 500 16px/1.4 var(--font-body); color: var(--ink);
+    background: rgba(18,21,33,.9); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12); transition: box-shadow var(--t-std) var(--ease);
+  }
+  .field textarea { min-height: 120px; resize: none; border-radius: 22px; }
+  .field input:focus, .field textarea:focus { outline: none; box-shadow: inset 0 0 0 1.5px var(--blue-glow), 0 0 30px rgba(91,115,255,.25); }
+  .field.is-err input { box-shadow: inset 0 0 0 1.5px var(--warn); }
+  .field .err { display: block; margin: 6px 4px 0 18px; font-size: 13px; color: var(--warn); min-height: 1.2em; }
+  .field--go input { padding-right: 64px; }
+  .field--go .go { position: absolute; right: 6px; top: 6px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--ink); color: #07080d; display: grid; place-items: center; cursor: pointer; transition: transform var(--t-fast) var(--ease-out); }
+  .field--go .go:active { transform: scale(.92); }
+  .field--go .go svg { width: 18px; height: 18px; transform: translateX(1px); }
+  .stack { display: grid; gap: 4px; margin-top: 22px; }
+  .check { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--ink-2); line-height: 1.45; cursor: pointer; margin-top: 4px; }
+  .check input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--blue-hi); flex: none; }
+  .link-btn { background: none; border: 0; color: var(--ink-2); font: 500 15px var(--font-body); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; padding: 10px; justify-self: center; }
+
+  .spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid rgba(7,8,13,.25); border-top-color: #07080d; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(1turn); } }
+  .loading-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .loading-list li { display: flex; gap: 12px; align-items: center; color: var(--ink-3); transition: color var(--t-std) var(--ease); }
+  .loading-list li::before { content: ""; width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.25); flex: none; transition: background-color var(--t-std) var(--ease), box-shadow var(--t-std) var(--ease); }
+  .loading-list li.ok { color: var(--ink); }
+  .loading-list li.ok::before { background: var(--blue-glow); box-shadow: 0 0 14px var(--blue-hi); }
+
+  .res { min-height: 0; overflow-y: auto; -webkit-mask: linear-gradient(180deg, #000 85%, transparent); mask: linear-gradient(180deg, #000 85%, transparent); padding-bottom: 60px; }
+  .res__rows { margin-top: 22px; display: grid; gap: 12px; }
+  .res__row { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 12px; align-items: center; font-size: 14.5px; }
+  .res__bar { height: 6px; border-radius: 3px; background: rgba(255,255,255,.08); overflow: hidden; }
+  .res__bar i { display: block; height: 100%; width: 100%; transform-origin: 0 50%; transform: scaleX(0); border-radius: 3px; background: linear-gradient(90deg, var(--blue), var(--blue-glow)); transition: transform 1.2s var(--ease-out); }
+  .res__row.weak .res__bar i { background: linear-gradient(90deg, #a5463c, var(--warn)); }
+  .res__row b { font-weight: 500; color: var(--ink-3); font-size: 13px; }
+  .res__row.weak b { color: var(--warn); }
+  .res__div { margin-top: 26px; padding: 20px; border-radius: 22px; background: rgba(43,68,211,.16); box-shadow: inset 0 0 0 1px rgba(143,160,255,.25); }
+  .res__div span { font-size: 13px; color: var(--blue-glow); }
+  .res__div h3 { margin-top: 4px; font-size: 22px; }
+  .res__div p { margin-top: 8px; color: var(--ink-2); font-size: 15px; }
+  .res__acts { margin-top: 22px; display: grid; gap: 10px; }
+  .res__todo { font-size: 13px; color: var(--ink-3); text-align: center; margin-top: 4px; }
+  .res p.lead2 { margin-top: 14px; color: var(--ink-2); font-size: 15.5px; }
+
+  .shake { animation: shake .4s var(--ease); }
+  @keyframes shake { 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+  .split .w { display: inline-block; }
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div style="font-family: Manrope, system-ui, sans-serif; color: #0A0A0B; background: #FFFFFF; line-height: 1.55; font-size: 17px">
-<header style="position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,0.94); border-bottom: 1px solid #E6E6E8; backdrop-filter: blur(8px)">
-<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 16px; padding-bottom: 16px">
-<a href="index.html" aria-label="CONNECTA, inicio" style="display: inline-flex; align-items: center; min-height: 44px"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MTAgMTYwIiB3aWR0aD0iODEwIiBoZWlnaHQ9IjE2MCI+PHBhdGggZmlsbD0iIzAwMDAwMCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzQxLDk4IEw3NDEsMTA1IEw3NDAsMTA2IEw3MzksMTA5IEw3MzgsMTEwIEw3MzcsMTEwIEw3MzUsMTEyIEw3MzQsMTEyIEw3MzMsMTEzIEw3MzEsMTEzIEw3MzAsMTE0IEw3MjgsMTE0IEw3MjcsMTEzIEw3MjQsMTEzIEw3MjAsMTA5IEw3MjAsMTA1IEw3MjEsMTA0IEw3MjEsMTAzIEw3MjMsMTAxIEw3MjQsMTAxIEw3MjcsOTkgTDczMiw5OSBMNzMzLDk4IEw3MzcsOTggTDczOCw5NyBMNzQwLDk3IFogTTM4MCw3OCBMMzkwLDc4IEwzOTUsODIgTDM5NSw4MyBMMzk3LDg1IEwzOTcsODcgTDM5OCw4OCBMMzk4LDEwMCBMMzk3LDEwMSBMMzk3LDEwMyBMMzk2LDEwNCBMMzk2LDEwNSBMMzkyLDEwOSBMMzkxLDEwOSBMMzkwLDExMCBMMzg4LDExMCBMMzg3LDExMSBMMzgyLDExMSBMMzgxLDExMCBMMzc5LDExMCBMMzc4LDEwOSBMMzc3LDEwOSBMMzc0LDEwNiBMMzc0LDEwNSBMMzcyLDEwMiBMMzcyLDEwMCBMMzcxLDk5IEwzNzEsODkgTDM3Miw4OCBMMzcyLDg2IEwzNzMsODUgTDM3Myw4NCBMMzc4LDc5IEwzNzksNzkgWiBNNTU5LDg2IEw1NjAsODUgTDU2MCw4MyBMNTY1LDc4IEw1NjYsNzggTDU2Nyw3NyBMNTY5LDc3IEw1NzAsNzYgTDU3NCw3NiBMNTc1LDc3IEw1NzcsNzcgTDU3OCw3OCBMNTc5LDc4IEw1ODMsODIgTDU4Myw4MyBMNTg0LDg0IEw1ODQsODcgTDU4Myw4OCBMNTYwLDg4IEw1NTksODcgWiBNNzEzLDY5IEw3MDksNzMgTDcwOSw3NCBMNzA3LDc3IEw3MDcsODAgTDcwNiw4MSBMNzA2LDgzIEw3MTYsODMgTDcxNyw4NCBMNzIxLDg0IEw3MjEsODIgTDcyMyw4MCBMNzIzLDc5IEw3MjQsNzggTDcyNSw3OCBMNzI4LDc2IEw3MzQsNzYgTDczNSw3NyBMNzM3LDc3IEw3NDAsODAgTDc0MCw4MSBMNzQxLDgyIEw3NDEsODUgTDczOSw4NyBMNzM4LDg3IEw3MzcsODggTDczMyw4OCBMNzMyLDg5IEw3MjQsODkgTDcyMyw5MCBMNzIwLDkwIEw3MTksOTEgTDcxNiw5MSBMNzE1LDkyIEw3MTQsOTIgTDcxMyw5MyBMNzEwLDk0IEw3MDYsOTggTDcwNiw5OSBMNzA1LDEwMCBMNzA1LDEwMiBMNzA0LDEwMyBMNzA0LDExMiBMNzA1LDExMyBMNzA1LDExNSBMNzA2LDExNiBMNzA2LDExNyBMNzExLDEyMiBMNzEyLDEyMiBMNzE1LDEyNCBMNzE4LDEyNCBMNzE5LDEyNSBMNzI3LDEyNSBMNzI4LDEyNCBMNzMxLDEyNCBMNzMyLDEyMyBMNzMzLDEyMyBMNzM0LDEyMiBMNzM3LDEyMSBMNzQxLDExNyBMNzQyLDExOCBMNzQyLDEyMiBMNzQzLDEyMyBMNzU4LDEyMyBMNzU4LDEyMCBMNzU3LDExOSBMNzU3LDgyIEw3NTYsODEgTDc1Niw3NyBMNzU1LDc2IEw3NTQsNzMgTDc0OCw2NyBMNzQ3LDY3IEw3NDYsNjYgTDc0NCw2NiBMNzQzLDY1IEw3NDEsNjUgTDc0MCw2NCBMNzI0LDY0IEw3MjMsNjUgTDcyMCw2NSBMNzE5LDY2IEw3MTYsNjcgTDcxNCw2OSBaIE01MjgsNjYgTDUyNyw2NiBMNTI2LDY1IEw1MjQsNjUgTDUyMyw2NCBMNTEwLDY0IEw1MDksNjUgTDUwNiw2NiBMNTA0LDY4IEw1MDMsNjggTDQ5OSw3MyBMNDk4LDcyIEw0OTgsNjUgTDQ4Miw2NSBMNDgyLDEyMyBMNDk4LDEyMyBMNDk4LDg5IEw0OTksODggTDQ5OSw4NiBMNTAwLDg1IEw1MDEsODIgTDUwNCw3OSBMNTA2LDc5IEw1MDcsNzggTDUxMyw3OCBMNTE0LDc5IEw1MTcsODAgTDUxOSw4MiBMNTE5LDgzIEw1MjAsODQgTDUyMCw4NiBMNTIxLDg3IEw1MjEsMTIzIEw1MzcsMTIzIEw1MzcsODAgTDUzNiw3OSBMNTM2LDc2IEw1MzUsNzUgTDUzNCw3MiBaIE00MjAsNjUgTDQyMCwxMjMgTDQzNiwxMjMgTDQzNiw4OSBMNDM3LDg4IEw0MzcsODUgTDQzOCw4NCBMNDM4LDgzIEw0NDIsNzkgTDQ0NCw3OSBMNDQ1LDc4IEw0NTEsNzggTDQ1Miw3OSBMNDU1LDgwIEw0NTcsODIgTDQ1Nyw4MyBMNDU4LDg0IEw0NTgsODYgTDQ1OSw4NyBMNDU5LDEyMyBMNDYxLDEyMyBMNDYyLDEyNCBMNDYzLDEyMyBMNDY0LDEyMyBMNDY1LDEyNCBMNDY4LDEyNCBMNDY5LDEyMyBMNDczLDEyMyBMNDc0LDEyNCBMNDc1LDEyNCBMNDc1LDgxIEw0NzQsODAgTDQ3NCw3NyBMNDczLDc2IEw0NzMsNzUgTDQ3Miw3NCBMNDcxLDcxIEw0NjcsNjcgTDQ2Niw2NyBMNDYxLDY0IEw0NDgsNjQgTDQ0Nyw2NSBMNDQ2LDY1IEw0NDUsNjYgTDQ0Miw2NyBMNDM3LDcyIEw0MzYsNzEgTDQzNiw2NSBaIE0zNzcsNjQgTDM3Niw2NSBMMzc0LDY1IEwzNzMsNjYgTDM3MSw2NiBMMzcwLDY3IEwzNjksNjcgTDM2Nyw2OSBMMzY2LDY5IEwzNjAsNzUgTDM2MCw3NiBMMzU5LDc3IEwzNTksNzggTDM1Niw4MyBMMzU2LDg2IEwzNTUsODcgTDM1NSwxMDIgTDM1NiwxMDMgTDM1NiwxMDUgTDM1NywxMDYgTDM1NywxMDggTDM1OCwxMDkgTDM1OSwxMTIgTDM2MSwxMTQgTDM2MSwxMTUgTDM2OCwxMjEgTDM2OSwxMjEgTDM3MiwxMjMgTDM3NCwxMjMgTDM3NSwxMjQgTDM3OSwxMjQgTDM4MCwxMjUgTDM5MCwxMjUgTDM5MSwxMjQgTDM5NCwxMjQgTDM5NSwxMjMgTDM5NywxMjMgTDM5OCwxMjIgTDQwMSwxMjEgTDQwMywxMTkgTDQwNCwxMTkgTDQwOSwxMTQgTDQwOSwxMTMgTDQxMSwxMTEgTDQxMSwxMTAgTDQxMywxMDcgTDQxMywxMDUgTDQxNCwxMDQgTDQxNCwxMDAgTDQxNSw5OSBMNDE1LDg5IEw0MTQsODggTDQxNCw4NCBMNDEzLDgzIEw0MTMsODIgTDQxMiw4MSBMNDEyLDc5IEw0MTEsNzggTDQxMSw3NyBMNDA5LDc1IEw0MDksNzQgTDQwNSw3MCBMNDA0LDcwIEw0MDIsNjggTDQwMSw2OCBMMzk2LDY1IEwzOTQsNjUgTDM5Myw2NCBaIE02MjYsNjQgTDYyNSw2NSBMNjIzLDY1IEw2MjIsNjYgTDYyMSw2NiBMNjIwLDY3IEw2MTcsNjggTDYxNSw3MCBMNjE0LDcwIEw2MTEsNzMgTDYxMSw3NCBMNjA5LDc2IEw2MDksNzcgTDYwNiw4MiBMNjA2LDg0IEw2MDUsODUgTDYwNSw4OSBMNjA0LDkwIEw2MDQsOTggTDYwNSw5OSBMNjA1LDEwNCBMNjA2LDEwNSBMNjA2LDEwNyBMNjA3LDEwOCBMNjA3LDExMCBMNjA5LDExMiBMNjA5LDExMyBMNjEyLDExNiBMNjEyLDExNyBMNjEzLDExOCBMNjE0LDExOCBMNjE2LDEyMCBMNjE3LDEyMCBMNjE5LDEyMiBMNjIxLDEyMiBMNjI0LDEyNCBMNjI3LDEyNCBMNjI4LDEyNSBMNjM5LDEyNSBMNjQwLDEyNCBMNjQ0LDEyNCBMNjQ1LDEyMyBMNjQ2LDEyMyBMNjQ3LDEyMiBMNjQ5LDEyMiBMNjUxLDEyMCBMNjUyLDEyMCBMNjU4LDExNCBMNjU4LDExMyBMNjYwLDExMCBMNjYwLDEwOCBMNjYxLDEwNyBMNjYxLDEwNCBMNjU4LDEwNCBMNjU3LDEwMyBMNjUwLDEwMyBMNjQ5LDEwMiBMNjQ2LDEwMiBMNjQ2LDEwMyBMNjQ1LDEwNCBMNjQ0LDEwNyBMNjQyLDEwOSBMNjQxLDEwOSBMNjQwLDExMCBMNjM4LDExMCBMNjM3LDExMSBMNjMxLDExMSBMNjMwLDExMCBMNjI4LDExMCBMNjIzLDEwNSBMNjIzLDEwNCBMNjIxLDEwMSBMNjIxLDg4IEw2MjIsODcgTDYyMiw4NSBMNjI2LDgwIEw2MjcsODAgTDYzMCw3OCBMNjM5LDc4IEw2NDAsNzkgTDY0MSw3OSBMNjQ1LDgzIEw2NDYsODYgTDY1Myw4NiBMNjU0LDg1IEw2NjAsODUgTDY2MSw4NCBMNjYxLDgzIEw2NjAsODIgTDY2MCw3OSBMNjU5LDc4IEw2NTgsNzUgTDY1MSw2OCBMNjUwLDY4IEw2NDUsNjUgTDY0Myw2NSBMNjQyLDY0IEw2MzYsNjQgTDYzNSw2MyBMNjMzLDYzIEw2MzIsNjQgWiBNNTY0LDY0IEw1NjMsNjUgTDU2MSw2NSBMNTYwLDY2IEw1NTksNjYgTDU1OCw2NyBMNTU1LDY4IEw1NTIsNzEgTDU1MSw3MSBMNTUwLDcyIEw1NTAsNzMgTDU0Nyw3NiBMNTQ3LDc3IEw1NDQsODIgTDU0NCw4NSBMNTQzLDg2IEw1NDMsOTAgTDU0Miw5MSBMNTQyLDk3IEw1NDMsOTggTDU0MywxMDMgTDU0NCwxMDQgTDU0NCwxMDYgTDU0NSwxMDcgTDU0NSwxMDkgTDU0NiwxMTAgTDU0NiwxMTEgTDU0OCwxMTMgTDU0OCwxMTQgTDU1NCwxMjAgTDU1NSwxMjAgTDU2MCwxMjMgTDU2MiwxMjMgTDU2MywxMjQgTDU2NiwxMjQgTDU2NywxMjUgTDU3NywxMjUgTDU3OCwxMjQgTDU4MiwxMjQgTDU4MywxMjMgTDU4NSwxMjMgTDU4NiwxMjIgTDU4NywxMjIgTDU4OCwxMjEgTDU5MSwxMjAgTDU5NiwxMTUgTDU5NiwxMTQgTDU5NywxMTMgTDU5NywxMTIgTDU5OCwxMTEgTDU5OSwxMDggTDU5NywxMDggTDU5NiwxMDcgTDU5MiwxMDcgTDU5MSwxMDYgTDU4NywxMDYgTDU4NiwxMDUgTDU4NSwxMDUgTDU3OSwxMTEgTDU3NywxMTEgTDU3NiwxMTIgTDU2OSwxMTIgTDU2OCwxMTEgTDU2NSwxMTAgTDU2MSwxMDYgTDU2MSwxMDUgTDU2MCwxMDQgTDU2MCwxMDIgTDU1OSwxMDEgTDU1OSw5OSBMNTYwLDk4IEw2MDAsOTggTDYwMCw4NyBMNTk5LDg2IEw1OTksODMgTDU5OCw4MiBMNTk4LDgwIEw1OTcsNzkgTDU5Nyw3OCBMNTk2LDc3IEw1OTUsNzQgTDU4OSw2OCBMNTg4LDY4IEw1ODYsNjYgTDU4NCw2NiBMNTgzLDY1IEw1ODEsNjUgTDU4MCw2NCBMNTczLDY0IEw1NzIsNjMgTDU3MSw2MyBMNTcwLDY0IFogTTMxNiw2NCBMMzE1LDY1IEwzMTMsNjUgTDMxMiw2NiBMMzEwLDY2IEwzMDksNjcgTDMwOCw2NyBMMzA2LDY5IEwzMDUsNjkgTDMwMCw3NCBMMzAwLDc1IEwyOTgsNzcgTDI5OCw3OCBMMjk2LDgxIEwyOTYsODMgTDI5NSw4NCBMMjk1LDg2IEwyOTQsODcgTDI5NCwxMDEgTDI5NSwxMDIgTDI5NSwxMDUgTDI5NiwxMDYgTDI5NiwxMDggTDI5NywxMDkgTDI5NywxMTAgTDI5OSwxMTIgTDI5OSwxMTMgTDMwMSwxMTUgTDMwMSwxMTYgTDMwMywxMTggTDMwNCwxMTggTDMwNiwxMjAgTDMwNywxMjAgTDMwOSwxMjIgTDMxMCwxMjIgTDMxMSwxMjMgTDMxMywxMjMgTDMxNCwxMjQgTDMxNywxMjQgTDMxOCwxMjUgTDMzMCwxMjUgTDMzMSwxMjQgTDMzNCwxMjQgTDMzNSwxMjMgTDMzNywxMjMgTDMzOCwxMjIgTDMzOSwxMjIgTDM0MSwxMjAgTDM0MiwxMjAgTDM0OCwxMTQgTDM0OCwxMTMgTDM1MCwxMTAgTDM1MCwxMDggTDM1MSwxMDcgTDM1MSwxMDQgTDM0NiwxMDQgTDM0NSwxMDMgTDMzOSwxMDMgTDMzOCwxMDIgTDMzNiwxMDIgTDMzNSwxMDUgTDMzMCwxMTAgTDMyOCwxMTAgTDMyNywxMTEgTDMyMSwxMTEgTDMyMCwxMTAgTDMxOCwxMTAgTDMxMiwxMDQgTDMxMiwxMDMgTDMxMSwxMDIgTDMxMSw5OSBMMzEwLDk4IEwzMTAsOTAgTDMxMSw4OSBMMzExLDg3IEwzMTIsODYgTDMxMyw4MyBMMzE3LDc5IEwzMTgsNzkgTDMxOSw3OCBMMzI4LDc4IEwzMzMsODEgTDMzMyw4MiBMMzM1LDg0IEwzMzUsODYgTDM0NCw4NiBMMzQ1LDg1IEwzNTEsODUgTDM1MSw4MiBMMzUwLDgxIEwzNTAsNzkgTDM0OSw3OCBMMzQ4LDc1IEwzNDYsNzMgTDM0Niw3MiBMMzQ0LDcwIEwzNDMsNzAgTDM0MCw2NyBMMzM5LDY3IEwzMzgsNjYgTDMzNiw2NiBMMzM1LDY1IEwzMzMsNjUgTDMzMiw2NCBMMzI3LDY0IEwzMjYsNjMgTDMyMyw2MyBMMzIyLDY0IFogTTY3Miw0NiBMNjcyLDY0IEw2NzEsNjUgTDY2Myw2NSBMNjYzLDc4IEw2NzEsNzggTDY3Miw3OSBMNjcyLDExMSBMNjczLDExMiBMNjczLDExNSBMNjc0LDExNiBMNjc1LDExOSBMNjc3LDEyMSBMNjc4LDEyMSBMNjgxLDEyMyBMNjgzLDEyMyBMNjg0LDEyNCBMNjk4LDEyNCBMNjk5LDEyMyBMNzAwLDEyMyBMNzAwLDExMCBMNjk5LDExMCBMNjk4LDExMSBMNjkzLDExMSBMNjkyLDExMCBMNjkxLDExMCBMNjg5LDEwOCBMNjg5LDEwNyBMNjg4LDEwNiBMNjg4LDc5IEw2ODksNzggTDcwMCw3OCBMNzAwLDY1IEw2ODksNjUgTDY4OCw2NCBMNjg4LDQ2IFogTTIyMSwxNiBMMjIxLDE0NyBMMjIyLDE0NyBMMjIyLDE2IFogTTkyLDE0IEw4MywxNCBMODIsMTMgTDgxLDEzIEw4MCwxNCBMNzAsMTQgTDY5LDE1IEw2NSwxNSBMNjQsMTYgTDYxLDE2IEw2MCwxNyBMNTgsMTcgTDU1LDE5IEw1MywxOSBMNTIsMjAgTDUxLDIwIEw1MCwyMSBMNDcsMjIgTDQ1LDI0IEw0MiwyNSBMMzksMjggTDM4LDI4IEwyOSwzNyBMMjksMzggTDI2LDQxIEwyNiw0MiBMMjQsNDQgTDIzLDQ3IEwyMSw0OSBMMjEsNTAgTDIwLDUxIEwyMCw1MyBMMTgsNTYgTDE4LDU4IEwxNyw1OSBMMTcsNjEgTDE2LDYyIEwxNiw2NCBMMTUsNjUgTDE1LDcwIEwxNCw3MSBMMTQsOTAgTDE1LDkxIEwxNSw5NSBMMTYsOTYgTDE2LDk5IEwxNywxMDAgTDE3LDEwMiBMMTgsMTAzIEwxOCwxMDUgTDE5LDEwNiBMMTksMTA3IEwyMCwxMDggTDIwLDEwOSBMMjEsMTEwIEwyMSwxMTEgTDIyLDExMiBMMjMsMTE1IEwyNSwxMTcgTDI1LDExOCBMMjgsMTIxIEwyOCwxMjIgTDM5LDEzMyBMNDAsMTMzIEw0MiwxMzUgTDQzLDEzNSBMNDUsMTM3IEw0NiwxMzcgTDQ4LDEzOSBMNDksMTM5IEw1MiwxNDEgTDU0LDE0MSBMNTUsMTQyIEw1NiwxNDIgTDU3LDE0MyBMNTksMTQzIEw2MCwxNDQgTDYzLDE0NCBMNjQsMTQ1IEw2OCwxNDUgTDY5LDE0NiBMODIsMTQ2IEw4MiwxMjQgTDcyLDEyNCBMNzEsMTIzIEw2OCwxMjMgTDY3LDEyMiBMNjUsMTIyIEw2NCwxMjEgTDYyLDEyMSBMNjEsMTIwIEw1OCwxMTkgTDU2LDExNyBMNTUsMTE3IEw0NiwxMDkgTDQ2LDEwOCBMNDIsMTAzIEw0MiwxMDIgTDQxLDEwMSBMNDEsMTAwIEwzOCw5NSBMMzgsOTMgTDM3LDkyIEwzNyw4OSBMMzYsODggTDM2LDczIEwzNyw3MiBMMzcsNjggTDM4LDY3IEwzOCw2NSBMMzksNjQgTDM5LDYzIEw0MCw2MiBMNDAsNjEgTDQxLDYwIEw0Miw1NyBMNDQsNTUgTDQ0LDU0IEw1NCw0NCBMNTUsNDQgTDU3LDQyIEw1OCw0MiBMNTksNDEgTDYwLDQxIEw2NSwzOCBMNjcsMzggTDY4LDM3IEw3MSwzNyBMNzIsMzYgTDg5LDM2IEw5MCwzNyBMOTMsMzcgTDk2LDM5IEw5OCwzOSBMOTksNDAgTDEwMiw0MSBMMTA0LDQzIEwxMDUsNDMgTDEwNyw0NSBMMTA4LDQ1IEwxMTYsNTMgTDExNiw1NCBMMTE4LDU2IEwxMTgsNTcgTDExOSw1OCBMMTE5LDU5IEwxMjIsNjQgTDEyMiw2NiBMMTIzLDY3IEwxMjMsNzAgTDEyNCw3MSBMMTQ1LDcxIEwxNDUsNjUgTDE0NCw2NCBMMTQ0LDYxIEwxNDMsNjAgTDE0Myw1OCBMMTQyLDU3IEwxNDIsNTUgTDE0MCw1MiBMMTQwLDUwIEwxMzksNDkgTDEzOSw0OCBMMTM3LDQ2IEwxMzYsNDMgTDEzNCw0MSBMMTM0LDQwIEwxMzEsMzcgTDEzMSwzNiBMMTI0LDI5IEwxMjMsMjkgTDExOSwyNSBMMTE4LDI1IEwxMTYsMjMgTDExNSwyMyBMMTE0LDIyIEwxMTMsMjIgTDExMiwyMSBMMTExLDIxIEwxMDYsMTggTDEwNCwxOCBMMTAzLDE3IEwxMDEsMTcgTDEwMCwxNiBMOTgsMTYgTDk3LDE1IEw5MywxNSBaIi8+PHBhdGggZmlsbD0iIzAwM0ZGRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTI3LDExMiBMMTI2LDExMyBMMTI0LDExMyBMMTIzLDExNCBMMTIwLDExNSBMMTE3LDExOCBMMTE3LDExOSBMMTE1LDEyMSBMMTE1LDEyMiBMMTE0LDEyMyBMMTE0LDEyNSBMMTEzLDEyNiBMMTEzLDEzNCBMMTE0LDEzNSBMMTE0LDEzNyBMMTE1LDEzOCBMMTE1LDEzOSBMMTIxLDE0NSBMMTIyLDE0NSBMMTIzLDE0NiBMMTI1LDE0NiBMMTI2LDE0NyBMMTM0LDE0NyBMMTM1LDE0NiBMMTM3LDE0NiBMMTM4LDE0NSBMMTM5LDE0NSBMMTQ1LDEzOSBMMTQ1LDEzOCBMMTQ3LDEzNSBMMTQ3LDEyNCBMMTQ2LDEyMyBMMTQ2LDEyMSBMMTQzLDExOCBMMTQzLDExNyBMMTQyLDExNiBMMTQxLDExNiBMMTM5LDExNCBMMTM4LDExNCBMMTM3LDExMyBMMTM1LDExMyBMMTM0LDExMiBaIE03NzcsMTAwIEw3NzYsMTAxIEw3NzMsMTAyIEw3NzEsMTA0IEw3NzEsMTA1IEw3NjksMTA4IEw3NjksMTE2IEw3NzAsMTE3IEw3NzEsMTIwIEw3NzYsMTI0IEw3NzksMTI0IEw3ODAsMTI1IEw3ODMsMTI1IEw3ODQsMTI0IEw3ODYsMTI0IEw3ODcsMTIzIEw3OTAsMTIyIEw3OTIsMTIwIEw3OTIsMTE5IEw3OTQsMTE2IEw3OTQsMTA4IEw3OTMsMTA3IEw3OTMsMTA2IEw3OTEsMTA0IEw3OTEsMTAzIEw3OTAsMTAzIEw3ODgsMTAxIEw3ODcsMTAxIEw3ODYsMTAwIFoiLz48L3N2Zz4=" alt="connecta." style="height: 32px; width: auto; display: block"></a>
-<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 15px; font-weight: 500">
-<a href="index.html#que-es" style="color: #3A3A40; text-decoration: none">Qué es</a>
-<a href="index.html#para-quien" style="color: #3A3A40; text-decoration: none">Para quién</a>
-<a href="index.html#como-funciona" style="color: #3A3A40; text-decoration: none">Cómo funciona</a>
-<a href="index.html#ecosistema" style="color: #3A3A40; text-decoration: none">Ecosistema</a>
-<a href="login.html" style="color: #3A3A40; text-decoration: none">Iniciar sesión</a>
-</nav>
-<a href="#cuestionario" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">Hacer mi diagnóstico</a>
-</div>
-</header>
-<section style="padding: clamp(72px,10vw,140px) 0 clamp(64px,8vw,112px)">
-<div class="wrap">
-<p style="margin: 0 0 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Diagnóstico CONNECTA</p>
-<h1 class="serif" style="margin: 0; font-size: clamp(44px,7.5vw,96px); line-height: 1.02; max-width: 15ch">Antes de construir, <span class="ed" style="color: #003FFD">entendemos tu valor.</span></h1>
-<p style="margin: 32px 0 0; font-size: clamp(18px,2vw,22px); max-width: 660px; color: #3A3A40">En una sesión revisamos dónde estás, qué tienes y qué te frena. Sales con tu oportunidad principal identificada y una ruta clara para avanzar, aunque decidas no trabajar con nosotros.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px">
-<a href="#cuestionario" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Hacer mi diagnóstico</a>
-<a href="#como-funciona" style="border: 1px solid #0A0A0B; color: #0A0A0B; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Cómo funciona</a>
-</div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 80px; padding-top: 28px; border-top: 1px solid #E6E6E8; font-weight: 600; font-size: 15px; color: #3A3A40">
-<span>Duración: [60 MINUTOS]</span><span style="color: #8A8A90">/</span><span>Modalidad: [EN LÍNEA O PRESENCIAL]</span><span style="color: #8A8A90">/</span><span>Inversión: [PRECIO O SIN COSTO]</span>
-</div>
-<div class="vph" style="margin-top:48px"><div><div class="play"></div><b>[VIDEO 1: Antonio explica el diagnóstico]</b><span>Espacio para tu video principal, de 1 a 2 minutos</span></div></div>
-</div>
-</section>
+  <div class="dx-scene" id="dxScene" aria-hidden="true"><div class="poster"></div></div>
+  <div class="dx-labels" id="dxLabels" aria-hidden="true"></div>
 
-<style>
-.vph{position:relative;aspect-ratio:16/9;border-radius:20px;background:#0A0A0B;color:#A9A9B0;display:grid;place-items:center;text-align:center;padding:24px;overflow:hidden;border:1px dashed #3A3A40}
-.vph .play{width:64px;height:64px;border-radius:50%;background:#003FFD;display:grid;place-items:center;margin:0 auto 14px}
-.vph .play::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
-.vph b{display:block;color:#fff;font-size:16px;margin-bottom:4px}
-.vph span{font-size:13px}
-.dx{background:#0A0A0B;color:#fff;border-radius:28px;padding:clamp(24px,4vw,48px);max-width:760px;margin:0 auto}
-.dx-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px;color:#A9A9B0}
-.dx-top strong{color:#fff;font-size:22px}
-.dx-bar{height:6px;background:#26262B;border-radius:99px;margin:12px 0 28px;overflow:hidden}
-.dx-bar i{display:block;height:100%;width:0;background:#003FFD;border-radius:99px;transition:width .35s ease}
-.dx-step{display:none}
-.dx-step.on{display:grid;gap:22px;animation:dxin .3s ease}
-@keyframes dxin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.dx-q{display:grid;gap:10px}
-.dx-q>label,.dx-q>p.t{margin:0;font-weight:700;font-size:clamp(18px,2.2vw,22px);line-height:1.3;color:#fff}
-.dx-q .n{color:#6B8FFF;font-weight:700;margin-right:6px}
-.dx-q small{color:#A9A9B0;font-size:14px}
-.dx input[type=text],.dx input[type=email],.dx input[type=tel],.dx input[type=number],.dx textarea{background:#16161A;border:1px solid #2E2E34;color:#fff;border-radius:12px;padding:14px 16px;font:inherit;width:100%}
-.dx input:focus,.dx textarea:focus{outline:none;border-color:#003FFD;box-shadow:0 0 0 3px rgba(0,63,253,.25)}
-.dx textarea{min-height:120px;resize:vertical}
-.opts{display:grid;gap:10px}
-.opt{display:flex;gap:12px;align-items:center;background:#16161A;border:1px solid #2E2E34;border-radius:12px;padding:12px 14px;cursor:pointer;font-size:15px;color:#E4E4E7}
-.opt input{position:absolute;opacity:0;pointer-events:none}
-.opt .k{flex:none;width:26px;height:26px;border-radius:7px;border:1px solid #3A3A40;display:grid;place-items:center;font-size:12px;font-weight:700;color:#A9A9B0}
-.opt:has(input:checked){border-color:#003FFD;background:rgba(0,63,253,.12)}
-.opt:has(input:checked) .k{background:#003FFD;border-color:#003FFD;color:#fff}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{position:relative;border:1px solid #2E2E34;background:#16161A;border-radius:999px;padding:10px 16px;font-size:14px;cursor:pointer;color:#E4E4E7}
-.chip input{position:absolute;opacity:0;pointer-events:none}
-.chip:has(input:checked){background:#003FFD;border-color:#003FFD;color:#fff}
-.trio{display:grid;gap:10px}
-.trio label{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#A9A9B0;font-size:15px}
-.trio input{max-width:120px}
-.dx-err{color:#FF8A8A;font-size:13px;min-height:18px;margin:0}
-.dx-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:4px}
-.dx-back{background:none;border:0;color:#A9A9B0;font:inherit;cursor:pointer;padding:12px 4px}
-.dx-next{background:#003FFD;color:#fff;border:0;font:inherit;font-weight:700;padding:16px 28px;border-radius:999px;cursor:pointer;display:inline-flex;gap:10px;align-items:center;min-height:52px}
-.dx-next:disabled{opacity:.6;cursor:wait}
-.dx-consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#A9A9B0}
-.dx-consent input{margin-top:3px;accent-color:#003FFD}
-.dx-done .steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.dx-done .steps li{display:flex;gap:10px;align-items:center;color:#A9A9B0;font-size:15px}
-.dx-done .steps li::before{content:"";width:16px;height:16px;border-radius:50%;border:2px solid #3A3A40;flex:none}
-.dx-done .steps li.ok{color:#fff}
-.dx-done .steps li.ok::before{background:#003FFD;border-color:#003FFD}
-</style>
-<section id="cuestionario" style="padding: clamp(64px,8vw,112px) 0; background: #F4F4F2">
-<div class="wrap">
-<div style="text-align:center;max-width:720px;margin:0 auto 40px">
-<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #003FFD">Tu diagnóstico</p>
-<h2 class="serif" style="margin: 0 0 16px; font-size: clamp(32px,4.4vw,52px); line-height: 1.08">Cuéntanos dónde estás y armamos tu ruta</h2>
-<p style="margin: 0; color: #3A3A40">Son 7 pasos cortos, unos 5 minutos. Mientras más claro respondas, más preciso sale tu diagnóstico.</p>
-</div>
+  <main class="dx">
+    <div class="dx__panel" id="panel">
+      <div class="dx__bar">
+        <div class="dx__progress" aria-hidden="true"><i id="prog"></i></div>
+        <div class="dx__top">
+          <button class="icon-btn" id="back" type="button" aria-label="Volver a la pregunta anterior" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+          <a href="index.html" aria-label="CONNECTA, inicio"><img src="assets/logo-white.png" alt="CONNECTA" width="90" height="18"></a>
+          <button class="icon-btn dx__voice" id="voice" type="button" aria-pressed="false" aria-label="Voz">
+            <svg class="off" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l4-3v10l-4-3H4z"/><path d="M14 8l4 4M18 8l-4 4"/></svg>
+            <svg class="on" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h3l4-3v10l-4-3H4z"/><path d="M14 7.5a3.5 3.5 0 010 5M16 5.5a6.5 6.5 0 010 9"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="dx__stage" id="stage" aria-live="polite">
+        <noscript><div class="scr"><h1>El diagnóstico necesita JavaScript.</h1><p class="hint">Actívalo en tu navegador para responder las preguntas.</p></div></noscript>
+      </div>
+    </div>
+  </main>
 
-<form class="dx" id="dx" novalidate>
-<div class="dx-top"><span id="dxLabel">Tu negocio · 1 de 6</span><strong id="dxPct">0%</strong></div>
-<div class="dx-bar"><i id="dxFill"></i></div>
-
-<!-- 1. Tu negocio -->
-<div class="dx-step on" data-label="Tu negocio">
-<div class="dx-q"><label for="q-nombre"><span class="n">1 →</span>¿Cómo te llamas?</label><input id="q-nombre" name="nombre" type="text" placeholder="Tu nombre" required autocomplete="name"></div>
-<div class="dx-q"><p class="t"><span class="n">2 →</span>¿Cuánto vendiste en los últimos 30 días?</p><small>Solo de tu negocio propio, en dólares.</small>
-<div class="opts" data-group="ingresos_30d" data-required>
-<label class="opt"><input type="radio" name="ingresos_30d" value="Aún no vendo"><span class="k">A</span>Aún no vendo</label>
-<label class="opt"><input type="radio" name="ingresos_30d" value="Menos de $1,000"><span class="k">B</span>Menos de $1,000</label>
-<label class="opt"><input type="radio" name="ingresos_30d" value="$1,000 a $5,000"><span class="k">C</span>$1,000 a $5,000</label>
-<label class="opt"><input type="radio" name="ingresos_30d" value="$5,000 a $10,000"><span class="k">D</span>$5,000 a $10,000</label>
-<label class="opt"><input type="radio" name="ingresos_30d" value="$10,000 a $25,000"><span class="k">E</span>$10,000 a $25,000</label>
-<label class="opt"><input type="radio" name="ingresos_30d" value="Más de $25,000"><span class="k">F</span>Más de $25,000</label>
-</div></div>
-<div class="dx-q"><label for="q-oferta"><span class="n">3 →</span>En una línea: qué vendes, a quién y cuánto cobras</label><input id="q-oferta" name="oferta" type="text" placeholder="Ej. mentoría de 3 meses para nutriólogas, $900" required></div>
-<div class="dx-q"><p class="t">¿Cómo vendes?</p>
-<div class="opts" data-group="modelo" data-required>
-<label class="opt"><input type="radio" name="modelo" value="Con mi marca personal"><span class="k">A</span>Con mi marca personal (mentoría, consultoría o curso)</label>
-<label class="opt"><input type="radio" name="modelo" value="Servicios a otros negocios"><span class="k">B</span>Servicios a otros negocios (agencia, consultoría)</label>
-<label class="opt"><input type="radio" name="modelo" value="Producto o tienda"><span class="k">C</span>Producto o tienda</label>
-<label class="opt"><input type="radio" name="modelo" value="Aún no vendo"><span class="k">D</span>Aún no vendo</label>
-</div></div>
-<div class="dx-q"><label for="q-ticket"><span class="n">4 →</span>¿Cuál es tu precio promedio?</label><small>En dólares. Si tienes varios precios, pon el que más te compran.</small><input id="q-ticket" name="ticket" type="number" min="0" inputmode="numeric" placeholder="0"></div>
-</div>
-
-<!-- 2. Tu contenido -->
-<div class="dx-step" data-label="Tu contenido">
-<div class="dx-q"><label for="q-red"><span class="n">5 →</span>¿En qué red publicas más y cuál es tu usuario?</label><input id="q-red" name="red_usuario" type="text" placeholder="Ej. Instagram @tuusuario"></div>
-<div class="dx-q"><p class="t">¿Cuántas veces por semana publicas?</p>
-<div class="chips" data-group="frecuencia" data-required>
-<label class="chip"><input type="radio" name="frecuencia" value="No publico">No publico</label>
-<label class="chip"><input type="radio" name="frecuencia" value="1 a 3">1 a 3</label>
-<label class="chip"><input type="radio" name="frecuencia" value="4 a 7">4 a 7</label>
-<label class="chip"><input type="radio" name="frecuencia" value="Más de 7">Más de 7</label>
-</div></div>
-<div class="vph" style="aspect-ratio:21/9"><div><div class="play"></div><b>[VIDEO 2: por qué el contenido decide tus ventas]</b><span>Espacio para tu video corto</span></div></div>
-</div>
-
-<!-- 3. Tus números -->
-<div class="dx-step" data-label="Tus números">
-<div class="dx-q"><p class="t"><span class="n">6 →</span>¿De dónde te llegan los clientes?</p><small>Puedes marcar varias.</small>
-<div class="chips" data-group="origen_clientes" data-required>
-<label class="chip"><input type="checkbox" name="origen_clientes" value="Recomendaciones">Recomendaciones</label>
-<label class="chip"><input type="checkbox" name="origen_clientes" value="Contenido">Contenido</label>
-<label class="chip"><input type="checkbox" name="origen_clientes" value="Anuncios">Anuncios</label>
-<label class="chip"><input type="checkbox" name="origen_clientes" value="Prospección directa">Prospección directa</label>
-<label class="chip"><input type="checkbox" name="origen_clientes" value="Lanzamientos">Lanzamientos</label>
-<label class="chip"><input type="checkbox" name="origen_clientes" value="Clientes anteriores">Clientes anteriores</label>
-<label class="chip"><input type="checkbox" name="origen_clientes" value="Otro">Otro</label>
-</div></div>
-<div class="dx-q"><label for="q-chats">En el último mes, ¿cuántas conversaciones de venta tuviste?</label><small>Si no sabes el número exacto, pon el más cercano.</small><input id="q-chats" name="chats_mes" type="number" min="0" inputmode="numeric" placeholder="0" style="max-width:200px"></div>
-<div class="dx-q"><p class="t"><span class="n">7 →</span>¿Cómo cierras tus ventas?</p>
-<div class="chips" data-group="cierre" data-required>
-<label class="chip"><input type="radio" name="cierre" value="Por llamada">Por llamada</label>
-<label class="chip"><input type="radio" name="cierre" value="Por chat">Por chat</label>
-<label class="chip"><input type="radio" name="cierre" value="Las dos">Las dos</label>
-<label class="chip"><input type="radio" name="cierre" value="Página con pago">Página con pago</label>
-<label class="chip"><input type="radio" name="cierre" value="Otro">Otro</label>
-</div></div>
-<div class="dx-q"><p class="t">En los últimos 30 días, ¿cuántas llamadas se agendaron, cuántas se presentaron y cuántas compraron?</p>
-<div class="trio">
-<label>Se agendaron <input name="agendadas" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-<label>Se presentaron <input name="asistieron" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-<label>Compraron <input name="cerradas" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-</div></div>
-<div class="dx-q"><p class="t"><span class="n">8 →</span>¿Cuántos clientes activos tienes hoy y cuántos nuevos sumaste el mes pasado?</p>
-<div class="trio">
-<label>Clientes activos <input name="clientes_activos" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-<label>Nuevos el mes pasado <input name="clientes_nuevos" type="number" min="0" inputmode="numeric" placeholder="0"></label>
-</div></div>
-</div>
-
-<!-- 4. Lo que te frena -->
-<div class="dx-step" data-label="Lo que te frena">
-<div class="dx-q"><p class="t"><span class="n">9 →</span>¿Qué es lo que más te frena hoy?</p><small>Elige una.</small>
-<div class="opts" data-group="freno" data-required>
-<label class="opt"><input type="radio" name="freno" value="No tengo una oferta clara"><span class="k">A</span>No tengo una oferta clara</label>
-<label class="opt"><input type="radio" name="freno" value="No me llegan prospectos"><span class="k">B</span>No me llegan prospectos</label>
-<label class="opt"><input type="radio" name="freno" value="Me escriben pero no compran"><span class="k">C</span>Me escriben pero no compran</label>
-<label class="opt"><input type="radio" name="freno" value="Agendan y no se presentan"><span class="k">D</span>Agendan y no se presentan</label>
-<label class="opt"><input type="radio" name="freno" value="Mi marca no comunica mi valor"><span class="k">E</span>Mi marca no comunica mi valor</label>
-<label class="opt"><input type="radio" name="freno" value="Ya no puedo atender más"><span class="k">F</span>Ya no puedo atender más</label>
-<label class="opt"><input type="radio" name="freno" value="Hago todo yo solo"><span class="k">G</span>Hago todo yo solo</label>
-<label class="opt"><input type="radio" name="freno" value="No sé, por eso pido el diagnóstico"><span class="k">H</span>No sé, por eso pido el diagnóstico</label>
-<label class="opt"><input type="radio" name="freno" value="Otra cosa"><span class="k">I</span>Otra cosa</label>
-</div></div>
-</div>
-
-<!-- 5. Tu equipo y tu tiempo -->
-<div class="dx-step" data-label="Tu equipo y tu tiempo">
-<div class="dx-q"><p class="t"><span class="n">10 →</span>¿Quién contesta los mensajes de venta?</p>
-<div class="opts" data-group="quien_responde" data-required>
-<label class="opt"><input type="radio" name="quien_responde" value="Yo, trabajo solo"><span class="k">A</span>Yo, trabajo solo</label>
-<label class="opt"><input type="radio" name="quien_responde" value="Yo, aunque tengo equipo para otras cosas"><span class="k">B</span>Yo, aunque tengo equipo para otras cosas</label>
-<label class="opt"><input type="radio" name="quien_responde" value="Alguien de mi equipo"><span class="k">C</span>Alguien de mi equipo</label>
-<label class="opt"><input type="radio" name="quien_responde" value="Nadie fijo"><span class="k">D</span>Nadie fijo</label>
-</div></div>
-<div class="dx-q"><label for="q-horas">¿Cuántas horas por semana le dedicas al negocio?</label><input id="q-horas" name="horas_semana" type="number" min="0" inputmode="numeric" placeholder="0" style="max-width:200px"></div>
-<div class="dx-q"><p class="t">¿Qué tienes armado hoy?</p><small>Puedes marcar varias.</small>
-<div class="chips" data-group="activos" data-required>
-<label class="chip"><input type="checkbox" name="activos" value="Página de venta">Página de venta</label>
-<label class="chip"><input type="checkbox" name="activos" value="Video de venta">Video de venta</label>
-<label class="chip"><input type="checkbox" name="activos" value="Calendario para agendar">Calendario para agendar</label>
-<label class="chip"><input type="checkbox" name="activos" value="Guion para chats">Guion para chats</label>
-<label class="chip"><input type="checkbox" name="activos" value="Calendario de contenido">Calendario de contenido</label>
-<label class="chip"><input type="checkbox" name="activos" value="CRM o seguimiento">CRM o seguimiento</label>
-<label class="chip"><input type="checkbox" name="activos" value="Nada todavía">Nada todavía</label>
-</div></div>
-</div>
-
-<!-- 6. A dónde vas -->
-<div class="dx-step" data-label="A dónde vas">
-<div class="dx-q"><label for="q-meta"><span class="n">11 →</span>¿Cuánto quieres vender al mes dentro de 90 días?</label><small>En dólares.</small><input id="q-meta" name="meta_90" type="number" min="0" inputmode="numeric" placeholder="0" style="max-width:200px" required></div>
-<div class="dx-q"><label for="q-intentos"><span class="n">12 →</span>¿Qué has probado que no te funcionó y por qué crees que no funcionó?</label><small>Cuéntalo en 4 líneas o más: es lo que más usamos para armar tu diagnóstico.</small><textarea id="q-intentos" name="intentos" data-min="120" placeholder="Ej. subo 5 reels por semana desde hace 4 meses, cambié los ganchos y sigue sin escribirme nadie" required></textarea></div>
-<div class="dx-q"><label for="q-igual">¿Qué pasa si en 90 días sigues igual?</label><input id="q-igual" name="si_sigue_igual" type="text" required></div>
-</div>
-
-<!-- 7. Contacto -->
-<div class="dx-step" data-label="Tus datos">
-<div class="dx-q"><p class="t">Déjanos tus datos para enviarte tu diagnóstico</p><small>Con esto el equipo te ubica cuando nos escribas por WhatsApp.</small></div>
-<div class="dx-q"><label for="q-correo" style="font-size:15px">Correo</label><input id="q-correo" name="correo" type="email" placeholder="nombre@correo.com" required autocomplete="email"></div>
-<div class="dx-q"><label for="q-wa" style="font-size:15px">WhatsApp con código de país</label><input id="q-wa" name="whatsapp" type="tel" placeholder="+52 55 1234 5678" required autocomplete="tel"></div>
-<label class="dx-consent"><input type="checkbox" name="acepta" value="Sí" required>Acepto que CONNECTA use estos datos para preparar mi diagnóstico y contactarme sobre él.</label>
-</div>
-
-<p class="dx-err" id="dxErr" role="alert"></p>
-<div class="dx-nav" id="dxNav">
-<button type="button" class="dx-back" id="dxBack">← Atrás</button>
-<button type="button" class="dx-next" id="dxNext">Siguiente →</button>
-</div>
-
-<!-- Final -->
-<div class="dx-done" id="dxDone" hidden>
-<p style="margin:0 0 6px;color:#6B8FFF;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Último paso</p>
-<h3 class="serif" style="margin:0 0 12px;font-size:clamp(26px,3.4vw,38px);line-height:1.1">Agenda tu llamada de diagnóstico</h3>
-<p style="margin:0 0 24px;color:#D4D4D8">Ya tenemos tus respuestas. Elige el día y la hora de tu llamada para revisar juntos tu diagnóstico.</p>
-<a id="dxAgenda" href="#agendar" class="dx-next" style="text-decoration:none;margin-bottom:28px">Agendar mi llamada →</a>
-<div class="vph" style="margin-bottom:24px"><div><div class="play"></div><b>[VIDEO 3: qué pasa en la llamada de diagnóstico]</b><span>Espacio para tu video corto antes de agendar</span></div></div>
-<ul class="steps" id="dxSteps">
-<li>Leyendo tus números</li>
-<li>Ubicando dónde se frena tu negocio</li>
-<li>Eligiendo tu división dentro de CONNECTA</li>
-<li>Preparando tu llamada</li>
-</ul>
-</div>
-</form>
-</div>
-</section>
-
-<script>
-(function(){
-  // Pega aquí el enlace de tu aplicación web de Apps Script (termina en /exec)
-  var ENDPOINT = "";
-  // Pega aquí el enlace de tu página para agendar llamadas (Calendly, Google Calendar, etc.)
-  var AGENDA_URL = "";
-  if(AGENDA_URL){ var ag=document.getElementById('dxAgenda'); ag.href=AGENDA_URL; ag.target='_blank'; ag.rel='noopener'; }
-  var form=document.getElementById('dx'), steps=[].slice.call(form.querySelectorAll('.dx-step'));
-  var i=0, total=steps.length;
-  var label=document.getElementById('dxLabel'), pct=document.getElementById('dxPct'), fill=document.getElementById('dxFill');
-  var err=document.getElementById('dxErr'), back=document.getElementById('dxBack'), next=document.getElementById('dxNext');
-  function show(n){
-    steps.forEach(function(s,k){s.classList.toggle('on',k===n)});
-    var p=Math.round(n/total*100);
-    label.textContent=steps[n].dataset.label+' · '+(n+1)+' de '+total;
-    pct.textContent=p+'%'; fill.style.width=p+'%';
-    back.style.visibility=n===0?'hidden':'visible';
-    next.textContent=n===total-1?'Terminar y agendar mi llamada →':'Siguiente →';
-    err.textContent='';
-  }
-  function valid(s){
-    var bad=null;
-    s.querySelectorAll('input[required],textarea[required]').forEach(function(el){
-      if(bad) return;
-      if(el.type==='checkbox'){ if(!el.checked) bad='Marca la casilla para continuar.'; return; }
-      var v=el.value.trim();
-      if(!v) bad='Responde las preguntas de este bloque para continuar.';
-      else if(el.type==='email'&&!/^\S+@\S+\.\S+$/.test(v)) bad='Revisa tu correo.';
-      else if(el.dataset.min&&v.length<+el.dataset.min) bad='Cuéntanos un poco más, al menos cuatro líneas: es lo que más usamos para tu diagnóstico.';
-    });
-    s.querySelectorAll('[data-group][data-required]').forEach(function(g){
-      if(bad) return;
-      if(!g.querySelector('input:checked')) bad='Elige una opción en cada pregunta.';
-    });
-    err.textContent=bad||''; return !bad;
-  }
-  function payload(){
-    var fd=new FormData(form), out=new URLSearchParams(), seen={};
-    fd.forEach(function(v,k){ if(seen[k]) return; seen[k]=1; out.append(k, fd.getAll(k).join(', ')); });
-    return out;
-  }
-  function finish(){
-    document.getElementById('dxNav').hidden=true; err.hidden=true;
-    steps.forEach(function(s){s.classList.remove('on')});
-    label.textContent='Listo'; pct.textContent='100%'; fill.style.width='100%';
-    document.getElementById('dxDone').hidden=false;
-    var li=[].slice.call(document.querySelectorAll('#dxSteps li'));
-    li.forEach(function(el,k){ setTimeout(function(){el.classList.add('ok')}, 900*(k+1)); });
-    form.scrollIntoView({behavior:'smooth',block:'start'});
-  }
-  back.addEventListener('click',function(){ if(i>0){i--;show(i);} });
-  next.addEventListener('click',function(){
-    if(!valid(steps[i])) return;
-    if(i<total-1){ i++; show(i); form.scrollIntoView({behavior:'smooth',block:'start'}); return; }
-    next.disabled=true; next.textContent='Enviando…';
-    if(!ENDPOINT){ next.disabled=false; next.textContent='Terminar y agendar mi llamada →'; err.textContent='Estamos activando el formulario. Inténtalo de nuevo en unas horas.'; return; }
-    fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:payload()}).then(finish,function(){
-      next.disabled=false; next.textContent='Terminar y agendar mi llamada →';
-      err.textContent='No pudimos enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.';
-    });
-  });
-  show(0);
-})();
-</script>
-
-
-<section style="background: #0A0A0B; color: #FFFFFF; padding: clamp(72px,9vw,128px) 0">
-<div class="wrap cols2" style="align-items: start">
-<div>
-<p style="margin: 0 0 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #A9A9B0">Por qué empezar aquí</p>
-<p class="serif" style="margin: 0; font-size: clamp(34px,4.4vw,56px); line-height: 1.15">La mayoría invierte en la solución equivocada.<br><span class="ed" style="color: #8EA0FF">El diagnóstico evita ese error.</span></p>
-</div>
-<div style="display: grid; gap: 20px; color: #D4D4D8; font-size: 18px">
-<p style="margin: 0">Muchas personas y empresas pagan por una web, una campaña o un curso cuando el problema real está en la oferta, en el mensaje o en los procesos.</p>
-<p style="margin: 0">Por eso todo en CONNECTA empieza con un diagnóstico: primero identificamos el problema, los recursos y la oportunidad, y después definimos qué construir.</p>
-<p style="margin: 0; color: #FFFFFF; font-weight: 600">Identificamos oportunidades. Construimos sistemas. Desarrollamos negocios.</p>
-</div>
-</div>
-</section>
-
-<section id="como-funciona" style="padding: clamp(72px,9vw,128px) 0">
-<div class="wrap">
-<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Cómo funciona</p>
-<h2 class="serif" style="margin: 0 0 48px; font-size: clamp(34px,4vw,48px); max-width: 20ch">Cuatro pasos, de la conversación al plan</h2>
-<div class="cols">
-<div style="border-top: 2px solid #003FFD; padding-top: 24px"><p style="margin: 0 0 8px; font-weight: 700; color: #003FFD">01</p><h3 class="serif" style="margin: 0 0 10px; font-size: 24px">Cuestionario previo</h3><p style="margin: 0; color: #3A3A40">Nos cuentas en qué etapa estás, qué tienes y qué quieres lograr, para llegar a la sesión con contexto.</p></div>
-<div style="border-top: 2px solid #0A0A0B; padding-top: 24px"><p style="margin: 0 0 8px; font-weight: 700; color: #003FFD">02</p><h3 class="serif" style="margin: 0 0 10px; font-size: 24px">Sesión de diagnóstico</h3><p style="margin: 0; color: #3A3A40">Revisamos juntos tu situación, tus recursos, tus cuellos de botella y tus oportunidades.</p></div>
-<div style="border-top: 2px solid #0A0A0B; padding-top: 24px"><p style="margin: 0 0 8px; font-weight: 700; color: #003FFD">03</p><h3 class="serif" style="margin: 0 0 10px; font-size: 24px">Tu perfil y tu ruta</h3><p style="margin: 0; color: #3A3A40">Identificamos tu etapa, la oportunidad con más potencial y la división de CONNECTA que te corresponde.</p></div>
-<div style="border-top: 2px solid #0A0A0B; padding-top: 24px"><p style="margin: 0 0 8px; font-weight: 700; color: #003FFD">04</p><h3 class="serif" style="margin: 0 0 10px; font-size: 24px">Plan de siguientes pasos</h3><p style="margin: 0; color: #3A3A40">Recibes por escrito tus prioridades y los primeros pasos, para ejecutarlos con nosotros o por tu cuenta.</p></div>
-</div>
-</div>
-</section>
-
-<section style="background: #F4F4F2; padding: clamp(72px,9vw,128px) 0">
-<div class="wrap">
-<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Qué revisamos</p>
-<h2 class="serif" style="margin: 0 0 48px; font-size: clamp(34px,4vw,48px); max-width: 20ch">Cinco áreas de tu proyecto o negocio</h2>
-<div class="cols" style="gap: 1px; background: #E6E6E8; border: 1px solid #E6E6E8">
-<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Valor y capacidades</p><p style="margin: 0; color: #55555C; font-size: 15px">Qué sabes hacer, qué experiencia tienes y qué puede convertirse en oferta.</p></div>
-<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Oferta y mercado</p><p style="margin: 0; color: #55555C; font-size: 15px">A quién ayudas, qué problema resuelves y cuánto vale tu solución.</p></div>
-<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Marca y comunicación</p><p style="margin: 0; color: #55555C; font-size: 15px">Cómo te ve tu mercado y si tu mensaje genera conversaciones.</p></div>
-<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Ventas y adquisición</p><p style="margin: 0; color: #55555C; font-size: 15px">De dónde llegan tus clientes y dónde se pierden en el camino.</p></div>
-<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Procesos y tecnología</p><p style="margin: 0; color: #55555C; font-size: 15px">Qué depende de ti y qué se puede sistematizar, automatizar o delegar.</p></div>
-<div style="background: #FFFFFF; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700">Resultado</p><p style="margin: 0; color: #55555C; font-size: 15px">Tu oportunidad principal, tu etapa y la ruta recomendada dentro del ecosistema.</p></div>
-</div>
-</div>
-</section>
-
-<section style="padding: clamp(72px,9vw,128px) 0">
-<div class="wrap">
-<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Hacia dónde te lleva</p>
-<h2 class="serif" style="margin: 0 0 48px; font-size: clamp(34px,4vw,48px); max-width: 22ch">Según tu etapa, el diagnóstico te conecta con una división</h2>
-<div class="cols">
-<div style="border: 1px solid #E6E6E8; border-radius: 20px; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700; color: #003FFD">Quieres emprender</p><p style="margin: 0 0 14px; color: #3A3A40">Tienes habilidades o una idea y necesitas convertirlas en una oferta clara.</p><p style="margin: 0; font-weight: 600">→ CONNECTA Creadores</p></div>
-<div style="border: 1px solid #E6E6E8; border-radius: 20px; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700; color: #003FFD">Ya emprendes o eres profesional</p><p style="margin: 0 0 14px; color: #3A3A40">Tienes oferta y necesitas posicionarte, comunicarla y vender de forma constante.</p><p style="margin: 0; font-weight: 600">→ CONNECTA Comunicación y Business</p></div>
-<div style="border: 1px solid #E6E6E8; border-radius: 20px; padding: 28px"><p style="margin: 0 0 8px; font-weight: 700; color: #003FFD">Diriges una empresa</p><p style="margin: 0 0 14px; color: #3A3A40">Tu negocio opera y necesitas sistemas, tecnología y dirección para escalar.</p><p style="margin: 0; font-weight: 600">→ CONNECTA Business y Arquitectos</p></div>
-</div>
-</div>
-</section>
-
-<section style="background: #F4F4F2; padding: clamp(72px,9vw,128px) 0">
-<div class="wrap cols2" style="align-items: start">
-<div>
-<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #55555C">Preguntas frecuentes</p>
-<h2 class="serif" style="margin: 0; font-size: clamp(34px,4vw,48px)">Lo que suelen preguntarnos</h2>
-</div>
-<div style="display: grid; gap: 28px">
-<div><p style="margin: 0 0 6px; font-weight: 700">¿Tengo que contratar algo después?</p><p style="margin: 0; color: #3A3A40">No. El plan es tuyo y puedes ejecutarlo por tu cuenta. Si quieres que lo hagamos juntos, te proponemos la división adecuada.</p></div>
-<div><p style="margin: 0 0 6px; font-weight: 700">¿Necesito tener un negocio funcionando?</p><p style="margin: 0; color: #3A3A40">No. El diagnóstico sirve desde la idea hasta la empresa en operación; cambia lo que revisamos, no el proceso.</p></div>
-<div><p style="margin: 0 0 6px; font-weight: 700">¿Qué debo preparar?</p><p style="margin: 0; color: #3A3A40">Solo el cuestionario previo y, si los tienes, tus números básicos: ventas, clientes y de dónde llegan.</p></div>
-<div><p style="margin: 0 0 6px; font-weight: 700">¿Cuánto cuesta?</p><p style="margin: 0; color: #3A3A40">[PRECIO DEL DIAGNÓSTICO O “SIN COSTO”, Y SI SE DESCUENTA AL CONTRATAR UNA DIVISIÓN]</p></div>
-</div>
-</div>
-</section>
-
-
-<section id="agendar" style="padding: clamp(72px,9vw,128px) 0">
-<div class="wrap">
-<div style="background: #0A0A0B; color: #FFFFFF; border-radius: 28px; padding: clamp(32px,5vw,72px)">
-<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #8EA0FF">Haz tu diagnóstico</p>
-<h2 class="serif" style="margin: 0 0 20px; font-size: clamp(34px,4.4vw,56px); line-height: 1.08; max-width: 18ch">Identificamos tu valor y lo convertimos en oportunidades</h2>
-<p style="margin: 0 0 36px; color: #D4D4D8; max-width: 620px">Responde el diagnóstico en unos 5 minutos y, al terminar, agenda tu llamada para revisarlo juntos.</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#cuestionario" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Hacer mi diagnóstico</a>
-<a href="index.html#ecosistema" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Conocer el ecosistema</a>
-</div>
-<p style="margin: 28px 0 0; font-size: 14px; color: #A9A9B0">[Pendiente: enlace para agendar llamadas · correo · Instagram]</p>
-</div>
-</div>
-</section>
-<footer style="background: #0A0A0B; color: #A9A9B0; padding: 56px 0 40px; font-size: 14px">
-<div class="wrap" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: end">
-<div>
-<img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MTAgMTYwIiB3aWR0aD0iODEwIiBoZWlnaHQ9IjE2MCI+PHBhdGggZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzQxLDk4IEw3NDEsMTA1IEw3NDAsMTA2IEw3MzksMTA5IEw3MzgsMTEwIEw3MzcsMTEwIEw3MzUsMTEyIEw3MzQsMTEyIEw3MzMsMTEzIEw3MzEsMTEzIEw3MzAsMTE0IEw3MjgsMTE0IEw3MjcsMTEzIEw3MjQsMTEzIEw3MjAsMTA5IEw3MjAsMTA1IEw3MjEsMTA0IEw3MjEsMTAzIEw3MjMsMTAxIEw3MjQsMTAxIEw3MjcsOTkgTDczMiw5OSBMNzMzLDk4IEw3MzcsOTggTDczOCw5NyBMNzQwLDk3IFogTTM4MCw3OCBMMzkwLDc4IEwzOTUsODIgTDM5NSw4MyBMMzk3LDg1IEwzOTcsODcgTDM5OCw4OCBMMzk4LDEwMCBMMzk3LDEwMSBMMzk3LDEwMyBMMzk2LDEwNCBMMzk2LDEwNSBMMzkyLDEwOSBMMzkxLDEwOSBMMzkwLDExMCBMMzg4LDExMCBMMzg3LDExMSBMMzgyLDExMSBMMzgxLDExMCBMMzc5LDExMCBMMzc4LDEwOSBMMzc3LDEwOSBMMzc0LDEwNiBMMzc0LDEwNSBMMzcyLDEwMiBMMzcyLDEwMCBMMzcxLDk5IEwzNzEsODkgTDM3Miw4OCBMMzcyLDg2IEwzNzMsODUgTDM3Myw4NCBMMzc4LDc5IEwzNzksNzkgWiBNNTU5LDg2IEw1NjAsODUgTDU2MCw4MyBMNTY1LDc4IEw1NjYsNzggTDU2Nyw3NyBMNTY5LDc3IEw1NzAsNzYgTDU3NCw3NiBMNTc1LDc3IEw1NzcsNzcgTDU3OCw3OCBMNTc5LDc4IEw1ODMsODIgTDU4Myw4MyBMNTg0LDg0IEw1ODQsODcgTDU4Myw4OCBMNTYwLDg4IEw1NTksODcgWiBNNzEzLDY5IEw3MDksNzMgTDcwOSw3NCBMNzA3LDc3IEw3MDcsODAgTDcwNiw4MSBMNzA2LDgzIEw3MTYsODMgTDcxNyw4NCBMNzIxLDg0IEw3MjEsODIgTDcyMyw4MCBMNzIzLDc5IEw3MjQsNzggTDcyNSw3OCBMNzI4LDc2IEw3MzQsNzYgTDczNSw3NyBMNzM3LDc3IEw3NDAsODAgTDc0MCw4MSBMNzQxLDgyIEw3NDEsODUgTDczOSw4NyBMNzM4LDg3IEw3MzcsODggTDczMyw4OCBMNzMyLDg5IEw3MjQsODkgTDcyMyw5MCBMNzIwLDkwIEw3MTksOTEgTDcxNiw5MSBMNzE1LDkyIEw3MTQsOTIgTDcxMyw5MyBMNzEwLDk0IEw3MDYsOTggTDcwNiw5OSBMNzA1LDEwMCBMNzA1LDEwMiBMNzA0LDEwMyBMNzA0LDExMiBMNzA1LDExMyBMNzA1LDExNSBMNzA2LDExNiBMNzA2LDExNyBMNzExLDEyMiBMNzEyLDEyMiBMNzE1LDEyNCBMNzE4LDEyNCBMNzE5LDEyNSBMNzI3LDEyNSBMNzI4LDEyNCBMNzMxLDEyNCBMNzMyLDEyMyBMNzMzLDEyMyBMNzM0LDEyMiBMNzM3LDEyMSBMNzQxLDExNyBMNzQyLDExOCBMNzQyLDEyMiBMNzQzLDEyMyBMNzU4LDEyMyBMNzU4LDEyMCBMNzU3LDExOSBMNzU3LDgyIEw3NTYsODEgTDc1Niw3NyBMNzU1LDc2IEw3NTQsNzMgTDc0OCw2NyBMNzQ3LDY3IEw3NDYsNjYgTDc0NCw2NiBMNzQzLDY1IEw3NDEsNjUgTDc0MCw2NCBMNzI0LDY0IEw3MjMsNjUgTDcyMCw2NSBMNzE5LDY2IEw3MTYsNjcgTDcxNCw2OSBaIE01MjgsNjYgTDUyNyw2NiBMNTI2LDY1IEw1MjQsNjUgTDUyMyw2NCBMNTEwLDY0IEw1MDksNjUgTDUwNiw2NiBMNTA0LDY4IEw1MDMsNjggTDQ5OSw3MyBMNDk4LDcyIEw0OTgsNjUgTDQ4Miw2NSBMNDgyLDEyMyBMNDk4LDEyMyBMNDk4LDg5IEw0OTksODggTDQ5OSw4NiBMNTAwLDg1IEw1MDEsODIgTDUwNCw3OSBMNTA2LDc5IEw1MDcsNzggTDUxMyw3OCBMNTE0LDc5IEw1MTcsODAgTDUxOSw4MiBMNTE5LDgzIEw1MjAsODQgTDUyMCw4NiBMNTIxLDg3IEw1MjEsMTIzIEw1MzcsMTIzIEw1MzcsODAgTDUzNiw3OSBMNTM2LDc2IEw1MzUsNzUgTDUzNCw3MiBaIE00MjAsNjUgTDQyMCwxMjMgTDQzNiwxMjMgTDQzNiw4OSBMNDM3LDg4IEw0MzcsODUgTDQzOCw4NCBMNDM4LDgzIEw0NDIsNzkgTDQ0NCw3OSBMNDQ1LDc4IEw0NTEsNzggTDQ1Miw3OSBMNDU1LDgwIEw0NTcsODIgTDQ1Nyw4MyBMNDU4LDg0IEw0NTgsODYgTDQ1OSw4NyBMNDU5LDEyMyBMNDYxLDEyMyBMNDYyLDEyNCBMNDYzLDEyMyBMNDY0LDEyMyBMNDY1LDEyNCBMNDY4LDEyNCBMNDY5LDEyMyBMNDczLDEyMyBMNDc0LDEyNCBMNDc1LDEyNCBMNDc1LDgxIEw0NzQsODAgTDQ3NCw3NyBMNDczLDc2IEw0NzMsNzUgTDQ3Miw3NCBMNDcxLDcxIEw0NjcsNjcgTDQ2Niw2NyBMNDYxLDY0IEw0NDgsNjQgTDQ0Nyw2NSBMNDQ2LDY1IEw0NDUsNjYgTDQ0Miw2NyBMNDM3LDcyIEw0MzYsNzEgTDQzNiw2NSBaIE0zNzcsNjQgTDM3Niw2NSBMMzc0LDY1IEwzNzMsNjYgTDM3MSw2NiBMMzcwLDY3IEwzNjksNjcgTDM2Nyw2OSBMMzY2LDY5IEwzNjAsNzUgTDM2MCw3NiBMMzU5LDc3IEwzNTksNzggTDM1Niw4MyBMMzU2LDg2IEwzNTUsODcgTDM1NSwxMDIgTDM1NiwxMDMgTDM1NiwxMDUgTDM1NywxMDYgTDM1NywxMDggTDM1OCwxMDkgTDM1OSwxMTIgTDM2MSwxMTQgTDM2MSwxMTUgTDM2OCwxMjEgTDM2OSwxMjEgTDM3MiwxMjMgTDM3NCwxMjMgTDM3NSwxMjQgTDM3OSwxMjQgTDM4MCwxMjUgTDM5MCwxMjUgTDM5MSwxMjQgTDM5NCwxMjQgTDM5NSwxMjMgTDM5NywxMjMgTDM5OCwxMjIgTDQwMSwxMjEgTDQwMywxMTkgTDQwNCwxMTkgTDQwOSwxMTQgTDQwOSwxMTMgTDQxMSwxMTEgTDQxMSwxMTAgTDQxMywxMDcgTDQxMywxMDUgTDQxNCwxMDQgTDQxNCwxMDAgTDQxNSw5OSBMNDE1LDg5IEw0MTQsODggTDQxNCw4NCBMNDEzLDgzIEw0MTMsODIgTDQxMiw4MSBMNDEyLDc5IEw0MTEsNzggTDQxMSw3NyBMNDA5LDc1IEw0MDksNzQgTDQwNSw3MCBMNDA0LDcwIEw0MDIsNjggTDQwMSw2OCBMMzk2LDY1IEwzOTQsNjUgTDM5Myw2NCBaIE02MjYsNjQgTDYyNSw2NSBMNjIzLDY1IEw2MjIsNjYgTDYyMSw2NiBMNjIwLDY3IEw2MTcsNjggTDYxNSw3MCBMNjE0LDcwIEw2MTEsNzMgTDYxMSw3NCBMNjA5LDc2IEw2MDksNzcgTDYwNiw4MiBMNjA2LDg0IEw2MDUsODUgTDYwNSw4OSBMNjA0LDkwIEw2MDQsOTggTDYwNSw5OSBMNjA1LDEwNCBMNjA2LDEwNSBMNjA2LDEwNyBMNjA3LDEwOCBMNjA3LDExMCBMNjA5LDExMiBMNjA5LDExMyBMNjEyLDExNiBMNjEyLDExNyBMNjEzLDExOCBMNjE0LDExOCBMNjE2LDEyMCBMNjE3LDEyMCBMNjE5LDEyMiBMNjIxLDEyMiBMNjI0LDEyNCBMNjI3LDEyNCBMNjI4LDEyNSBMNjM5LDEyNSBMNjQwLDEyNCBMNjQ0LDEyNCBMNjQ1LDEyMyBMNjQ2LDEyMyBMNjQ3LDEyMiBMNjQ5LDEyMiBMNjUxLDEyMCBMNjUyLDEyMCBMNjU4LDExNCBMNjU4LDExMyBMNjYwLDExMCBMNjYwLDEwOCBMNjYxLDEwNyBMNjYxLDEwNCBMNjU4LDEwNCBMNjU3LDEwMyBMNjUwLDEwMyBMNjQ5LDEwMiBMNjQ2LDEwMiBMNjQ2LDEwMyBMNjQ1LDEwNCBMNjQ0LDEwNyBMNjQyLDEwOSBMNjQxLDEwOSBMNjQwLDExMCBMNjM4LDExMCBMNjM3LDExMSBMNjMxLDExMSBMNjMwLDExMCBMNjI4LDExMCBMNjIzLDEwNSBMNjIzLDEwNCBMNjIxLDEwMSBMNjIxLDg4IEw2MjIsODcgTDYyMiw4NSBMNjI2LDgwIEw2MjcsODAgTDYzMCw3OCBMNjM5LDc4IEw2NDAsNzkgTDY0MSw3OSBMNjQ1LDgzIEw2NDYsODYgTDY1Myw4NiBMNjU0LDg1IEw2NjAsODUgTDY2MSw4NCBMNjYxLDgzIEw2NjAsODIgTDY2MCw3OSBMNjU5LDc4IEw2NTgsNzUgTDY1MSw2OCBMNjUwLDY4IEw2NDUsNjUgTDY0Myw2NSBMNjQyLDY0IEw2MzYsNjQgTDYzNSw2MyBMNjMzLDYzIEw2MzIsNjQgWiBNNTY0LDY0IEw1NjMsNjUgTDU2MSw2NSBMNTYwLDY2IEw1NTksNjYgTDU1OCw2NyBMNTU1LDY4IEw1NTIsNzEgTDU1MSw3MSBMNTUwLDcyIEw1NTAsNzMgTDU0Nyw3NiBMNTQ3LDc3IEw1NDQsODIgTDU0NCw4NSBMNTQzLDg2IEw1NDMsOTAgTDU0Miw5MSBMNTQyLDk3IEw1NDMsOTggTDU0MywxMDMgTDU0NCwxMDQgTDU0NCwxMDYgTDU0NSwxMDcgTDU0NSwxMDkgTDU0NiwxMTAgTDU0NiwxMTEgTDU0OCwxMTMgTDU0OCwxMTQgTDU1NCwxMjAgTDU1NSwxMjAgTDU2MCwxMjMgTDU2MiwxMjMgTDU2MywxMjQgTDU2NiwxMjQgTDU2NywxMjUgTDU3NywxMjUgTDU3OCwxMjQgTDU4MiwxMjQgTDU4MywxMjMgTDU4NSwxMjMgTDU4NiwxMjIgTDU4NywxMjIgTDU4OCwxMjEgTDU5MSwxMjAgTDU5NiwxMTUgTDU5NiwxMTQgTDU5NywxMTMgTDU5NywxMTIgTDU5OCwxMTEgTDU5OSwxMDggTDU5NywxMDggTDU5NiwxMDcgTDU5MiwxMDcgTDU5MSwxMDYgTDU4NywxMDYgTDU4NiwxMDUgTDU4NSwxMDUgTDU3OSwxMTEgTDU3NywxMTEgTDU3NiwxMTIgTDU2OSwxMTIgTDU2OCwxMTEgTDU2NSwxMTAgTDU2MSwxMDYgTDU2MSwxMDUgTDU2MCwxMDQgTDU2MCwxMDIgTDU1OSwxMDEgTDU1OSw5OSBMNTYwLDk4IEw2MDAsOTggTDYwMCw4NyBMNTk5LDg2IEw1OTksODMgTDU5OCw4MiBMNTk4LDgwIEw1OTcsNzkgTDU5Nyw3OCBMNTk2LDc3IEw1OTUsNzQgTDU4OSw2OCBMNTg4LDY4IEw1ODYsNjYgTDU4NCw2NiBMNTgzLDY1IEw1ODEsNjUgTDU4MCw2NCBMNTczLDY0IEw1NzIsNjMgTDU3MSw2MyBMNTcwLDY0IFogTTMxNiw2NCBMMzE1LDY1IEwzMTMsNjUgTDMxMiw2NiBMMzEwLDY2IEwzMDksNjcgTDMwOCw2NyBMMzA2LDY5IEwzMDUsNjkgTDMwMCw3NCBMMzAwLDc1IEwyOTgsNzcgTDI5OCw3OCBMMjk2LDgxIEwyOTYsODMgTDI5NSw4NCBMMjk1LDg2IEwyOTQsODcgTDI5NCwxMDEgTDI5NSwxMDIgTDI5NSwxMDUgTDI5NiwxMDYgTDI5NiwxMDggTDI5NywxMDkgTDI5NywxMTAgTDI5OSwxMTIgTDI5OSwxMTMgTDMwMSwxMTUgTDMwMSwxMTYgTDMwMywxMTggTDMwNCwxMTggTDMwNiwxMjAgTDMwNywxMjAgTDMwOSwxMjIgTDMxMCwxMjIgTDMxMSwxMjMgTDMxMywxMjMgTDMxNCwxMjQgTDMxNywxMjQgTDMxOCwxMjUgTDMzMCwxMjUgTDMzMSwxMjQgTDMzNCwxMjQgTDMzNSwxMjMgTDMzNywxMjMgTDMzOCwxMjIgTDMzOSwxMjIgTDM0MSwxMjAgTDM0MiwxMjAgTDM0OCwxMTQgTDM0OCwxMTMgTDM1MCwxMTAgTDM1MCwxMDggTDM1MSwxMDcgTDM1MSwxMDQgTDM0NiwxMDQgTDM0NSwxMDMgTDMzOSwxMDMgTDMzOCwxMDIgTDMzNiwxMDIgTDMzNSwxMDUgTDMzMCwxMTAgTDMyOCwxMTAgTDMyNywxMTEgTDMyMSwxMTEgTDMyMCwxMTAgTDMxOCwxMTAgTDMxMiwxMDQgTDMxMiwxMDMgTDMxMSwxMDIgTDMxMSw5OSBMMzEwLDk4IEwzMTAsOTAgTDMxMSw4OSBMMzExLDg3IEwzMTIsODYgTDMxMyw4MyBMMzE3LDc5IEwzMTgsNzkgTDMxOSw3OCBMMzI4LDc4IEwzMzMsODEgTDMzMyw4MiBMMzM1LDg0IEwzMzUsODYgTDM0NCw4NiBMMzQ1LDg1IEwzNTEsODUgTDM1MSw4MiBMMzUwLDgxIEwzNTAsNzkgTDM0OSw3OCBMMzQ4LDc1IEwzNDYsNzMgTDM0Niw3MiBMMzQ0LDcwIEwzNDMsNzAgTDM0MCw2NyBMMzM5LDY3IEwzMzgsNjYgTDMzNiw2NiBMMzM1LDY1IEwzMzMsNjUgTDMzMiw2NCBMMzI3LDY0IEwzMjYsNjMgTDMyMyw2MyBMMzIyLDY0IFogTTY3Miw0NiBMNjcyLDY0IEw2NzEsNjUgTDY2Myw2NSBMNjYzLDc4IEw2NzEsNzggTDY3Miw3OSBMNjcyLDExMSBMNjczLDExMiBMNjczLDExNSBMNjc0LDExNiBMNjc1LDExOSBMNjc3LDEyMSBMNjc4LDEyMSBMNjgxLDEyMyBMNjgzLDEyMyBMNjg0LDEyNCBMNjk4LDEyNCBMNjk5LDEyMyBMNzAwLDEyMyBMNzAwLDExMCBMNjk5LDExMCBMNjk4LDExMSBMNjkzLDExMSBMNjkyLDExMCBMNjkxLDExMCBMNjg5LDEwOCBMNjg5LDEwNyBMNjg4LDEwNiBMNjg4LDc5IEw2ODksNzggTDcwMCw3OCBMNzAwLDY1IEw2ODksNjUgTDY4OCw2NCBMNjg4LDQ2IFogTTIyMSwxNiBMMjIxLDE0NyBMMjIyLDE0NyBMMjIyLDE2IFogTTkyLDE0IEw4MywxNCBMODIsMTMgTDgxLDEzIEw4MCwxNCBMNzAsMTQgTDY5LDE1IEw2NSwxNSBMNjQsMTYgTDYxLDE2IEw2MCwxNyBMNTgsMTcgTDU1LDE5IEw1MywxOSBMNTIsMjAgTDUxLDIwIEw1MCwyMSBMNDcsMjIgTDQ1LDI0IEw0MiwyNSBMMzksMjggTDM4LDI4IEwyOSwzNyBMMjksMzggTDI2LDQxIEwyNiw0MiBMMjQsNDQgTDIzLDQ3IEwyMSw0OSBMMjEsNTAgTDIwLDUxIEwyMCw1MyBMMTgsNTYgTDE4LDU4IEwxNyw1OSBMMTcsNjEgTDE2LDYyIEwxNiw2NCBMMTUsNjUgTDE1LDcwIEwxNCw3MSBMMTQsOTAgTDE1LDkxIEwxNSw5NSBMMTYsOTYgTDE2LDk5IEwxNywxMDAgTDE3LDEwMiBMMTgsMTAzIEwxOCwxMDUgTDE5LDEwNiBMMTksMTA3IEwyMCwxMDggTDIwLDEwOSBMMjEsMTEwIEwyMSwxMTEgTDIyLDExMiBMMjMsMTE1IEwyNSwxMTcgTDI1LDExOCBMMjgsMTIxIEwyOCwxMjIgTDM5LDEzMyBMNDAsMTMzIEw0MiwxMzUgTDQzLDEzNSBMNDUsMTM3IEw0NiwxMzcgTDQ4LDEzOSBMNDksMTM5IEw1MiwxNDEgTDU0LDE0MSBMNTUsMTQyIEw1NiwxNDIgTDU3LDE0MyBMNTksMTQzIEw2MCwxNDQgTDYzLDE0NCBMNjQsMTQ1IEw2OCwxNDUgTDY5LDE0NiBMODIsMTQ2IEw4MiwxMjQgTDcyLDEyNCBMNzEsMTIzIEw2OCwxMjMgTDY3LDEyMiBMNjUsMTIyIEw2NCwxMjEgTDYyLDEyMSBMNjEsMTIwIEw1OCwxMTkgTDU2LDExNyBMNTUsMTE3IEw0NiwxMDkgTDQ2LDEwOCBMNDIsMTAzIEw0MiwxMDIgTDQxLDEwMSBMNDEsMTAwIEwzOCw5NSBMMzgsOTMgTDM3LDkyIEwzNyw4OSBMMzYsODggTDM2LDczIEwzNyw3MiBMMzcsNjggTDM4LDY3IEwzOCw2NSBMMzksNjQgTDM5LDYzIEw0MCw2MiBMNDAsNjEgTDQxLDYwIEw0Miw1NyBMNDQsNTUgTDQ0LDU0IEw1NCw0NCBMNTUsNDQgTDU3LDQyIEw1OCw0MiBMNTksNDEgTDYwLDQxIEw2NSwzOCBMNjcsMzggTDY4LDM3IEw3MSwzNyBMNzIsMzYgTDg5LDM2IEw5MCwzNyBMOTMsMzcgTDk2LDM5IEw5OCwzOSBMOTksNDAgTDEwMiw0MSBMMTA0LDQzIEwxMDUsNDMgTDEwNyw0NSBMMTA4LDQ1IEwxMTYsNTMgTDExNiw1NCBMMTE4LDU2IEwxMTgsNTcgTDExOSw1OCBMMTE5LDU5IEwxMjIsNjQgTDEyMiw2NiBMMTIzLDY3IEwxMjMsNzAgTDEyNCw3MSBMMTQ1LDcxIEwxNDUsNjUgTDE0NCw2NCBMMTQ0LDYxIEwxNDMsNjAgTDE0Myw1OCBMMTQyLDU3IEwxNDIsNTUgTDE0MCw1MiBMMTQwLDUwIEwxMzksNDkgTDEzOSw0OCBMMTM3LDQ2IEwxMzYsNDMgTDEzNCw0MSBMMTM0LDQwIEwxMzEsMzcgTDEzMSwzNiBMMTI0LDI5IEwxMjMsMjkgTDExOSwyNSBMMTE4LDI1IEwxMTYsMjMgTDExNSwyMyBMMTE0LDIyIEwxMTMsMjIgTDExMiwyMSBMMTExLDIxIEwxMDYsMTggTDEwNCwxOCBMMTAzLDE3IEwxMDEsMTcgTDEwMCwxNiBMOTgsMTYgTDk3LDE1IEw5MywxNSBaIi8+PHBhdGggZmlsbD0iIzAwM0ZGRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTI3LDExMiBMMTI2LDExMyBMMTI0LDExMyBMMTIzLDExNCBMMTIwLDExNSBMMTE3LDExOCBMMTE3LDExOSBMMTE1LDEyMSBMMTE1LDEyMiBMMTE0LDEyMyBMMTE0LDEyNSBMMTEzLDEyNiBMMTEzLDEzNCBMMTE0LDEzNSBMMTE0LDEzNyBMMTE1LDEzOCBMMTE1LDEzOSBMMTIxLDE0NSBMMTIyLDE0NSBMMTIzLDE0NiBMMTI1LDE0NiBMMTI2LDE0NyBMMTM0LDE0NyBMMTM1LDE0NiBMMTM3LDE0NiBMMTM4LDE0NSBMMTM5LDE0NSBMMTQ1LDEzOSBMMTQ1LDEzOCBMMTQ3LDEzNSBMMTQ3LDEyNCBMMTQ2LDEyMyBMMTQ2LDEyMSBMMTQzLDExOCBMMTQzLDExNyBMMTQyLDExNiBMMTQxLDExNiBMMTM5LDExNCBMMTM4LDExNCBMMTM3LDExMyBMMTM1LDExMyBMMTM0LDExMiBaIE03NzcsMTAwIEw3NzYsMTAxIEw3NzMsMTAyIEw3NzEsMTA0IEw3NzEsMTA1IEw3NjksMTA4IEw3NjksMTE2IEw3NzAsMTE3IEw3NzEsMTIwIEw3NzYsMTI0IEw3NzksMTI0IEw3ODAsMTI1IEw3ODMsMTI1IEw3ODQsMTI0IEw3ODYsMTI0IEw3ODcsMTIzIEw3OTAsMTIyIEw3OTIsMTIwIEw3OTIsMTE5IEw3OTQsMTE2IEw3OTQsMTA4IEw3OTMsMTA3IEw3OTMsMTA2IEw3OTEsMTA0IEw3OTEsMTAzIEw3OTAsMTAzIEw3ODgsMTAxIEw3ODcsMTAxIEw3ODYsMTAwIFoiLz48L3N2Zz4=" alt="connecta." style="height: 36px; width: auto; display: block; margin-bottom: 16px">
-<p style="margin: 0">Conecta con tu valor. Crea oportunidades.</p>
-</div>
-<p style="margin: 0">Creadores · Comunicación · Business · Arquitectos</p>
-<p style="margin: 0">© 2026 CONNECTA</p>
-</div>
-</footer>
-</div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/scenes.js"></script>
+  <script src="js/site.js"></script>
+  <script src="js/diagnostico.js"></script>
 </body>
 </html>
