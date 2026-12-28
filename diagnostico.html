@@ -35,7 +35,7 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 <a href="index.html#ecosistema" style="color: #3A3A40; text-decoration: none">Ecosistema</a>
 <a href="login.html" style="color: #3A3A40; text-decoration: none">Iniciar sesión</a>
 </nav>
-<a href="#cuestionario" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">Quiero mi diagnóstico</a>
+<a href="#cuestionario" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 999px; min-height: 44px; display: inline-flex; align-items: center">Hacer mi diagnóstico</a>
 </div>
 </header>
 <section style="padding: clamp(72px,10vw,140px) 0 clamp(64px,8vw,112px)">
@@ -44,7 +44,7 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 <h1 class="serif" style="margin: 0; font-size: clamp(44px,7.5vw,96px); line-height: 1.02; max-width: 15ch">Antes de construir, <span class="ed" style="color: #003FFD">entendemos tu valor.</span></h1>
 <p style="margin: 32px 0 0; font-size: clamp(18px,2vw,22px); max-width: 660px; color: #3A3A40">En una sesión revisamos dónde estás, qué tienes y qué te frena. Sales con tu oportunidad principal identificada y una ruta clara para avanzar, aunque decidas no trabajar con nosotros.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px">
-<a href="#cuestionario" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Agendar mi diagnóstico</a>
+<a href="#cuestionario" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Hacer mi diagnóstico</a>
 <a href="#como-funciona" style="border: 1px solid #0A0A0B; color: #0A0A0B; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Cómo funciona</a>
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 12px 40px; margin-top: 80px; padding-top: 28px; border-top: 1px solid #E6E6E8; font-weight: 600; font-size: 15px; color: #3A3A40">
@@ -244,16 +244,17 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 
 <!-- Final -->
 <div class="dx-done" id="dxDone" hidden>
-<p style="margin:0 0 6px;color:#6B8FFF;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">No salgas de la página</p>
-<h3 class="serif" style="margin:0 0 20px;font-size:clamp(26px,3.4vw,38px);line-height:1.1">Estamos preparando tu diagnóstico</h3>
-<div class="vph" style="margin-bottom:24px"><div><div class="play"></div><b>[VIDEO 3: qué sigue después del diagnóstico]</b><span>Espacio para tu video mientras se prepara su diagnóstico</span></div></div>
+<p style="margin:0 0 6px;color:#6B8FFF;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase">Último paso</p>
+<h3 class="serif" style="margin:0 0 12px;font-size:clamp(26px,3.4vw,38px);line-height:1.1">Agenda tu llamada de diagnóstico</h3>
+<p style="margin:0 0 24px;color:#D4D4D8">Ya tenemos tus respuestas. Elige el día y la hora de tu llamada para revisar juntos tu diagnóstico.</p>
+<a id="dxAgenda" href="#agendar" class="dx-next" style="text-decoration:none;margin-bottom:28px">Agendar mi llamada →</a>
+<div class="vph" style="margin-bottom:24px"><div><div class="play"></div><b>[VIDEO 3: qué pasa en la llamada de diagnóstico]</b><span>Espacio para tu video corto antes de agendar</span></div></div>
 <ul class="steps" id="dxSteps">
 <li>Leyendo tus números</li>
 <li>Ubicando dónde se frena tu negocio</li>
 <li>Eligiendo tu división dentro de CONNECTA</li>
-<li>Armando tus siguientes pasos</li>
+<li>Preparando tu llamada</li>
 </ul>
-<a href="#agendar" class="dx-next" style="margin-top:28px;text-decoration:none">Agendar mi sesión por WhatsApp →</a>
 </div>
 </form>
 </div>
@@ -263,6 +264,9 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 (function(){
   // Pega aquí el enlace de tu aplicación web de Apps Script (termina en /exec)
   var ENDPOINT = "";
+  // Pega aquí el enlace de tu página para agendar llamadas (Calendly, Google Calendar, etc.)
+  var AGENDA_URL = "";
+  if(AGENDA_URL){ var ag=document.getElementById('dxAgenda'); ag.href=AGENDA_URL; ag.target='_blank'; ag.rel='noopener'; }
   var form=document.getElementById('dx'), steps=[].slice.call(form.querySelectorAll('.dx-step'));
   var i=0, total=steps.length;
   var label=document.getElementById('dxLabel'), pct=document.getElementById('dxPct'), fill=document.getElementById('dxFill');
@@ -273,7 +277,7 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
     label.textContent=steps[n].dataset.label+' · '+(n+1)+' de '+total;
     pct.textContent=p+'%'; fill.style.width=p+'%';
     back.style.visibility=n===0?'hidden':'visible';
-    next.textContent=n===total-1?'Quiero mi diagnóstico →':'Siguiente →';
+    next.textContent=n===total-1?'Terminar y agendar mi llamada →':'Siguiente →';
     err.textContent='';
   }
   function valid(s){
@@ -311,9 +315,9 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
     if(!valid(steps[i])) return;
     if(i<total-1){ i++; show(i); form.scrollIntoView({behavior:'smooth',block:'start'}); return; }
     next.disabled=true; next.textContent='Enviando…';
-    if(!ENDPOINT){ next.disabled=false; next.textContent='Quiero mi diagnóstico →'; err.textContent='Estamos activando el formulario. Mientras tanto, escríbenos por WhatsApp para agendar tu diagnóstico.'; return; }
+    if(!ENDPOINT){ next.disabled=false; next.textContent='Terminar y agendar mi llamada →'; err.textContent='Estamos activando el formulario. Inténtalo de nuevo en unas horas.'; return; }
     fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:payload()}).then(finish,function(){
-      next.disabled=false; next.textContent='Quiero mi diagnóstico →';
+      next.disabled=false; next.textContent='Terminar y agendar mi llamada →';
       err.textContent='No pudimos enviar tus respuestas. Revisa tu conexión e inténtalo de nuevo.';
     });
   });
@@ -395,14 +399,14 @@ input,select,textarea{font:inherit;padding:14px 16px;border:1px solid #C9C9CE;bo
 <section id="agendar" style="padding: clamp(72px,9vw,128px) 0">
 <div class="wrap">
 <div style="background: #0A0A0B; color: #FFFFFF; border-radius: 28px; padding: clamp(32px,5vw,72px)">
-<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #8EA0FF">Agenda tu diagnóstico</p>
+<p style="margin: 0 0 16px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #8EA0FF">Haz tu diagnóstico</p>
 <h2 class="serif" style="margin: 0 0 20px; font-size: clamp(34px,4.4vw,56px); line-height: 1.08; max-width: 18ch">Identificamos tu valor y lo convertimos en oportunidades</h2>
-<p style="margin: 0 0 36px; color: #D4D4D8; max-width: 620px">Escríbenos por WhatsApp con tu nombre y la etapa en la que estás. Te enviamos el cuestionario previo y los horarios disponibles.</p>
+<p style="margin: 0 0 36px; color: #D4D4D8; max-width: 620px">Responde el diagnóstico en unos 5 minutos y, al terminar, agenda tu llamada para revisarlo juntos.</p>
 <div style="display: flex; flex-wrap: wrap; gap: 12px">
-<a href="#agendar" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Agendar por WhatsApp</a>
+<a href="#cuestionario" style="background: #003FFD; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Hacer mi diagnóstico</a>
 <a href="index.html#ecosistema" style="border: 1px solid #FFFFFF; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 16px 28px; border-radius: 999px; min-height: 52px; display: inline-flex; align-items: center">Conocer el ecosistema</a>
 </div>
-<p style="margin: 28px 0 0; font-size: 14px; color: #A9A9B0">[Pendiente: enlace de WhatsApp o agenda · correo · Instagram]</p>
+<p style="margin: 28px 0 0; font-size: 14px; color: #A9A9B0">[Pendiente: enlace para agendar llamadas · correo · Instagram]</p>
 </div>
 </div>
 </section>
