@@ -9,11 +9,11 @@
   if (gsap && ST) gsap.registerPlugin(ST);
 
   /* Navegación: se vuelve sólida al bajar; CTA de esquina aparece después del hero */
-  var nav = d.querySelector('.nav'), corner = d.querySelector('.corner-cta');
+  var nav = d.querySelector('.nav'), corner = d.querySelector('.corner-cta'), cierre = d.querySelector('.fan') || d.querySelector('.final'); /* el botón flotante se esconde donde ya hay otro botón */
   function onScroll() {
     var y = window.scrollY;
     if (nav) nav.classList.toggle('is-solid', y > 24);
-    if (corner) corner.classList.toggle('is-on', y > window.innerHeight * 0.9 && (window.innerHeight + y) < d.body.scrollHeight - 260);
+    if (corner) corner.classList.toggle('is-on', y > window.innerHeight * 0.9 && (window.innerHeight + y) < d.body.scrollHeight - 260 && !(cierre && cierre.getBoundingClientRect().top < window.innerHeight));
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
