@@ -6,8 +6,7 @@
 (function () {
   'use strict';
   var ENDPOINT = '';            /* por llenar: URL que recibe las respuestas (Google Sheets, CRM o Supabase) */
-  var LINK_LLAMADA = '';        /* por llenar: enlace del calendario para la llamada de 20 min */
-  var LINK_REPORTE = '';        /* por llenar: enlace de pago del reporte de 33 USD */
+  var LINK_LLAMADA = 'https://calendly.com/tfxbull22/30min'; /* calendario para la llamada de 30 min */
 
   var d = document, gsap = window.gsap, S = window.ConnectaScenes;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -42,6 +41,8 @@
     { id: 'nombre', area: null, type: 'text', q: ['Falta tu nombre', 'en el mapa.'], ph: 'Tu nombre' },
     { id: 'contacto', area: null, type: 'contact', q: ['¿A dónde te mandamos', 'tu lectura?'], hint: 'Con esto te ubicamos cuando agendes tu llamada.' }
   ];
+  /* sin ENDPOINT no se piden datos de contacto: no llegarían a nadie. Al conectarlo, la pantalla vuelve sola */
+  if (!ENDPOINT) Q = Q.filter(function (q) { return q.id !== 'contacto'; });
 
   /* ---------- estado ---------- */
   var A = {}, i = -1, touched = {}, asked = {};
@@ -305,17 +306,14 @@
     if (net) AREAS.forEach(function (_, k) { net.light(k, 0.35 + sc[k] * 0.65); net.mark(k, weak.indexOf(k) > -1); });
     [].forEach.call(lab, function (l, k) { l.classList.add('on'); l.classList.toggle('weak', weak.indexOf(k) > -1); });
     var rows = AREAS.map(function (n, k) { var w = weak.indexOf(k) > -1; return '<div class="res__row' + (w ? ' weak' : '') + '"><span>' + n + '</span><span class="res__bar"><i data-v="' + sc[k].toFixed(2) + '"></i></span><b>' + word(sc[k]) + '</b></div>'; }).join('');
-    var llamada = LINK_LLAMADA ? '<a class="btn btn--primary btn--block" href="' + esc(LINK_LLAMADA) + '">Agendar mi llamada de 20 min ' + arrow + '</a>' : '<button class="btn btn--primary btn--block" type="button" id="callTodo">Agendar mi llamada de 20 min ' + arrow + '</button>';
-    var reporte = LINK_REPORTE ? '<a class="btn btn--ghost btn--block" href="' + esc(LINK_REPORTE) + '">Pedir mi reporte de áreas a mejorar, 33 USD</a>' : '<button class="btn btn--ghost btn--block" type="button" id="repTodo">Pedir mi reporte de áreas a mejorar, 33 USD</button>';
+    var llamada = '<a class="btn btn--primary btn--block" href="' + esc(LINK_LLAMADA) + '" target="_blank" rel="noopener">Agendar mi llamada, 30 min gratis ' + arrow + '</a>';
     swap('<div class="res" style="flex:1"><h2 class="two-tone"><span class="soft">' + esc(A.nombre || 'Listo') + ',</span> esta es tu lectura.</h2>' +
       '<p class="lead2">Lo que más te frena hoy está en <b>' + AREAS[weak[0]].toLowerCase() + '</b> y en <b>' + AREAS[weak[1]].toLowerCase() + '</b>.</p>' +
       '<div class="res__rows">' + rows + '</div>' +
       '<div class="res__div"><span>Te conviene empezar por</span><h3>CONNECTA ' + dv.n + '</h3><p>' + esc(dv.why) + '</p></div>' +
-      '<div class="res__acts">' + llamada + reporte + '<p class="res__todo" id="todoNote">Estamos activando el envío de tus respuestas.</p>' +
+      '<div class="res__acts">' + llamada +
       '<button class="link-btn" id="again" type="button">Volver a empezar</button></div></div>', 1, function (el) {
       setTimeout(function () { [].forEach.call(el.querySelectorAll('.res__bar i'), function (b) { b.style.transform = 'scaleX(' + Math.max(0.06, +b.dataset.v) + ')'; }); }, 300);
-      var nt = el.querySelector('#todoNote');
-      [['#callTodo', 'Falta el enlace del calendario para la llamada.'], ['#repTodo', 'Falta el enlace de pago del reporte.']].forEach(function (p) { var b = el.querySelector(p[0]); if (b) b.addEventListener('click', function () { nt.textContent = p[1]; nt.style.color = 'var(--blue-glow)'; }); });
       el.querySelector('#again').addEventListener('click', function () { A = {}; touched = {}; asked = {}; if (net) net.reset(); [].forEach.call(lab, function (l) { l.className = ''; }); intro(); });
     });
   }

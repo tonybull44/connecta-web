@@ -8,7 +8,7 @@ Sitio estático (HTML + CSS + JS, sin dependencias ni paso de build) — se pued
 
 Páginas públicas: `index.html` (portada), `diagnostico.html` (diagnóstico interactivo), `divisiones.html` y `antonio.html`.
 Estilos en `css/site.css`; escenas 3D en `js/scenes.js` (Three.js r128 desde cdnjs), animaciones en `js/site.js` (GSAP 3.12.5) y el diagnóstico en `js/diagnostico.js`.
-En `js/diagnostico.js` faltan tres enlaces: `ENDPOINT` (a dónde llegan las respuestas), `LINK_LLAMADA` (calendario) y `LINK_REPORTE` (pago del reporte).
+En `js/diagnostico.js`: `LINK_LLAMADA` (Calendly) ya está conectado; falta `ENDPOINT` (a dónde llegan las respuestas). Mientras esté vacío no se piden datos de contacto.
 `login.html`, `signup.html` y `dashboard.html` siguen igual.
 
 `pitlane/` es el diagnóstico inmersivo (connectacreadores.com/pitlane), independiente del resto del sitio. Se configura al inicio de `pitlane/js/diagnostico.js`: `ENDPOINT` (a dónde llegan los registros; mientras esté vacío no se piden datos de contacto) y `LINK_LLAMADA` (Calendly).
