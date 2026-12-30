@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brief de Negocio Digital · CONNECTA</title>
+<meta name="claude:search" content="Encuesta de varios pasos de CONNECTA para responder el Brief de Negocio Digital desde el teléfono: 9 preguntas, una por pantalla, ordenadas en 4 bloques, con barra de progreso y guardado automático. Al terminar, las respuestas se mandan por WhatsApp o se copian. Estética oscura minimalista con azul eléctrico.">
+<meta name="description" content="Dónde vendes, cómo cobras, qué vendes y cómo te ve el mercado. Con esto vemos tu negocio completo en una página.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#05060a;--bg2:#0a0c12;--card:#0f1119;--card2:#141725;--in:#0b0d15;--ink:#f2f4fa;--soft:#b9bfd3;--mute:#7d849c;--blue:#003FFD;--hi:#5b73ff;--glow:#8fa0ff;--ice:#e6eaff;--err:#ff8a7a;--ease:cubic-bezier(.16,1,.3,1);--sh:0 1px 0 rgba(255,255,255,.04) inset,0 24px 60px -24px rgba(0,0,0,.8),0 2px 10px rgba(0,0,0,.35)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:sticky;top:0;z-index:20;background:rgba(5,6,10,.72);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);box-shadow:0 1px 0 rgba(255,255,255,.06)}
+nav .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav img{height:22px;width:auto}
+.pill{font-size:13px;color:var(--soft);background:rgba(255,255,255,.05);border-radius:999px;padding:6px 14px;white-space:nowrap;text-decoration:none}
+a.pill:hover{background:rgba(255,255,255,.09)}
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 55% at 78% 40%,rgba(0,63,253,.28),transparent 70%),radial-gradient(40% 40% at 10% 90%,rgba(91,115,255,.12),transparent 70%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:48px;align-items:center;min-height:min(86vh,780px);padding-top:56px;padding-bottom:72px}
+.kick{display:inline-block;font-size:14px;font-weight:600;color:var(--ice);background:rgba(0,63,253,.22);border-radius:999px;padding:6px 16px;margin-bottom:24px}
+.hero h1{font-size:clamp(44px,7vw,88px)}
+.hero h1 .it{display:block;font:italic 500 .5em/1.15 'Playfair Display',Georgia,serif;letter-spacing:0;color:var(--glow);margin-top:12px}
+.lead{color:var(--soft);font-size:clamp(17px,1.5vw,19px);max-width:54ch;margin-top:24px}
+.acts{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin-top:36px}
+.note{font-size:14px;color:var(--mute)}
+.b{font:600 16px/1 Manrope,sans-serif;min-height:52px;padding:0 26px;border-radius:999px;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;white-space:nowrap;transition:transform .14s var(--ease),box-shadow .32s var(--ease),background-color .32s var(--ease),opacity .2s;-webkit-tap-highlight-color:transparent}
+.b:active{transform:scale(.96)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+.b1{background:var(--ink);color:#07080d;box-shadow:0 10px 40px -12px rgba(143,160,255,.55)}
+.b1:hover{box-shadow:0 14px 50px -10px rgba(143,160,255,.85)}
+.b2{background:rgba(255,255,255,.05);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.b2:hover{background:rgba(255,255,255,.09)}
+.b3{background:var(--blue);color:#fff;box-shadow:0 10px 40px -12px rgba(0,63,253,.8)}
+.b3:hover{background:#1a52ff}
+.b3.sent{background:#10183a;color:var(--ice);box-shadow:inset 0 0 0 1px rgba(143,160,255,.4)}
+.b[disabled]{opacity:.55;cursor:default}
+.ar{display:inline-block;transform:translateY(-1px);transition:transform .32s var(--ease)}
+.b:hover .ar{transform:translate(3px,-1px)}
+.art{position:relative;aspect-ratio:1/1;max-width:500px;width:100%;margin-left:auto}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.art .r{fill:none;stroke-width:1.6;transform-origin:250px 250px;animation:breathe 7s var(--ease) infinite alternate}
+.art .r:nth-of-type(2){animation-delay:-1.7s}.art .r:nth-of-type(3){animation-delay:-3.4s}.art .r:nth-of-type(4){animation-delay:-5.1s}
+@keyframes breathe{to{transform:scale(1.04)}}
+.art text{font:600 16px Sora,sans-serif;fill:var(--ice);letter-spacing:-.01em}
+.art .core{position:absolute;left:50%;top:50%;width:15%;transform:translate(-50%,-50%);filter:drop-shadow(0 0 24px rgba(91,115,255,.7))}
+section{padding:clamp(72px,9vw,120px) 0}
+.alt{background:var(--bg2)}
+.sh{max-width:760px;margin-bottom:44px}
+.sh h2,.side h2{font-size:clamp(32px,4.4vw,52px)}
+.sh p,.side p{color:var(--soft);font-size:17px;margin-top:16px}
+.cs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.cs.c4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.c{background:linear-gradient(180deg,var(--card2),var(--card));border-radius:22px;padding:30px 28px 32px;box-shadow:var(--sh);text-decoration:none;display:block;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+a.c:hover{transform:translateY(-3px);box-shadow:var(--sh),0 0 60px -20px rgba(0,63,253,.6)}
+a.c:active{transform:scale(.98)}
+.c .dot{width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--glow),var(--blue) 60%,#0a1a6a);box-shadow:0 0 30px rgba(91,115,255,.45);display:grid;place-items:center;font:600 16px Sora,sans-serif;color:#fff}
+.c h3{font-size:26px;margin:28px 0 4px}
+.c small{display:block;color:var(--glow);font-size:14px;font-weight:600}
+.c p{color:var(--soft);margin-top:12px}
+.c .go{display:inline-flex;margin-top:22px;font-weight:600;color:var(--ice);gap:8px}
+.c .st{display:block;margin-top:10px;font-size:13px;color:var(--mute)}
+.fwrap{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(32px,5vw,64px);align-items:start}
+.side ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px}
+.side li{display:flex;gap:12px;align-items:flex-start}
+.side li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:50%;background:var(--hi);box-shadow:0 0 12px rgba(91,115,255,.8)}
+.sign{margin-top:36px;font:italic 500 28px/1 'Playfair Display',Georgia,serif}
+.sign small{display:block;font:500 14px Manrope,sans-serif;color:var(--mute);margin-top:8px}
+.card{position:relative;background:var(--card);border-radius:28px;box-shadow:var(--sh),0 0 90px -30px rgba(0,63,253,.5);overflow:hidden}
+.bar{height:4px;background:rgba(255,255,255,.06)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--glow));transition:width .5s var(--ease)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px 28px 0;font-size:13px;color:var(--mute)}
+.saved{opacity:0;transition:opacity .4s var(--ease)}.saved.on{opacity:1}
+.stage{position:relative;padding:20px 28px 24px;min-height:440px}
+.q{display:none}
+.q.on{display:block;animation:inR .42s var(--ease)}
+.q.on.back{animation:inL .42s var(--ease)}
+@keyframes inR{from{opacity:0;transform:translateX(36px)}to{opacity:1;transform:none}}
+@keyframes inL{from{opacity:0;transform:translateX(-36px)}to{opacity:1;transform:none}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.sec{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:var(--ice);background:rgba(0,63,253,.2);border-radius:999px;padding:5px 12px}
+.sec span{color:var(--glow);font-weight:500}
+.optc{font-size:13px;color:var(--soft);background:rgba(255,255,255,.05);border-radius:999px;padding:5px 12px}
+.q h3{font-size:clamp(22px,2.6vw,31px);margin:18px 0 10px}
+.q .hint{color:var(--soft);font-size:15px;margin-bottom:22px}
+.f{width:100%;font:16px/1.55 Manrope,sans-serif;color:var(--ink);background:var(--in);border:0;border-radius:14px;padding:16px 18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .2s var(--ease)}
+.f::placeholder{color:#5c6278}
+.f:focus{outline:none;box-shadow:inset 0 0 0 2px var(--hi)}
+textarea.f{min-height:180px;resize:vertical}
+.bad .f,.bad .opts{box-shadow:inset 0 0 0 2px var(--err);border-radius:14px}
+.msg{color:var(--err);font-size:14px;margin-top:10px;min-height:20px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;align-items:center;gap:14px;min-height:54px;padding:12px 18px;border-radius:14px;background:var(--in);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);cursor:pointer;transition:box-shadow .2s var(--ease),background .2s,transform .12s var(--ease)}
+.opt:hover{background:#10131e}
+.opt:active{transform:scale(.985)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .k{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #4a5068;display:grid;place-items:center;transition:all .2s var(--ease)}
+.opt.sq .k{border-radius:7px}
+.opt input:checked~.k{background:var(--blue);box-shadow:0 0 14px rgba(0,63,253,.8)}
+.opt input:checked~.k::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt.sq input:checked~.k::after{width:10px;height:6px;border-radius:0;background:none;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.opt:has(input:checked){box-shadow:inset 0 0 0 2px var(--hi);background:#0e1430}
+.opt:has(input:focus-visible){outline:2px solid var(--glow);outline-offset:3px}
+.other{margin-top:10px}
+.nav2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:0 28px 28px}
+.nav2 .b2{min-width:52px;padding:0 20px}
+.kb{font-size:13px;color:var(--mute)}
+.prev{display:none;margin:0 28px 20px;font-size:13px;color:var(--soft);background:var(--in);border-radius:12px;padding:10px 14px}
+.prev.on{display:block}
+.done{display:none;padding:44px 32px 36px}
+.done.on{display:block;animation:inR .5s var(--ease)}
+.done .core2{width:84px;height:84px;margin:0 0 24px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(143,160,255,.7),0 0 40px 6px rgba(0,63,253,.35);display:grid;place-items:center}
+.done .core2 img{width:46%}
+.done h3{font-size:clamp(30px,4vw,44px)}
+.done h3 .it{display:block;font:italic 500 .62em/1.2 'Playfair Display',Georgia,serif;letter-spacing:0;color:var(--glow);margin-top:8px}
+.done p{color:var(--soft);max-width:52ch;margin-top:16px}
+.dacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.small{font-size:13px;color:var(--mute);margin-top:12px}
+details{margin-top:28px;background:var(--in);border-radius:16px;padding:4px 18px}
+summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600;color:var(--ice)}
+.ans{display:grid;gap:18px;padding:6px 0 40px;max-height:420px;overflow:auto;-webkit-mask-image:linear-gradient(180deg,#000 85%,transparent);mask-image:linear-gradient(180deg,#000 85%,transparent)}
+.ans b{display:block;font-size:14px;color:var(--glow);font-weight:600}
+.ans p{margin:4px 0 0;color:var(--ink);white-space:pre-wrap;font-size:15px}
+.ans p.e{color:var(--mute)}
+.nextb{margin-top:32px;padding-top:24px;box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+footer{padding:48px 0;box-shadow:0 -1px 0 rgba(255,255,255,.06)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer img{height:20px;width:auto}
+.corner{position:fixed;right:0;bottom:0;z-index:30;padding:0 18px 18px 0;transform:translateY(130%);transition:transform .7s var(--ease)}
+.corner.on{transform:none}
+.corner .b{box-shadow:0 18px 50px -12px rgba(0,0,0,.9),0 10px 40px -12px rgba(143,160,255,.6)}
+body.big,body.big *{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 24 24'%3E%3Cpath d='M4 2l15 9-7 1.6L8.6 20z' fill='%23f2f4fa' stroke='%2305060a' stroke-width='1.2'/%3E%3C/svg%3E") 4 2,auto!important}
+@media(max-width:900px){.hero .wrap,.fwrap{grid-template-columns:minmax(0,1fr)}.art{margin:0 auto;max-width:380px}.cs{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.stage,.top,.nav2{padding-left:20px;padding-right:20px}.prev{margin:0 20px 20px}.done{padding:36px 22px 28px}.kb{display:none}.dacts .b{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MTAgMTYwIiB3aWR0aD0iODEwIiBoZWlnaHQ9IjE2MCI+PHBhdGggZmlsbD0iI0YyRjRGQSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzQxLDk4IEw3NDEsMTA1IEw3NDAsMTA2IEw3MzksMTA5IEw3MzgsMTEwIEw3MzcsMTEwIEw3MzUsMTEyIEw3MzQsMTEyIEw3MzMsMTEzIEw3MzEsMTEzIEw3MzAsMTE0IEw3MjgsMTE0IEw3MjcsMTEzIEw3MjQsMTEzIEw3MjAsMTA5IEw3MjAsMTA1IEw3MjEsMTA0IEw3MjEsMTAzIEw3MjMsMTAxIEw3MjQsMTAxIEw3MjcsOTkgTDczMiw5OSBMNzMzLDk4IEw3MzcsOTggTDczOCw5NyBMNzQwLDk3IFogTTM4MCw3OCBMMzkwLDc4IEwzOTUsODIgTDM5NSw4MyBMMzk3LDg1IEwzOTcsODcgTDM5OCw4OCBMMzk4LDEwMCBMMzk3LDEwMSBMMzk3LDEwMyBMMzk2LDEwNCBMMzk2LDEwNSBMMzkyLDEwOSBMMzkxLDEwOSBMMzkwLDExMCBMMzg4LDExMCBMMzg3LDExMSBMMzgyLDExMSBMMzgxLDExMCBMMzc5LDExMCBMMzc4LDEwOSBMMzc3LDEwOSBMMzc0LDEwNiBMMzc0LDEwNSBMMzcyLDEwMiBMMzcyLDEwMCBMMzcxLDk5IEwzNzEsODkgTDM3Miw4OCBMMzcyLDg2IEwzNzMsODUgTDM3Myw4NCBMMzc4LDc5IEwzNzksNzkgWiBNNTU5LDg2IEw1NjAsODUgTDU2MCw4MyBMNTY1LDc4IEw1NjYsNzggTDU2Nyw3NyBMNTY5LDc3IEw1NzAsNzYgTDU3NCw3NiBMNTc1LDc3IEw1NzcsNzcgTDU3OCw3OCBMNTc5LDc4IEw1ODMsODIgTDU4Myw4MyBMNTg0LDg0IEw1ODQsODcgTDU4Myw4OCBMNTYwLDg4IEw1NTksODcgWiBNNzEzLDY5IEw3MDksNzMgTDcwOSw3NCBMNzA3LDc3IEw3MDcsODAgTDcwNiw4MSBMNzA2LDgzIEw3MTYsODMgTDcxNyw4NCBMNzIxLDg0IEw3MjEsODIgTDcyMyw4MCBMNzIzLDc5IEw3MjQsNzggTDcyNSw3OCBMNzI4LDc2IEw3MzQsNzYgTDczNSw3NyBMNzM3LDc3IEw3NDAsODAgTDc0MCw4MSBMNzQxLDgyIEw3NDEsODUgTDczOSw4NyBMNzM4LDg3IEw3MzcsODggTDczMyw4OCBMNzMyLDg5IEw3MjQsODkgTDcyMyw5MCBMNzIwLDkwIEw3MTksOTEgTDcxNiw5MSBMNzE1LDkyIEw3MTQsOTIgTDcxMyw5MyBMNzEwLDk0IEw3MDYsOTggTDcwNiw5OSBMNzA1LDEwMCBMNzA1LDEwMiBMNzA0LDEwMyBMNzA0LDExMiBMNzA1LDExMyBMNzA1LDExNSBMNzA2LDExNiBMNzA2LDExNyBMNzExLDEyMiBMNzEyLDEyMiBMNzE1LDEyNCBMNzE4LDEyNCBMNzE5LDEyNSBMNzI3LDEyNSBMNzI4LDEyNCBMNzMxLDEyNCBMNzMyLDEyMyBMNzMzLDEyMyBMNzM0LDEyMiBMNzM3LDEyMSBMNzQxLDExNyBMNzQyLDExOCBMNzQyLDEyMiBMNzQzLDEyMyBMNzU4LDEyMyBMNzU4LDEyMCBMNzU3LDExOSBMNzU3LDgyIEw3NTYsODEgTDc1Niw3NyBMNzU1LDc2IEw3NTQsNzMgTDc0OCw2NyBMNzQ3LDY3IEw3NDYsNjYgTDc0NCw2NiBMNzQzLDY1IEw3NDEsNjUgTDc0MCw2NCBMNzI0LDY0IEw3MjMsNjUgTDcyMCw2NSBMNzE5LDY2IEw3MTYsNjcgTDcxNCw2OSBaIE01MjgsNjYgTDUyNyw2NiBMNTI2LDY1IEw1MjQsNjUgTDUyMyw2NCBMNTEwLDY0IEw1MDksNjUgTDUwNiw2NiBMNTA0LDY4IEw1MDMsNjggTDQ5OSw3MyBMNDk4LDcyIEw0OTgsNjUgTDQ4Miw2NSBMNDgyLDEyMyBMNDk4LDEyMyBMNDk4LDg5IEw0OTksODggTDQ5OSw4NiBMNTAwLDg1IEw1MDEsODIgTDUwNCw3OSBMNTA2LDc5IEw1MDcsNzggTDUxMyw3OCBMNTE0LDc5IEw1MTcsODAgTDUxOSw4MiBMNTE5LDgzIEw1MjAsODQgTDUyMCw4NiBMNTIxLDg3IEw1MjEsMTIzIEw1MzcsMTIzIEw1MzcsODAgTDUzNiw3OSBMNTM2LDc2IEw1MzUsNzUgTDUzNCw3MiBaIE00MjAsNjUgTDQyMCwxMjMgTDQzNiwxMjMgTDQzNiw4OSBMNDM3LDg4IEw0MzcsODUgTDQzOCw4NCBMNDM4LDgzIEw0NDIsNzkgTDQ0NCw3OSBMNDQ1LDc4IEw0NTEsNzggTDQ1Miw3OSBMNDU1LDgwIEw0NTcsODIgTDQ1Nyw4MyBMNDU4LDg0IEw0NTgsODYgTDQ1OSw4NyBMNDU5LDEyMyBMNDYxLDEyMyBMNDYyLDEyNCBMNDYzLDEyMyBMNDY0LDEyMyBMNDY1LDEyNCBMNDY4LDEyNCBMNDY5LDEyMyBMNDczLDEyMyBMNDc0LDEyNCBMNDc1LDEyNCBMNDc1LDgxIEw0NzQsODAgTDQ3NCw3NyBMNDczLDc2IEw0NzMsNzUgTDQ3Miw3NCBMNDcxLDcxIEw0NjcsNjcgTDQ2Niw2NyBMNDYxLDY0IEw0NDgsNjQgTDQ0Nyw2NSBMNDQ2LDY1IEw0NDUsNjYgTDQ0Miw2NyBMNDM3LDcyIEw0MzYsNzEgTDQzNiw2NSBaIE0zNzcsNjQgTDM3Niw2NSBMMzc0LDY1IEwzNzMsNjYgTDM3MSw2NiBMMzcwLDY3IEwzNjksNjcgTDM2Nyw2OSBMMzY2LDY5IEwzNjAsNzUgTDM2MCw3NiBMMzU5LDc3IEwzNTksNzggTDM1Niw4MyBMMzU2LDg2IEwzNTUsODcgTDM1NSwxMDIgTDM1NiwxMDMgTDM1NiwxMDUgTDM1NywxMDYgTDM1NywxMDggTDM1OCwxMDkgTDM1OSwxMTIgTDM2MSwxMTQgTDM2MSwxMTUgTDM2OCwxMjEgTDM2OSwxMjEgTDM3MiwxMjMgTDM3NCwxMjMgTDM3NSwxMjQgTDM3OSwxMjQgTDM4MCwxMjUgTDM5MCwxMjUgTDM5MSwxMjQgTDM5NCwxMjQgTDM5NSwxMjMgTDM5NywxMjMgTDM5OCwxMjIgTDQwMSwxMjEgTDQwMywxMTkgTDQwNCwxMTkgTDQwOSwxMTQgTDQwOSwxMTMgTDQxMSwxMTEgTDQxMSwxMTAgTDQxMywxMDcgTDQxMywxMDUgTDQxNCwxMDQgTDQxNCwxMDAgTDQxNSw5OSBMNDE1LDg5IEw0MTQsODggTDQxNCw4NCBMNDEzLDgzIEw0MTMsODIgTDQxMiw4MSBMNDEyLDc5IEw0MTEsNzggTDQxMSw3NyBMNDA5LDc1IEw0MDksNzQgTDQwNSw3MCBMNDA0LDcwIEw0MDIsNjggTDQwMSw2OCBMMzk2LDY1IEwzOTQsNjUgTDM5Myw2NCBaIE02MjYsNjQgTDYyNSw2NSBMNjIzLDY1IEw2MjIsNjYgTDYyMSw2NiBMNjIwLDY3IEw2MTcsNjggTDYxNSw3MCBMNjE0LDcwIEw2MTEsNzMgTDYxMSw3NCBMNjA5LDc2IEw2MDksNzcgTDYwNiw4MiBMNjA2LDg0IEw2MDUsODUgTDYwNSw4OSBMNjA0LDkwIEw2MDQsOTggTDYwNSw5OSBMNjA1LDEwNCBMNjA2LDEwNSBMNjA2LDEwNyBMNjA3LDEwOCBMNjA3LDExMCBMNjA5LDExMiBMNjA5LDExMyBMNjEyLDExNiBMNjEyLDExNyBMNjEzLDExOCBMNjE0LDExOCBMNjE2LDEyMCBMNjE3LDEyMCBMNjE5LDEyMiBMNjIxLDEyMiBMNjI0LDEyNCBMNjI3LDEyNCBMNjI4LDEyNSBMNjM5LDEyNSBMNjQwLDEyNCBMNjQ0LDEyNCBMNjQ1LDEyMyBMNjQ2LDEyMyBMNjQ3LDEyMiBMNjQ5LDEyMiBMNjUxLDEyMCBMNjUyLDEyMCBMNjU4LDExNCBMNjU4LDExMyBMNjYwLDExMCBMNjYwLDEwOCBMNjYxLDEwNyBMNjYxLDEwNCBMNjU4LDEwNCBMNjU3LDEwMyBMNjUwLDEwMyBMNjQ5LDEwMiBMNjQ2LDEwMiBMNjQ2LDEwMyBMNjQ1LDEwNCBMNjQ0LDEwNyBMNjQyLDEwOSBMNjQxLDEwOSBMNjQwLDExMCBMNjM4LDExMCBMNjM3LDExMSBMNjMxLDExMSBMNjMwLDExMCBMNjI4LDExMCBMNjIzLDEwNSBMNjIzLDEwNCBMNjIxLDEwMSBMNjIxLDg4IEw2MjIsODcgTDYyMiw4NSBMNjI2LDgwIEw2MjcsODAgTDYzMCw3OCBMNjM5LDc4IEw2NDAsNzkgTDY0MSw3OSBMNjQ1LDgzIEw2NDYsODYgTDY1Myw4NiBMNjU0LDg1IEw2NjAsODUgTDY2MSw4NCBMNjYxLDgzIEw2NjAsODIgTDY2MCw3OSBMNjU5LDc4IEw2NTgsNzUgTDY1MSw2OCBMNjUwLDY4IEw2NDUsNjUgTDY0Myw2NSBMNjQyLDY0IEw2MzYsNjQgTDYzNSw2MyBMNjMzLDYzIEw2MzIsNjQgWiBNNTY0LDY0IEw1NjMsNjUgTDU2MSw2NSBMNTYwLDY2IEw1NTksNjYgTDU1OCw2NyBMNTU1LDY4IEw1NTIsNzEgTDU1MSw3MSBMNTUwLDcyIEw1NTAsNzMgTDU0Nyw3NiBMNTQ3LDc3IEw1NDQsODIgTDU0NCw4NSBMNTQzLDg2IEw1NDMsOTAgTDU0Miw5MSBMNTQyLDk3IEw1NDMsOTggTDU0MywxMDMgTDU0NCwxMDQgTDU0NCwxMDYgTDU0NSwxMDcgTDU0NSwxMDkgTDU0NiwxMTAgTDU0NiwxMTEgTDU0OCwxMTMgTDU0OCwxMTQgTDU1NCwxMjAgTDU1NSwxMjAgTDU2MCwxMjMgTDU2MiwxMjMgTDU2MywxMjQgTDU2NiwxMjQgTDU2NywxMjUgTDU3NywxMjUgTDU3OCwxMjQgTDU4MiwxMjQgTDU4MywxMjMgTDU4NSwxMjMgTDU4NiwxMjIgTDU4NywxMjIgTDU4OCwxMjEgTDU5MSwxMjAgTDU5NiwxMTUgTDU5NiwxMTQgTDU5NywxMTMgTDU5NywxMTIgTDU5OCwxMTEgTDU5OSwxMDggTDU5NywxMDggTDU5NiwxMDcgTDU5MiwxMDcgTDU5MSwxMDYgTDU4NywxMDYgTDU4NiwxMDUgTDU4NSwxMDUgTDU3OSwxMTEgTDU3NywxMTEgTDU3NiwxMTIgTDU2OSwxMTIgTDU2OCwxMTEgTDU2NSwxMTAgTDU2MSwxMDYgTDU2MSwxMDUgTDU2MCwxMDQgTDU2MCwxMDIgTDU1OSwxMDEgTDU1OSw5OSBMNTYwLDk4IEw2MDAsOTggTDYwMCw4NyBMNTk5LDg2IEw1OTksODMgTDU5OCw4MiBMNTk4LDgwIEw1OTcsNzkgTDU5Nyw3OCBMNTk2LDc3IEw1OTUsNzQgTDU4OSw2OCBMNTg4LDY4IEw1ODYsNjYgTDU4NCw2NiBMNTgzLDY1IEw1ODEsNjUgTDU4MCw2NCBMNTczLDY0IEw1NzIsNjMgTDU3MSw2MyBMNTcwLDY0IFogTTMxNiw2NCBMMzE1LDY1IEwzMTMsNjUgTDMxMiw2NiBMMzEwLDY2IEwzMDksNjcgTDMwOCw2NyBMMzA2LDY5IEwzMDUsNjkgTDMwMCw3NCBMMzAwLDc1IEwyOTgsNzcgTDI5OCw3OCBMMjk2LDgxIEwyOTYsODMgTDI5NSw4NCBMMjk1LDg2IEwyOTQsODcgTDI5NCwxMDEgTDI5NSwxMDIgTDI5NSwxMDUgTDI5NiwxMDYgTDI5NiwxMDggTDI5NywxMDkgTDI5NywxMTAgTDI5OSwxMTIgTDI5OSwxMTMgTDMwMSwxMTUgTDMwMSwxMTYgTDMwMywxMTggTDMwNCwxMTggTDMwNiwxMjAgTDMwNywxMjAgTDMwOSwxMjIgTDMxMCwxMjIgTDMxMSwxMjMgTDMxMywxMjMgTDMxNCwxMjQgTDMxNywxMjQgTDMxOCwxMjUgTDMzMCwxMjUgTDMzMSwxMjQgTDMzNCwxMjQgTDMzNSwxMjMgTDMzNywxMjMgTDMzOCwxMjIgTDMzOSwxMjIgTDM0MSwxMjAgTDM0MiwxMjAgTDM0OCwxMTQgTDM0OCwxMTMgTDM1MCwxMTAgTDM1MCwxMDggTDM1MSwxMDcgTDM1MSwxMDQgTDM0NiwxMDQgTDM0NSwxMDMgTDMzOSwxMDMgTDMzOCwxMDIgTDMzNiwxMDIgTDMzNSwxMDUgTDMzMCwxMTAgTDMyOCwxMTAgTDMyNywxMTEgTDMyMSwxMTEgTDMyMCwxMTAgTDMxOCwxMTAgTDMxMiwxMDQgTDMxMiwxMDMgTDMxMSwxMDIgTDMxMSw5OSBMMzEwLDk4IEwzMTAsOTAgTDMxMSw4OSBMMzExLDg3IEwzMTIsODYgTDMxMyw4MyBMMzE3LDc5IEwzMTgsNzkgTDMxOSw3OCBMMzI4LDc4IEwzMzMsODEgTDMzMyw4MiBMMzM1LDg0IEwzMzUsODYgTDM0NCw4NiBMMzQ1LDg1IEwzNTEsODUgTDM1MSw4MiBMMzUwLDgxIEwzNTAsNzkgTDM0OSw3OCBMMzQ4LDc1IEwzNDYsNzMgTDM0Niw3MiBMMzQ0LDcwIEwzNDMsNzAgTDM0MCw2NyBMMzM5LDY3IEwzMzgsNjYgTDMzNiw2NiBMMzM1LDY1IEwzMzMsNjUgTDMzMiw2NCBMMzI3LDY0IEwzMjYsNjMgTDMyMyw2MyBMMzIyLDY0IFogTTY3Miw0NiBMNjcyLDY0IEw2NzEsNjUgTDY2Myw2NSBMNjYzLDc4IEw2NzEsNzggTDY3Miw3OSBMNjcyLDExMSBMNjczLDExMiBMNjczLDExNSBMNjc0LDExNiBMNjc1LDExOSBMNjc3LDEyMSBMNjc4LDEyMSBMNjgxLDEyMyBMNjgzLDEyMyBMNjg0LDEyNCBMNjk4LDEyNCBMNjk5LDEyMyBMNzAwLDEyMyBMNzAwLDExMCBMNjk5LDExMCBMNjk4LDExMSBMNjkzLDExMSBMNjkyLDExMCBMNjkxLDExMCBMNjg5LDEwOCBMNjg5LDEwNyBMNjg4LDEwNiBMNjg4LDc5IEw2ODksNzggTDcwMCw3OCBMNzAwLDY1IEw2ODksNjUgTDY4OCw2NCBMNjg4LDQ2IFogTTIyMSwxNiBMMjIxLDE0NyBMMjIyLDE0NyBMMjIyLDE2IFogTTkyLDE0IEw4MywxNCBMODIsMTMgTDgxLDEzIEw4MCwxNCBMNzAsMTQgTDY5LDE1IEw2NSwxNSBMNjQsMTYgTDYxLDE2IEw2MCwxNyBMNTgsMTcgTDU1LDE5IEw1MywxOSBMNTIsMjAgTDUxLDIwIEw1MCwyMSBMNDcsMjIgTDQ1LDI0IEw0MiwyNSBMMzksMjggTDM4LDI4IEwyOSwzNyBMMjksMzggTDI2LDQxIEwyNiw0MiBMMjQsNDQgTDIzLDQ3IEwyMSw0OSBMMjEsNTAgTDIwLDUxIEwyMCw1MyBMMTgsNTYgTDE4LDU4IEwxNyw1OSBMMTcsNjEgTDE2LDYyIEwxNiw2NCBMMTUsNjUgTDE1LDcwIEwxNCw3MSBMMTQsOTAgTDE1LDkxIEwxNSw5NSBMMTYsOTYgTDE2LDk5IEwxNywxMDAgTDE3LDEwMiBMMTgsMTAzIEwxOCwxMDUgTDE5LDEwNiBMMTksMTA3IEwyMCwxMDggTDIwLDEwOSBMMjEsMTEwIEwyMSwxMTEgTDIyLDExMiBMMjMsMTE1IEwyNSwxMTcgTDI1LDExOCBMMjgsMTIxIEwyOCwxMjIgTDM5LDEzMyBMNDAsMTMzIEw0MiwxMzUgTDQzLDEzNSBMNDUsMTM3IEw0NiwxMzcgTDQ4LDEzOSBMNDksMTM5IEw1MiwxNDEgTDU0LDE0MSBMNTUsMTQyIEw1NiwxNDIgTDU3LDE0MyBMNTksMTQzIEw2MCwxNDQgTDYzLDE0NCBMNjQsMTQ1IEw2OCwxNDUgTDY5LDE0NiBMODIsMTQ2IEw4MiwxMjQgTDcyLDEyNCBMNzEsMTIzIEw2OCwxMjMgTDY3LDEyMiBMNjUsMTIyIEw2NCwxMjEgTDYyLDEyMSBMNjEsMTIwIEw1OCwxMTkgTDU2LDExNyBMNTUsMTE3IEw0NiwxMDkgTDQ2LDEwOCBMNDIsMTAzIEw0MiwxMDIgTDQxLDEwMSBMNDEsMTAwIEwzOCw5NSBMMzgsOTMgTDM3LDkyIEwzNyw4OSBMMzYsODggTDM2LDczIEwzNyw3MiBMMzcsNjggTDM4LDY3IEwzOCw2NSBMMzksNjQgTDM5LDYzIEw0MCw2MiBMNDAsNjEgTDQxLDYwIEw0Miw1NyBMNDQsNTUgTDQ0LDU0IEw1NCw0NCBMNTUsNDQgTDU3LDQyIEw1OCw0MiBMNTksNDEgTDYwLDQxIEw2NSwzOCBMNjcsMzggTDY4LDM3IEw3MSwzNyBMNzIsMzYgTDg5LDM2IEw5MCwzNyBMOTMsMzcgTDk2LDM5IEw5OCwzOSBMOTksNDAgTDEwMiw0MSBMMTA0LDQzIEwxMDUsNDMgTDEwNyw0NSBMMTA4LDQ1IEwxMTYsNTMgTDExNiw1NCBMMTE4LDU2IEwxMTgsNTcgTDExOSw1OCBMMTE5LDU5IEwxMjIsNjQgTDEyMiw2NiBMMTIzLDY3IEwxMjMsNzAgTDEyNCw3MSBMMTQ1LDcxIEwxNDUsNjUgTDE0NCw2NCBMMTQ0LDYxIEwxNDMsNjAgTDE0Myw1OCBMMTQyLDU3IEwxNDIsNTUgTDE0MCw1MiBMMTQwLDUwIEwxMzksNDkgTDEzOSw0OCBMMTM3LDQ2IEwxMzYsNDMgTDEzNCw0MSBMMTM0LDQwIEwxMzEsMzcgTDEzMSwzNiBMMTI0LDI5IEwxMjMsMjkgTDExOSwyNSBMMTE4LDI1IEwxMTYsMjMgTDExNSwyMyBMMTE0LDIyIEwxMTMsMjIgTDExMiwyMSBMMTExLDIxIEwxMDYsMTggTDEwNCwxOCBMMTAzLDE3IEwxMDEsMTcgTDEwMCwxNiBMOTgsMTYgTDk3LDE1IEw5MywxNSBaIi8+PHBhdGggZmlsbD0iIzAwM0ZGRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTI3LDExMiBMMTI2LDExMyBMMTI0LDExMyBMMTIzLDExNCBMMTIwLDExNSBMMTE3LDExOCBMMTE3LDExOSBMMTE1LDEyMSBMMTE1LDEyMiBMMTE0LDEyMyBMMTE0LDEyNSBMMTEzLDEyNiBMMTEzLDEzNCBMMTE0LDEzNSBMMTE0LDEzNyBMMTE1LDEzOCBMMTE1LDEzOSBMMTIxLDE0NSBMMTIyLDE0NSBMMTIzLDE0NiBMMTI1LDE0NiBMMTI2LDE0NyBMMTM0LDE0NyBMMTM1LDE0NiBMMTM3LDE0NiBMMTM4LDE0NSBMMTM5LDE0NSBMMTQ1LDEzOSBMMTQ1LDEzOCBMMTQ3LDEzNSBMMTQ3LDEyNCBMMTQ2LDEyMyBMMTQ2LDEyMSBMMTQzLDExOCBMMTQzLDExNyBMMTQyLDExNiBMMTQxLDExNiBMMTM5LDExNCBMMTM4LDExNCBMMTM3LDExMyBMMTM1LDExMyBMMTM0LDExMiBaIE03NzcsMTAwIEw3NzYsMTAxIEw3NzMsMTAyIEw3NzEsMTA0IEw3NzEsMTA1IEw3NjksMTA4IEw3NjksMTE2IEw3NzAsMTE3IEw3NzEsMTIwIEw3NzYsMTI0IEw3NzksMTI0IEw3ODAsMTI1IEw3ODMsMTI1IEw3ODQsMTI0IEw3ODYsMTI0IEw3ODcsMTIzIEw3OTAsMTIyIEw3OTIsMTIwIEw3OTIsMTE5IEw3OTQsMTE2IEw3OTQsMTA4IEw3OTMsMTA3IEw3OTMsMTA2IEw3OTEsMTA0IEw3OTEsMTAzIEw3OTAsMTAzIEw3ODgsMTAxIEw3ODcsMTAxIEw3ODYsMTAwIFoiLz48L3N2Zz4=" alt="CONNECTA" width="111" height="22"><a class="pill" href="../">CONNECTA · Briefs</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<div>
+<span class="kick" id="kick">Brief 4 de 4</span>
+<h1>Tu negocio digital <span class="it">productos, mercado y público</span></h1>
+<p class="lead">Dónde vendes, cómo cobras, qué vendes y cómo te ve el mercado. Con esto vemos tu negocio completo en una página.</p>
+<div class="acts"><a class="b b1" href="#form" id="go">Empezar <span class="ar">→</span></a><span class="note" id="ctanote"></span></div>
+</div>
+<div class="art" aria-hidden="true"><svg viewBox="0 0 500 500"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fa0ff"/><stop offset="1" stop-color="#003FFD"/></linearGradient></defs><circle class="r" cx="250" cy="180" r="130" stroke="url(#g)"/><circle class="r" cx="180" cy="300" r="130" stroke="url(#g)"/><circle class="r" cx="320" cy="300" r="130" stroke="url(#g)"/><text x="250" y="92" text-anchor="middle">Tu negocio</text><text x="104" y="372" text-anchor="middle">Tu producto</text><text x="396" y="372" text-anchor="middle">Tu mercado</text></svg><img class="core" style="top:53%" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMTk1IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE5NSI+PHBhdGggZmlsbD0iI0YyRjRGQSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTAsMTAgTDg5LDExIEw4MiwxMSBMODEsMTIgTDc4LDEyIEw3NywxMyBMNzQsMTMgTDczLDE0IEw3MSwxNCBMNzAsMTUgTDY4LDE1IEw2MywxOCBMNjEsMTggTDYwLDE5IEw1OSwxOSBMNTgsMjAgTDU1LDIxIEw1MywyMyBMNTIsMjMgTDUwLDI1IEw0OSwyNSBMNDcsMjcgTDQ2LDI3IEw0MiwzMSBMNDEsMzEgTDMyLDQwIEwzMiw0MSBMMjgsNDUgTDI4LDQ2IEwyNiw0OCBMMjUsNTEgTDIzLDUzIEwyMyw1NCBMMjIsNTUgTDIyLDU2IEwyMSw1NyBMMjEsNTggTDE4LDYzIEwxOCw2NSBMMTcsNjYgTDE3LDY3IEwxNiw2OCBMMTYsNzAgTDE1LDcxIEwxNSw3NCBMMTQsNzUgTDE0LDc4IEwxMyw3OSBMMTMsODMgTDEyLDg0IEwxMiwxMDcgTDEzLDEwOCBMMTMsMTEzIEwxNCwxMTQgTDE0LDExNyBMMTUsMTE4IEwxNSwxMjEgTDE2LDEyMiBMMTYsMTI0IEwxNywxMjUgTDE3LDEyNyBMMjAsMTMyIEwyMCwxMzQgTDIxLDEzNSBMMjEsMTM2IEwyMywxMzggTDI0LDE0MSBMMjYsMTQzIEwyNiwxNDQgTDI4LDE0NiBMMjgsMTQ3IEwzMCwxNDkgTDMwLDE1MCBMNDMsMTYzIEw0NCwxNjMgTDQ3LDE2NiBMNDgsMTY2IEw1MywxNzAgTDU0LDE3MCBMNTUsMTcxIEw1NiwxNzEgTDU3LDE3MiBMNTgsMTcyIEw1OSwxNzMgTDYwLDE3MyBMNjUsMTc2IEw2NywxNzYgTDcwLDE3OCBMNzMsMTc4IEw3NCwxNzkgTDc3LDE3OSBMNzgsMTgwIEw4MSwxODAgTDgyLDE4MSBMODksMTgxIEw5MCwxODIgTDEwMiwxODIgTDEwMiwxNTIgTDg4LDE1MiBMODcsMTUxIEw4MywxNTEgTDgyLDE1MCBMODAsMTUwIEw3OSwxNDkgTDc3LDE0OSBMNzYsMTQ4IEw3NSwxNDggTDc0LDE0NyBMNzMsMTQ3IEw3MiwxNDYgTDY5LDE0NSBMNjcsMTQzIEw2NiwxNDMgTDY0LDE0MSBMNjMsMTQxIEw1NCwxMzIgTDU0LDEzMSBMNTAsMTI3IEw0OSwxMjQgTDQ3LDEyMiBMNDcsMTIwIEw0NCwxMTUgTDQ0LDExMyBMNDMsMTEyIEw0MywxMDkgTDQyLDEwOCBMNDIsMTA0IEw0MSwxMDMgTDQxLDkwIEw0Miw4OSBMNDIsODMgTDQzLDgyIEw0Myw4MCBMNDQsNzkgTDQ0LDc3IEw0NSw3NiBMNDUsNzQgTDQ2LDczIEw0Niw3MiBMNDcsNzEgTDQ4LDY4IEw1Miw2MyBMNTIsNjIgTDY0LDUwIEw2NSw1MCBMNjcsNDggTDY4LDQ4IEw2OSw0NyBMNzAsNDcgTDcxLDQ2IEw3Miw0NiBMNzcsNDMgTDc5LDQzIEw4MCw0MiBMODIsNDIgTDgzLDQxIEw4Niw0MSBMODcsNDAgTDkyLDQwIEw5MywzOSBMMTA1LDM5IEwxMDYsNDAgTDExMCw0MCBMMTExLDQxIEwxMTQsNDEgTDExNSw0MiBMMTE3LDQyIEwxMTgsNDMgTDEyMCw0MyBMMTIxLDQ0IEwxMjIsNDQgTDEyMyw0NSBMMTI0LDQ1IEwxMjUsNDYgTDEyOCw0NyBMMTMxLDUwIEwxMzIsNTAgTDEzNiw1NCBMMTM3LDU0IEwxMzgsNTUgTDEzOCw1NiBMMTQzLDYxIEwxNDMsNjIgTDE0Nyw2NyBMMTQ3LDY4IEwxNTAsNzMgTDE1MCw3NSBMMTUxLDc2IEwxNTEsNzggTDE1Miw3OSBMMTUyLDgxIEwxNTMsODIgTDE1Myw4MyBMMTgyLDgzIEwxODIsODEgTDE4MSw4MCBMMTgxLDc2IEwxODAsNzUgTDE4MCw3MSBMMTc5LDcwIEwxNzksNjggTDE3OCw2NyBMMTc4LDY1IEwxNzYsNjIgTDE3Niw2MCBMMTc1LDU5IEwxNzUsNTggTDE3NCw1NyBMMTc0LDU2IEwxNzMsNTUgTDE3Miw1MiBMMTcwLDUwIEwxNzAsNDkgTDE2OSw0OCBMMTY5LDQ3IEwxNjcsNDUgTDE2Nyw0NCBMMTYzLDQwIEwxNjMsMzkgTDE1MiwyOCBMMTUxLDI4IEwxNDgsMjUgTDE0NywyNSBMMTQyLDIxIEwxNDEsMjEgTDE0MCwyMCBMMTM5LDIwIEwxMzgsMTkgTDEzNywxOSBMMTMyLDE2IEwxMzAsMTYgTDEyNywxNCBMMTI0LDE0IEwxMjMsMTMgTDEyMSwxMyBMMTIwLDEyIEwxMTcsMTIgTDExNiwxMSBMMTEwLDExIEwxMDksMTAgWiIvPjxwYXRoIGZpbGw9IiMwMDNGRkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE1OSwxMzkgTDE1OCwxNDAgTDE1NiwxNDAgTDE1NSwxNDEgTDE1MywxNDEgTDE1MSwxNDMgTDE1MCwxNDMgTDE0NSwxNDggTDE0NSwxNDkgTDE0MiwxNTQgTDE0MiwxNTcgTDE0MSwxNTggTDE0MSwxNjUgTDE0MiwxNjYgTDE0MiwxNjggTDE0MywxNjkgTDE0MywxNzEgTDE0NSwxNzMgTDE0NSwxNzQgTDE1MCwxNzkgTDE1MSwxNzkgTDE1NiwxODIgTDE1OSwxODIgTDE2MCwxODMgTDE2NSwxODMgTDE2NiwxODIgTDE2OSwxODIgTDE3MCwxODEgTDE3MiwxODEgTDE3MywxODAgTDE3NCwxODAgTDE3NiwxNzggTDE3NywxNzggTDE4MSwxNzQgTDE4MSwxNzMgTDE4NCwxNjggTDE4NCwxNjQgTDE4NSwxNjMgTDE4NSwxNTggTDE4NCwxNTcgTDE4NCwxNTQgTDE4MywxNTMgTDE4MywxNTEgTDE4MSwxNDkgTDE4MSwxNDggTDE3NiwxNDMgTDE3NSwxNDMgTDE3MywxNDEgTDE3MSwxNDEgTDE3MCwxNDAgTDE2OCwxNDAgTDE2NywxMzkgWiIvPjwvc3ZnPg==" alt=""></div>
+</div></header>
+
+<section class="alt"><div class="wrap">
+<div class="sh"><h2>Qué vas a responder</h2><p>Las mismas preguntas con las que trabajamos en CONNECTA, una a la vez. No hay respuestas buenas ni malas: lo que escribas es el material de tu proceso.</p></div>
+<div class="cs"><div class="c"><div class="dot"></div><h3>Tu negocio</h3><small>Información general y modelo</small><p>Dónde vendes hoy, cómo generas ingresos y cuánto facturas.</p></div><div class="c"><div class="dot"></div><h3>Tu producto</h3><small>Lo que vendes</small><p>Tu producto estrella y si ya está a la venta.</p></div><div class="c"><div class="dot"></div><h3>Tu mercado</h3><small>Posicionamiento</small><p>Tus competidores, tu ventaja y la prueba que puedes mostrar.</p></div></div>
+</div></section>
+
+<section id="form"><div class="wrap fwrap">
+<div class="side">
+<h2>Escríbelo como lo piensas</h2>
+<p>Responde con calma. Puedes cerrar la página y seguir después desde el mismo teléfono o compu.</p>
+<ul id="li"></ul>
+<p class="sign">Antonio Durán<small>@im_tonybull · CONNECTA</small></p>
+</div>
+<div class="card" id="card">
+<div class="bar"><i id="bar"></i></div>
+<div class="top"><span id="count"></span><span class="saved" id="saved">Guardado en este dispositivo</span><span id="left"></span></div>
+<form id="f" novalidate>
+<div class="stage" id="stage"></div>
+<div class="nav2"><button type="button" class="b b2" id="back" aria-label="Pregunta anterior">←</button><span class="kb">Shift + Enter para un salto de línea</span><button type="submit" class="b b1" id="next">Siguiente <span class="ar">→</span></button></div>
+</form>
+<div class="done" id="done">
+<div class="core2"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgMTk1IiB3aWR0aD0iMjAwIiBoZWlnaHQ9IjE5NSI+PHBhdGggZmlsbD0iI0YyRjRGQSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNOTAsMTAgTDg5LDExIEw4MiwxMSBMODEsMTIgTDc4LDEyIEw3NywxMyBMNzQsMTMgTDczLDE0IEw3MSwxNCBMNzAsMTUgTDY4LDE1IEw2MywxOCBMNjEsMTggTDYwLDE5IEw1OSwxOSBMNTgsMjAgTDU1LDIxIEw1MywyMyBMNTIsMjMgTDUwLDI1IEw0OSwyNSBMNDcsMjcgTDQ2LDI3IEw0MiwzMSBMNDEsMzEgTDMyLDQwIEwzMiw0MSBMMjgsNDUgTDI4LDQ2IEwyNiw0OCBMMjUsNTEgTDIzLDUzIEwyMyw1NCBMMjIsNTUgTDIyLDU2IEwyMSw1NyBMMjEsNTggTDE4LDYzIEwxOCw2NSBMMTcsNjYgTDE3LDY3IEwxNiw2OCBMMTYsNzAgTDE1LDcxIEwxNSw3NCBMMTQsNzUgTDE0LDc4IEwxMyw3OSBMMTMsODMgTDEyLDg0IEwxMiwxMDcgTDEzLDEwOCBMMTMsMTEzIEwxNCwxMTQgTDE0LDExNyBMMTUsMTE4IEwxNSwxMjEgTDE2LDEyMiBMMTYsMTI0IEwxNywxMjUgTDE3LDEyNyBMMjAsMTMyIEwyMCwxMzQgTDIxLDEzNSBMMjEsMTM2IEwyMywxMzggTDI0LDE0MSBMMjYsMTQzIEwyNiwxNDQgTDI4LDE0NiBMMjgsMTQ3IEwzMCwxNDkgTDMwLDE1MCBMNDMsMTYzIEw0NCwxNjMgTDQ3LDE2NiBMNDgsMTY2IEw1MywxNzAgTDU0LDE3MCBMNTUsMTcxIEw1NiwxNzEgTDU3LDE3MiBMNTgsMTcyIEw1OSwxNzMgTDYwLDE3MyBMNjUsMTc2IEw2NywxNzYgTDcwLDE3OCBMNzMsMTc4IEw3NCwxNzkgTDc3LDE3OSBMNzgsMTgwIEw4MSwxODAgTDgyLDE4MSBMODksMTgxIEw5MCwxODIgTDEwMiwxODIgTDEwMiwxNTIgTDg4LDE1MiBMODcsMTUxIEw4MywxNTEgTDgyLDE1MCBMODAsMTUwIEw3OSwxNDkgTDc3LDE0OSBMNzYsMTQ4IEw3NSwxNDggTDc0LDE0NyBMNzMsMTQ3IEw3MiwxNDYgTDY5LDE0NSBMNjcsMTQzIEw2NiwxNDMgTDY0LDE0MSBMNjMsMTQxIEw1NCwxMzIgTDU0LDEzMSBMNTAsMTI3IEw0OSwxMjQgTDQ3LDEyMiBMNDcsMTIwIEw0NCwxMTUgTDQ0LDExMyBMNDMsMTEyIEw0MywxMDkgTDQyLDEwOCBMNDIsMTA0IEw0MSwxMDMgTDQxLDkwIEw0Miw4OSBMNDIsODMgTDQzLDgyIEw0Myw4MCBMNDQsNzkgTDQ0LDc3IEw0NSw3NiBMNDUsNzQgTDQ2LDczIEw0Niw3MiBMNDcsNzEgTDQ4LDY4IEw1Miw2MyBMNTIsNjIgTDY0LDUwIEw2NSw1MCBMNjcsNDggTDY4LDQ4IEw2OSw0NyBMNzAsNDcgTDcxLDQ2IEw3Miw0NiBMNzcsNDMgTDc5LDQzIEw4MCw0MiBMODIsNDIgTDgzLDQxIEw4Niw0MSBMODcsNDAgTDkyLDQwIEw5MywzOSBMMTA1LDM5IEwxMDYsNDAgTDExMCw0MCBMMTExLDQxIEwxMTQsNDEgTDExNSw0MiBMMTE3LDQyIEwxMTgsNDMgTDEyMCw0MyBMMTIxLDQ0IEwxMjIsNDQgTDEyMyw0NSBMMTI0LDQ1IEwxMjUsNDYgTDEyOCw0NyBMMTMxLDUwIEwxMzIsNTAgTDEzNiw1NCBMMTM3LDU0IEwxMzgsNTUgTDEzOCw1NiBMMTQzLDYxIEwxNDMsNjIgTDE0Nyw2NyBMMTQ3LDY4IEwxNTAsNzMgTDE1MCw3NSBMMTUxLDc2IEwxNTEsNzggTDE1Miw3OSBMMTUyLDgxIEwxNTMsODIgTDE1Myw4MyBMMTgyLDgzIEwxODIsODEgTDE4MSw4MCBMMTgxLDc2IEwxODAsNzUgTDE4MCw3MSBMMTc5LDcwIEwxNzksNjggTDE3OCw2NyBMMTc4LDY1IEwxNzYsNjIgTDE3Niw2MCBMMTc1LDU5IEwxNzUsNTggTDE3NCw1NyBMMTc0LDU2IEwxNzMsNTUgTDE3Miw1MiBMMTcwLDUwIEwxNzAsNDkgTDE2OSw0OCBMMTY5LDQ3IEwxNjcsNDUgTDE2Nyw0NCBMMTYzLDQwIEwxNjMsMzkgTDE1MiwyOCBMMTUxLDI4IEwxNDgsMjUgTDE0NywyNSBMMTQyLDIxIEwxNDEsMjEgTDE0MCwyMCBMMTM5LDIwIEwxMzgsMTkgTDEzNywxOSBMMTMyLDE2IEwxMzAsMTYgTDEyNywxNCBMMTI0LDE0IEwxMjMsMTMgTDEyMSwxMyBMMTIwLDEyIEwxMTcsMTIgTDExNiwxMSBMMTEwLDExIEwxMDksMTAgWiIvPjxwYXRoIGZpbGw9IiMwMDNGRkQiIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTE1OSwxMzkgTDE1OCwxNDAgTDE1NiwxNDAgTDE1NSwxNDEgTDE1MywxNDEgTDE1MSwxNDMgTDE1MCwxNDMgTDE0NSwxNDggTDE0NSwxNDkgTDE0MiwxNTQgTDE0MiwxNTcgTDE0MSwxNTggTDE0MSwxNjUgTDE0MiwxNjYgTDE0MiwxNjggTDE0MywxNjkgTDE0MywxNzEgTDE0NSwxNzMgTDE0NSwxNzQgTDE1MCwxNzkgTDE1MSwxNzkgTDE1NiwxODIgTDE1OSwxODIgTDE2MCwxODMgTDE2NSwxODMgTDE2NiwxODIgTDE2OSwxODIgTDE3MCwxODEgTDE3MiwxODEgTDE3MywxODAgTDE3NCwxODAgTDE3NiwxNzggTDE3NywxNzggTDE4MSwxNzQgTDE4MSwxNzMgTDE4NCwxNjggTDE4NCwxNjQgTDE4NSwxNjMgTDE4NSwxNTggTDE4NCwxNTcgTDE4NCwxNTQgTDE4MywxNTMgTDE4MywxNTEgTDE4MSwxNDkgTDE4MSwxNDggTDE3NiwxNDMgTDE3NSwxNDMgTDE3MywxNDEgTDE3MSwxNDEgTDE3MCwxNDAgTDE2OCwxNDAgTDE2NywxMzkgWiIvPjwvc3ZnPg==" alt=""></div>
+<h3 id="doneh">Gracias <span class="it">tu negocio ya está en papel</span></h3>
+<p id="donep"></p>
+<div class="dacts" id="waz"></div>
+<div class="dacts" style="margin-top:12px"><button type="button" class="b b2" id="copy">Copiar respuestas</button><button type="button" class="b b2" id="edit">Corregir algo</button></div>
+<p class="small" id="dnote"></p>
+<details><summary>Ver mis respuestas</summary><div class="ans" id="ans"></div></details>
+
+</div>
+</div>
+</div></section>
+<footer><div class="wrap"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MTAgMTYwIiB3aWR0aD0iODEwIiBoZWlnaHQ9IjE2MCI+PHBhdGggZmlsbD0iI0YyRjRGQSIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNzQxLDk4IEw3NDEsMTA1IEw3NDAsMTA2IEw3MzksMTA5IEw3MzgsMTEwIEw3MzcsMTEwIEw3MzUsMTEyIEw3MzQsMTEyIEw3MzMsMTEzIEw3MzEsMTEzIEw3MzAsMTE0IEw3MjgsMTE0IEw3MjcsMTEzIEw3MjQsMTEzIEw3MjAsMTA5IEw3MjAsMTA1IEw3MjEsMTA0IEw3MjEsMTAzIEw3MjMsMTAxIEw3MjQsMTAxIEw3MjcsOTkgTDczMiw5OSBMNzMzLDk4IEw3MzcsOTggTDczOCw5NyBMNzQwLDk3IFogTTM4MCw3OCBMMzkwLDc4IEwzOTUsODIgTDM5NSw4MyBMMzk3LDg1IEwzOTcsODcgTDM5OCw4OCBMMzk4LDEwMCBMMzk3LDEwMSBMMzk3LDEwMyBMMzk2LDEwNCBMMzk2LDEwNSBMMzkyLDEwOSBMMzkxLDEwOSBMMzkwLDExMCBMMzg4LDExMCBMMzg3LDExMSBMMzgyLDExMSBMMzgxLDExMCBMMzc5LDExMCBMMzc4LDEwOSBMMzc3LDEwOSBMMzc0LDEwNiBMMzc0LDEwNSBMMzcyLDEwMiBMMzcyLDEwMCBMMzcxLDk5IEwzNzEsODkgTDM3Miw4OCBMMzcyLDg2IEwzNzMsODUgTDM3Myw4NCBMMzc4LDc5IEwzNzksNzkgWiBNNTU5LDg2IEw1NjAsODUgTDU2MCw4MyBMNTY1LDc4IEw1NjYsNzggTDU2Nyw3NyBMNTY5LDc3IEw1NzAsNzYgTDU3NCw3NiBMNTc1LDc3IEw1NzcsNzcgTDU3OCw3OCBMNTc5LDc4IEw1ODMsODIgTDU4Myw4MyBMNTg0LDg0IEw1ODQsODcgTDU4Myw4OCBMNTYwLDg4IEw1NTksODcgWiBNNzEzLDY5IEw3MDksNzMgTDcwOSw3NCBMNzA3LDc3IEw3MDcsODAgTDcwNiw4MSBMNzA2LDgzIEw3MTYsODMgTDcxNyw4NCBMNzIxLDg0IEw3MjEsODIgTDcyMyw4MCBMNzIzLDc5IEw3MjQsNzggTDcyNSw3OCBMNzI4LDc2IEw3MzQsNzYgTDczNSw3NyBMNzM3LDc3IEw3NDAsODAgTDc0MCw4MSBMNzQxLDgyIEw3NDEsODUgTDczOSw4NyBMNzM4LDg3IEw3MzcsODggTDczMyw4OCBMNzMyLDg5IEw3MjQsODkgTDcyMyw5MCBMNzIwLDkwIEw3MTksOTEgTDcxNiw5MSBMNzE1LDkyIEw3MTQsOTIgTDcxMyw5MyBMNzEwLDk0IEw3MDYsOTggTDcwNiw5OSBMNzA1LDEwMCBMNzA1LDEwMiBMNzA0LDEwMyBMNzA0LDExMiBMNzA1LDExMyBMNzA1LDExNSBMNzA2LDExNiBMNzA2LDExNyBMNzExLDEyMiBMNzEyLDEyMiBMNzE1LDEyNCBMNzE4LDEyNCBMNzE5LDEyNSBMNzI3LDEyNSBMNzI4LDEyNCBMNzMxLDEyNCBMNzMyLDEyMyBMNzMzLDEyMyBMNzM0LDEyMiBMNzM3LDEyMSBMNzQxLDExNyBMNzQyLDExOCBMNzQyLDEyMiBMNzQzLDEyMyBMNzU4LDEyMyBMNzU4LDEyMCBMNzU3LDExOSBMNzU3LDgyIEw3NTYsODEgTDc1Niw3NyBMNzU1LDc2IEw3NTQsNzMgTDc0OCw2NyBMNzQ3LDY3IEw3NDYsNjYgTDc0NCw2NiBMNzQzLDY1IEw3NDEsNjUgTDc0MCw2NCBMNzI0LDY0IEw3MjMsNjUgTDcyMCw2NSBMNzE5LDY2IEw3MTYsNjcgTDcxNCw2OSBaIE01MjgsNjYgTDUyNyw2NiBMNTI2LDY1IEw1MjQsNjUgTDUyMyw2NCBMNTEwLDY0IEw1MDksNjUgTDUwNiw2NiBMNTA0LDY4IEw1MDMsNjggTDQ5OSw3MyBMNDk4LDcyIEw0OTgsNjUgTDQ4Miw2NSBMNDgyLDEyMyBMNDk4LDEyMyBMNDk4LDg5IEw0OTksODggTDQ5OSw4NiBMNTAwLDg1IEw1MDEsODIgTDUwNCw3OSBMNTA2LDc5IEw1MDcsNzggTDUxMyw3OCBMNTE0LDc5IEw1MTcsODAgTDUxOSw4MiBMNTE5LDgzIEw1MjAsODQgTDUyMCw4NiBMNTIxLDg3IEw1MjEsMTIzIEw1MzcsMTIzIEw1MzcsODAgTDUzNiw3OSBMNTM2LDc2IEw1MzUsNzUgTDUzNCw3MiBaIE00MjAsNjUgTDQyMCwxMjMgTDQzNiwxMjMgTDQzNiw4OSBMNDM3LDg4IEw0MzcsODUgTDQzOCw4NCBMNDM4LDgzIEw0NDIsNzkgTDQ0NCw3OSBMNDQ1LDc4IEw0NTEsNzggTDQ1Miw3OSBMNDU1LDgwIEw0NTcsODIgTDQ1Nyw4MyBMNDU4LDg0IEw0NTgsODYgTDQ1OSw4NyBMNDU5LDEyMyBMNDYxLDEyMyBMNDYyLDEyNCBMNDYzLDEyMyBMNDY0LDEyMyBMNDY1LDEyNCBMNDY4LDEyNCBMNDY5LDEyMyBMNDczLDEyMyBMNDc0LDEyNCBMNDc1LDEyNCBMNDc1LDgxIEw0NzQsODAgTDQ3NCw3NyBMNDczLDc2IEw0NzMsNzUgTDQ3Miw3NCBMNDcxLDcxIEw0NjcsNjcgTDQ2Niw2NyBMNDYxLDY0IEw0NDgsNjQgTDQ0Nyw2NSBMNDQ2LDY1IEw0NDUsNjYgTDQ0Miw2NyBMNDM3LDcyIEw0MzYsNzEgTDQzNiw2NSBaIE0zNzcsNjQgTDM3Niw2NSBMMzc0LDY1IEwzNzMsNjYgTDM3MSw2NiBMMzcwLDY3IEwzNjksNjcgTDM2Nyw2OSBMMzY2LDY5IEwzNjAsNzUgTDM2MCw3NiBMMzU5LDc3IEwzNTksNzggTDM1Niw4MyBMMzU2LDg2IEwzNTUsODcgTDM1NSwxMDIgTDM1NiwxMDMgTDM1NiwxMDUgTDM1NywxMDYgTDM1NywxMDggTDM1OCwxMDkgTDM1OSwxMTIgTDM2MSwxMTQgTDM2MSwxMTUgTDM2OCwxMjEgTDM2OSwxMjEgTDM3MiwxMjMgTDM3NCwxMjMgTDM3NSwxMjQgTDM3OSwxMjQgTDM4MCwxMjUgTDM5MCwxMjUgTDM5MSwxMjQgTDM5NCwxMjQgTDM5NSwxMjMgTDM5NywxMjMgTDM5OCwxMjIgTDQwMSwxMjEgTDQwMywxMTkgTDQwNCwxMTkgTDQwOSwxMTQgTDQwOSwxMTMgTDQxMSwxMTEgTDQxMSwxMTAgTDQxMywxMDcgTDQxMywxMDUgTDQxNCwxMDQgTDQxNCwxMDAgTDQxNSw5OSBMNDE1LDg5IEw0MTQsODggTDQxNCw4NCBMNDEzLDgzIEw0MTMsODIgTDQxMiw4MSBMNDEyLDc5IEw0MTEsNzggTDQxMSw3NyBMNDA5LDc1IEw0MDksNzQgTDQwNSw3MCBMNDA0LDcwIEw0MDIsNjggTDQwMSw2OCBMMzk2LDY1IEwzOTQsNjUgTDM5Myw2NCBaIE02MjYsNjQgTDYyNSw2NSBMNjIzLDY1IEw2MjIsNjYgTDYyMSw2NiBMNjIwLDY3IEw2MTcsNjggTDYxNSw3MCBMNjE0LDcwIEw2MTEsNzMgTDYxMSw3NCBMNjA5LDc2IEw2MDksNzcgTDYwNiw4MiBMNjA2LDg0IEw2MDUsODUgTDYwNSw4OSBMNjA0LDkwIEw2MDQsOTggTDYwNSw5OSBMNjA1LDEwNCBMNjA2LDEwNSBMNjA2LDEwNyBMNjA3LDEwOCBMNjA3LDExMCBMNjA5LDExMiBMNjA5LDExMyBMNjEyLDExNiBMNjEyLDExNyBMNjEzLDExOCBMNjE0LDExOCBMNjE2LDEyMCBMNjE3LDEyMCBMNjE5LDEyMiBMNjIxLDEyMiBMNjI0LDEyNCBMNjI3LDEyNCBMNjI4LDEyNSBMNjM5LDEyNSBMNjQwLDEyNCBMNjQ0LDEyNCBMNjQ1LDEyMyBMNjQ2LDEyMyBMNjQ3LDEyMiBMNjQ5LDEyMiBMNjUxLDEyMCBMNjUyLDEyMCBMNjU4LDExNCBMNjU4LDExMyBMNjYwLDExMCBMNjYwLDEwOCBMNjYxLDEwNyBMNjYxLDEwNCBMNjU4LDEwNCBMNjU3LDEwMyBMNjUwLDEwMyBMNjQ5LDEwMiBMNjQ2LDEwMiBMNjQ2LDEwMyBMNjQ1LDEwNCBMNjQ0LDEwNyBMNjQyLDEwOSBMNjQxLDEwOSBMNjQwLDExMCBMNjM4LDExMCBMNjM3LDExMSBMNjMxLDExMSBMNjMwLDExMCBMNjI4LDExMCBMNjIzLDEwNSBMNjIzLDEwNCBMNjIxLDEwMSBMNjIxLDg4IEw2MjIsODcgTDYyMiw4NSBMNjI2LDgwIEw2MjcsODAgTDYzMCw3OCBMNjM5LDc4IEw2NDAsNzkgTDY0MSw3OSBMNjQ1LDgzIEw2NDYsODYgTDY1Myw4NiBMNjU0LDg1IEw2NjAsODUgTDY2MSw4NCBMNjYxLDgzIEw2NjAsODIgTDY2MCw3OSBMNjU5LDc4IEw2NTgsNzUgTDY1MSw2OCBMNjUwLDY4IEw2NDUsNjUgTDY0Myw2NSBMNjQyLDY0IEw2MzYsNjQgTDYzNSw2MyBMNjMzLDYzIEw2MzIsNjQgWiBNNTY0LDY0IEw1NjMsNjUgTDU2MSw2NSBMNTYwLDY2IEw1NTksNjYgTDU1OCw2NyBMNTU1LDY4IEw1NTIsNzEgTDU1MSw3MSBMNTUwLDcyIEw1NTAsNzMgTDU0Nyw3NiBMNTQ3LDc3IEw1NDQsODIgTDU0NCw4NSBMNTQzLDg2IEw1NDMsOTAgTDU0Miw5MSBMNTQyLDk3IEw1NDMsOTggTDU0MywxMDMgTDU0NCwxMDQgTDU0NCwxMDYgTDU0NSwxMDcgTDU0NSwxMDkgTDU0NiwxMTAgTDU0NiwxMTEgTDU0OCwxMTMgTDU0OCwxMTQgTDU1NCwxMjAgTDU1NSwxMjAgTDU2MCwxMjMgTDU2MiwxMjMgTDU2MywxMjQgTDU2NiwxMjQgTDU2NywxMjUgTDU3NywxMjUgTDU3OCwxMjQgTDU4MiwxMjQgTDU4MywxMjMgTDU4NSwxMjMgTDU4NiwxMjIgTDU4NywxMjIgTDU4OCwxMjEgTDU5MSwxMjAgTDU5NiwxMTUgTDU5NiwxMTQgTDU5NywxMTMgTDU5NywxMTIgTDU5OCwxMTEgTDU5OSwxMDggTDU5NywxMDggTDU5NiwxMDcgTDU5MiwxMDcgTDU5MSwxMDYgTDU4NywxMDYgTDU4NiwxMDUgTDU4NSwxMDUgTDU3OSwxMTEgTDU3NywxMTEgTDU3NiwxMTIgTDU2OSwxMTIgTDU2OCwxMTEgTDU2NSwxMTAgTDU2MSwxMDYgTDU2MSwxMDUgTDU2MCwxMDQgTDU2MCwxMDIgTDU1OSwxMDEgTDU1OSw5OSBMNTYwLDk4IEw2MDAsOTggTDYwMCw4NyBMNTk5LDg2IEw1OTksODMgTDU5OCw4MiBMNTk4LDgwIEw1OTcsNzkgTDU5Nyw3OCBMNTk2LDc3IEw1OTUsNzQgTDU4OSw2OCBMNTg4LDY4IEw1ODYsNjYgTDU4NCw2NiBMNTgzLDY1IEw1ODEsNjUgTDU4MCw2NCBMNTczLDY0IEw1NzIsNjMgTDU3MSw2MyBMNTcwLDY0IFogTTMxNiw2NCBMMzE1LDY1IEwzMTMsNjUgTDMxMiw2NiBMMzEwLDY2IEwzMDksNjcgTDMwOCw2NyBMMzA2LDY5IEwzMDUsNjkgTDMwMCw3NCBMMzAwLDc1IEwyOTgsNzcgTDI5OCw3OCBMMjk2LDgxIEwyOTYsODMgTDI5NSw4NCBMMjk1LDg2IEwyOTQsODcgTDI5NCwxMDEgTDI5NSwxMDIgTDI5NSwxMDUgTDI5NiwxMDYgTDI5NiwxMDggTDI5NywxMDkgTDI5NywxMTAgTDI5OSwxMTIgTDI5OSwxMTMgTDMwMSwxMTUgTDMwMSwxMTYgTDMwMywxMTggTDMwNCwxMTggTDMwNiwxMjAgTDMwNywxMjAgTDMwOSwxMjIgTDMxMCwxMjIgTDMxMSwxMjMgTDMxMywxMjMgTDMxNCwxMjQgTDMxNywxMjQgTDMxOCwxMjUgTDMzMCwxMjUgTDMzMSwxMjQgTDMzNCwxMjQgTDMzNSwxMjMgTDMzNywxMjMgTDMzOCwxMjIgTDMzOSwxMjIgTDM0MSwxMjAgTDM0MiwxMjAgTDM0OCwxMTQgTDM0OCwxMTMgTDM1MCwxMTAgTDM1MCwxMDggTDM1MSwxMDcgTDM1MSwxMDQgTDM0NiwxMDQgTDM0NSwxMDMgTDMzOSwxMDMgTDMzOCwxMDIgTDMzNiwxMDIgTDMzNSwxMDUgTDMzMCwxMTAgTDMyOCwxMTAgTDMyNywxMTEgTDMyMSwxMTEgTDMyMCwxMTAgTDMxOCwxMTAgTDMxMiwxMDQgTDMxMiwxMDMgTDMxMSwxMDIgTDMxMSw5OSBMMzEwLDk4IEwzMTAsOTAgTDMxMSw4OSBMMzExLDg3IEwzMTIsODYgTDMxMyw4MyBMMzE3LDc5IEwzMTgsNzkgTDMxOSw3OCBMMzI4LDc4IEwzMzMsODEgTDMzMyw4MiBMMzM1LDg0IEwzMzUsODYgTDM0NCw4NiBMMzQ1LDg1IEwzNTEsODUgTDM1MSw4MiBMMzUwLDgxIEwzNTAsNzkgTDM0OSw3OCBMMzQ4LDc1IEwzNDYsNzMgTDM0Niw3MiBMMzQ0LDcwIEwzNDMsNzAgTDM0MCw2NyBMMzM5LDY3IEwzMzgsNjYgTDMzNiw2NiBMMzM1LDY1IEwzMzMsNjUgTDMzMiw2NCBMMzI3LDY0IEwzMjYsNjMgTDMyMyw2MyBMMzIyLDY0IFogTTY3Miw0NiBMNjcyLDY0IEw2NzEsNjUgTDY2Myw2NSBMNjYzLDc4IEw2NzEsNzggTDY3Miw3OSBMNjcyLDExMSBMNjczLDExMiBMNjczLDExNSBMNjc0LDExNiBMNjc1LDExOSBMNjc3LDEyMSBMNjc4LDEyMSBMNjgxLDEyMyBMNjgzLDEyMyBMNjg0LDEyNCBMNjk4LDEyNCBMNjk5LDEyMyBMNzAwLDEyMyBMNzAwLDExMCBMNjk5LDExMCBMNjk4LDExMSBMNjkzLDExMSBMNjkyLDExMCBMNjkxLDExMCBMNjg5LDEwOCBMNjg5LDEwNyBMNjg4LDEwNiBMNjg4LDc5IEw2ODksNzggTDcwMCw3OCBMNzAwLDY1IEw2ODksNjUgTDY4OCw2NCBMNjg4LDQ2IFogTTIyMSwxNiBMMjIxLDE0NyBMMjIyLDE0NyBMMjIyLDE2IFogTTkyLDE0IEw4MywxNCBMODIsMTMgTDgxLDEzIEw4MCwxNCBMNzAsMTQgTDY5LDE1IEw2NSwxNSBMNjQsMTYgTDYxLDE2IEw2MCwxNyBMNTgsMTcgTDU1LDE5IEw1MywxOSBMNTIsMjAgTDUxLDIwIEw1MCwyMSBMNDcsMjIgTDQ1LDI0IEw0MiwyNSBMMzksMjggTDM4LDI4IEwyOSwzNyBMMjksMzggTDI2LDQxIEwyNiw0MiBMMjQsNDQgTDIzLDQ3IEwyMSw0OSBMMjEsNTAgTDIwLDUxIEwyMCw1MyBMMTgsNTYgTDE4LDU4IEwxNyw1OSBMMTcsNjEgTDE2LDYyIEwxNiw2NCBMMTUsNjUgTDE1LDcwIEwxNCw3MSBMMTQsOTAgTDE1LDkxIEwxNSw5NSBMMTYsOTYgTDE2LDk5IEwxNywxMDAgTDE3LDEwMiBMMTgsMTAzIEwxOCwxMDUgTDE5LDEwNiBMMTksMTA3IEwyMCwxMDggTDIwLDEwOSBMMjEsMTEwIEwyMSwxMTEgTDIyLDExMiBMMjMsMTE1IEwyNSwxMTcgTDI1LDExOCBMMjgsMTIxIEwyOCwxMjIgTDM5LDEzMyBMNDAsMTMzIEw0MiwxMzUgTDQzLDEzNSBMNDUsMTM3IEw0NiwxMzcgTDQ4LDEzOSBMNDksMTM5IEw1MiwxNDEgTDU0LDE0MSBMNTUsMTQyIEw1NiwxNDIgTDU3LDE0MyBMNTksMTQzIEw2MCwxNDQgTDYzLDE0NCBMNjQsMTQ1IEw2OCwxNDUgTDY5LDE0NiBMODIsMTQ2IEw4MiwxMjQgTDcyLDEyNCBMNzEsMTIzIEw2OCwxMjMgTDY3LDEyMiBMNjUsMTIyIEw2NCwxMjEgTDYyLDEyMSBMNjEsMTIwIEw1OCwxMTkgTDU2LDExNyBMNTUsMTE3IEw0NiwxMDkgTDQ2LDEwOCBMNDIsMTAzIEw0MiwxMDIgTDQxLDEwMSBMNDEsMTAwIEwzOCw5NSBMMzgsOTMgTDM3LDkyIEwzNyw4OSBMMzYsODggTDM2LDczIEwzNyw3MiBMMzcsNjggTDM4LDY3IEwzOCw2NSBMMzksNjQgTDM5LDYzIEw0MCw2MiBMNDAsNjEgTDQxLDYwIEw0Miw1NyBMNDQsNTUgTDQ0LDU0IEw1NCw0NCBMNTUsNDQgTDU3LDQyIEw1OCw0MiBMNTksNDEgTDYwLDQxIEw2NSwzOCBMNjcsMzggTDY4LDM3IEw3MSwzNyBMNzIsMzYgTDg5LDM2IEw5MCwzNyBMOTMsMzcgTDk2LDM5IEw5OCwzOSBMOTksNDAgTDEwMiw0MSBMMTA0LDQzIEwxMDUsNDMgTDEwNyw0NSBMMTA4LDQ1IEwxMTYsNTMgTDExNiw1NCBMMTE4LDU2IEwxMTgsNTcgTDExOSw1OCBMMTE5LDU5IEwxMjIsNjQgTDEyMiw2NiBMMTIzLDY3IEwxMjMsNzAgTDEyNCw3MSBMMTQ1LDcxIEwxNDUsNjUgTDE0NCw2NCBMMTQ0LDYxIEwxNDMsNjAgTDE0Myw1OCBMMTQyLDU3IEwxNDIsNTUgTDE0MCw1MiBMMTQwLDUwIEwxMzksNDkgTDEzOSw0OCBMMTM3LDQ2IEwxMzYsNDMgTDEzNCw0MSBMMTM0LDQwIEwxMzEsMzcgTDEzMSwzNiBMMTI0LDI5IEwxMjMsMjkgTDExOSwyNSBMMTE4LDI1IEwxMTYsMjMgTDExNSwyMyBMMTE0LDIyIEwxMTMsMjIgTDExMiwyMSBMMTExLDIxIEwxMDYsMTggTDEwNCwxOCBMMTAzLDE3IEwxMDEsMTcgTDEwMCwxNiBMOTgsMTYgTDk3LDE1IEw5MywxNSBaIi8+PHBhdGggZmlsbD0iIzAwM0ZGRCIgZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNMTI3LDExMiBMMTI2LDExMyBMMTI0LDExMyBMMTIzLDExNCBMMTIwLDExNSBMMTE3LDExOCBMMTE3LDExOSBMMTE1LDEyMSBMMTE1LDEyMiBMMTE0LDEyMyBMMTE0LDEyNSBMMTEzLDEyNiBMMTEzLDEzNCBMMTE0LDEzNSBMMTE0LDEzNyBMMTE1LDEzOCBMMTE1LDEzOSBMMTIxLDE0NSBMMTIyLDE0NSBMMTIzLDE0NiBMMTI1LDE0NiBMMTI2LDE0NyBMMTM0LDE0NyBMMTM1LDE0NiBMMTM3LDE0NiBMMTM4LDE0NSBMMTM5LDE0NSBMMTQ1LDEzOSBMMTQ1LDEzOCBMMTQ3LDEzNSBMMTQ3LDEyNCBMMTQ2LDEyMyBMMTQ2LDEyMSBMMTQzLDExOCBMMTQzLDExNyBMMTQyLDExNiBMMTQxLDExNiBMMTM5LDExNCBMMTM4LDExNCBMMTM3LDExMyBMMTM1LDExMyBMMTM0LDExMiBaIE03NzcsMTAwIEw3NzYsMTAxIEw3NzMsMTAyIEw3NzEsMTA0IEw3NzEsMTA1IEw3NjksMTA4IEw3NjksMTE2IEw3NzAsMTE3IEw3NzEsMTIwIEw3NzYsMTI0IEw3NzksMTI0IEw3ODAsMTI1IEw3ODMsMTI1IEw3ODQsMTI0IEw3ODYsMTI0IEw3ODcsMTIzIEw3OTAsMTIyIEw3OTIsMTIwIEw3OTIsMTE5IEw3OTQsMTE2IEw3OTQsMTA4IEw3OTMsMTA3IEw3OTMsMTA2IEw3OTEsMTA0IEw3OTEsMTAzIEw3OTAsMTAzIEw3ODgsMTAxIEw3ODcsMTAxIEw3ODYsMTAwIFoiLz48L3N2Zz4=" alt="CONNECTA" width="101" height="20"><span class="note">CONNECTA · Antonio Durán · Tus respuestas son solo para tu proceso en CONNECTA.</span></div></footer>
+<div class="corner" id="corner"><a class="b b1" href="#form" id="corbtn">Seguir respondiendo <span class="ar">→</span></a></div>
+
+<script>
+{
+const CFG={"key": "brief-negocio-digital-v1", "title": "Brief de Negocio Digital", "kick": "Brief 4 de 4", "endpoint": "", "wa": "525537826708", "min": 12, "nsec": 4, "questions": [{"sec": "Información general del negocio", "si": 0, "label": "Nombre del Negocio", "type": "text", "ph": "El nombre de tu negocio o marca"}, {"sec": "Información general del negocio", "si": 0, "label": "¿Dónde vendes hoy? (web, landing, redes sociales, WhatsApp, eventos, en persona…)", "type": "para"}, {"sec": "Modelo de negocio", "si": 1, "label": "¿Cómo generas ingresos hoy y a qué precios?", "type": "para", "hint": "Si vendes varias cosas, pon una por línea con su precio."}, {"sec": "Modelo de negocio", "si": 1, "label": "¿Cuál es la facturación actual de tu negocio?", "type": "para", "hint": "Un aproximado al mes basta. Si todavía no vendes, escríbelo así.", "min": 2}, {"sec": "Tu producto o servicio", "si": 2, "label": "¿Qué vendes, cuál es tu producto estrella y ya está a la venta?", "type": "para"}, {"sec": "Mercado y posicionamiento", "si": 3, "label": "¿Quiénes son tus principales competidores o alternativas?", "type": "para", "hint": "Si no conoces ninguno, escríbelo así. También sirve.", "min": 2}, {"sec": "Mercado y posicionamiento", "si": 3, "label": "¿Qué ventaja competitiva real tiene tu negocio frente a esas alternativas?", "type": "para"}, {"sec": "Mercado y posicionamiento", "si": 3, "label": "¿Cómo deseas que tu producto/servicio sea percibido en el mercado?", "type": "para", "min": 2}, {"sec": "Mercado y posicionamiento", "si": 3, "label": "¿Qué prueba social, resultados o casos puedes mostrar?", "type": "para", "hint": "Si todavía no tienes, escríbelo así. También sirve.", "min": 2}]};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=new URLSearchParams(location.search);
+const client=(P.get('n')||'').trim().slice(0,60);
+const first=client.split(/\s+/)[0]||'';
+if(first)$('kick').textContent=CFG.kick+' · para '+first;
+$('doneh').firstChild.textContent=first?`Gracias, ${first} `:'Gracias ';
+const nl=$('nextlink');if(nl&&client){const u=new URL(nl.getAttribute('href'),location.href);u.searchParams.set('n',client);nl.href=u.href}
+const Q=[{sec:'Para empezar',si:-1,label:'¿Cómo te llamas?',type:'text',ac:'name',ph:'Tu nombre y apellido'}].concat(CFG.questions);
+const total=Q.length,live=!!CFG.endpoint,NS=CFG.nsec;
+const secsOf=q=>q.type==='radio'?12:q.type==='multi'?20:q.type==='text'?10:70;
+const mins=Math.max(5,Math.round(Q.reduce((a,q)=>a+secsOf(q),0)/60/5)*5);
+$('ctanote').textContent=`${CFG.questions.length} preguntas · unos ${mins} minutos · se guarda solo`;
+$('li').innerHTML=[`${CFG.questions.length} preguntas en ${NS} bloques, unos ${mins} minutos`,'Lo que escribes se guarda en tu teléfono o compu: puedes cerrar y seguir después','Al terminar se lo mandas a Antonio por WhatsApp con un toque'].map(x=>`<li>${x}</li>`).join('');
+
+const field=(q,i)=>{
+  const id='q'+i;
+  const chip=q.si>=0?`<span class="sec">Bloque ${q.si+1} de ${NS} <span>· ${esc(q.sec)}</span></span>`:`<span class="sec">${esc(q.sec)}</span>`;
+  let h=`<div class="q" data-i="${i}"><div class="chips">${chip}${q.opt?'<span class="optc">Opcional</span>':''}</div><h3>${esc(q.label)}</h3>${q.hint?`<p class="hint">${esc(q.hint)}</p>`:'<div style="height:12px"></div>'}`;
+  if(q.type==='radio'||q.type==='multi'){
+    const t=q.type==='radio'?'radio':'checkbox',sq=t==='checkbox'?' sq':'';
+    h+=`<div class="opts" role="${t==='radio'?'radiogroup':'group'}">`+q.opts.map((o,j)=>`<label class="opt${sq}"><input type="${t}" name="${id}" id="${id}_${j}" value="${esc(o)}"><span class="k"></span><span>${esc(o)}</span></label>`).join('');
+    if(t==='checkbox')h+=`<label class="opt sq"><input type="checkbox" name="${id}" id="${id}_o" value="__otro"><span class="k"></span><span>Otro</span></label>`;
+    h+=`</div>`;
+    if(t==='checkbox')h+=`<input class="f other" id="${id}_ot" type="text" placeholder="Si elegiste Otro, escríbelo aquí" hidden>`;
+  }else if(q.type==='para'){
+    h+=`<textarea class="f" id="${id}" placeholder="${esc(q.ph||'Escribe aquí, como te salga')}"></textarea>`;
+  }else{
+    h+=`<input class="f" id="${id}" type="text" autocomplete="${q.ac||'off'}" placeholder="${esc(q.ph||'Escribe tu respuesta')}">`;
+  }
+  return h+`<div class="msg" id="${id}_m" role="alert"></div></div>`;
+};
+$('stage').innerHTML=Q.map(field).join('');
+const panes=[...document.querySelectorAll('.q')];
+
+const val=i=>{const q=Q[i];
+  if(q.type==='radio'){const e=document.querySelector(`input[name="q${i}"]:checked`);return e?e.value:''}
+  if(q.type==='multi'){const a=[...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(e=>e.value==='__otro'?('Otro: '+($('q'+i+'_ot').value.trim()||'sin especificar')):e.value);return a.join(', ')}
+  return $('q'+i).value.trim()};
+const check=i=>{const q=Q[i],v=val(i);let m='';
+  if(!v){if(!q.opt)m=(q.type==='radio'||q.type==='multi')?'Elige al menos una opción.':'Esta respuesta es necesaria.'}
+  else if(q.type==='para'&&v.length<(q.min||CFG.min))m='Cuéntanos un poco más, con una o dos frases basta.';
+  $('q'+i+'_m').textContent=m;panes[i].classList.toggle('bad',!!m);return!m};
+
+// los errores solo aparecen al salir del campo
+panes.forEach((p,i)=>{
+  const f=p.querySelector('textarea.f,input.f:not(.other)');
+  if(f){f.addEventListener('blur',()=>{if(f.value.trim())check(i)});f.addEventListener('input',()=>{if(p.classList.contains('bad'))check(i)})}
+  p.querySelectorAll('input[type=radio]').forEach(inp=>inp.addEventListener('change',()=>{if(p.classList.contains('bad'))check(i);setTimeout(()=>{if(cur===i&&check(i))step(1)},260)}));
+  p.querySelectorAll('input[type=checkbox]').forEach(inp=>inp.addEventListener('change',()=>{
+    if(inp.value==='__otro'){const o=$('q'+i+'_ot');o.hidden=!inp.checked;if(inp.checked)setTimeout(()=>o.focus(),60)}
+    if(p.classList.contains('bad'))check(i)}));
+});
+const nameQ=0;
+if(client&&!$('q0').value)$('q0').value=client;
+
+let cur=0,started=false;
+const btnLabel=i=>i===total-1?'Terminar <span class="ar">→</span>':(Q[i].opt&&!val(i)?'Saltar <span class="ar">→</span>':'Siguiente <span class="ar">→</span>');
+const show=(i,dir)=>{panes.forEach((p,j)=>{p.classList.toggle('on',j===i);p.classList.toggle('back',j===i&&dir<0)});
+  $('count').textContent=`${i+1} de ${total}`;
+  const rest=Q.slice(i).reduce((a,q)=>a+secsOf(q),0);
+  $('left').textContent=`Te faltan ~${Math.max(1,Math.round(rest/60))} min`;
+  $('bar').style.width=(i/total*100)+'%';
+  $('back').style.visibility=i>0?'visible':'hidden';
+  $('next').innerHTML=btnLabel(i);
+  const f=panes[i].querySelector('textarea.f,input.f:not(.other)');if(f&&started)setTimeout(()=>f.focus({preventScroll:true}),60);
+  save()};
+document.addEventListener('input',()=>{$('next').innerHTML=btnLabel(cur)},true);
+document.addEventListener('change',()=>{$('next').innerHTML=btnLabel(cur)},true);
+const go=i=>{if(i<0)return;if(i>=total)return finish();const d=i>cur?1:-1;cur=i;show(i,d)};
+const step=d=>go(cur+d);
+$('back').onclick=()=>step(-1);
+$('f').addEventListener('submit',e=>{e.preventDefault();started=true;if(!check(cur))return;step(1)});
+const fine=matchMedia('(pointer:fine)').matches;
+if(!fine)document.querySelector('.kb').style.display='none';
+$('f').addEventListener('keydown',e=>{if(fine&&e.key==='Enter'&&e.target.tagName==='TEXTAREA'&&!e.shiftKey){e.preventDefault();$('f').requestSubmit()}});
+const focusCur=()=>{started=true;setTimeout(()=>{const f=panes[cur].querySelector('textarea.f,input.f:not(.other)');f&&f.focus({preventScroll:true})},500)};
+$('go').addEventListener('click',focusCur);$('corbtn').addEventListener('click',focusCur);
+
+// texto para WhatsApp: si es largo, se parte por bloques
+const who=()=>val(nameQ)||client||'';
+const MAXWA=3500;
+const units=()=>{const out=[];let s=null;
+  Q.forEach((q,i)=>{if(i===nameQ)return;let head='';if(q.sec!==s){s=q.sec;head=`\n*${(q.si+1)}. ${s.toUpperCase()}*\n`}
+    const n=CFG.questions.indexOf(q)+1;let u=`${head}\n*${n}.* ${q.label}\n${val(i)||'(sin respuesta)'}\n`;
+    // una respuesta muy larga se parte en pedazos, sin perder nada
+    while(u.length>MAXWA){let k=u.lastIndexOf(' ',MAXWA-40);if(k<MAXWA/2)k=MAXWA-40;out.push(u.slice(0,k)+' …(sigue)\n');u='\n(sigue la '+n+') '+u.slice(k).trimStart()}
+    out.push(u)});return out};
+const blocks=()=>units().map(t=>({t}));
+const parts=()=>{const ps=[];let p='';
+  units().forEach(u=>{if(p&&(p.length+u.length)>MAXWA){ps.push(p);p=''}p+=u});if(p)ps.push(p);
+  return ps.map((x,k)=>`*${CFG.title} · CONNECTA*${ps.length>1?` (parte ${k+1} de ${ps.length})`:''}\n${who()}\n${x}`)};
+const report=()=>`*${CFG.title} · CONNECTA*\n${who()}\n`+blocks().map(b=>b.t).join('');
+let opened=[];
+function renderWA(){
+  const ps=parts();
+  $('waz').innerHTML=ps.map((p,k)=>`<a class="b b3${opened[k]?' sent':''}" data-k="${k}" href="https://wa.me/${CFG.wa}?text=${encodeURIComponent(p)}" target="_blank" rel="noopener">${opened[k]?'Abierto en WhatsApp ✓':(ps.length>1?`Mandar parte ${k+1} de ${ps.length}`:'Mandar por WhatsApp')} <span class="ar">→</span></a>`).join('');
+  $('waz').querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{opened[+a.dataset.k]=true;save();setTimeout(renderWA,300)}));
+  return ps.length};
+async function finish(){
+  const btn=$('next');btn.disabled=true;$('back').disabled=true;btn.innerHTML='Guardando…';
+  let sent=false;
+  try{
+    if(live&&!sentOk){
+      const body={formulario:CFG.title,cliente:who(),respuestas:Q.map((q,i)=>i===nameQ?null:{pregunta:(CFG.questions.indexOf(q)+1)+'. '+q.label,respuesta:val(i)}).filter(Boolean)};
+      await fetch(CFG.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});sentOk=true;sent=true}
+    else if(live&&sentOk)sent=true;
+    else await new Promise(r=>setTimeout(r,500));
+  }catch(_){sent=false}
+  btn.innerHTML='Listo ✓';$('bar').style.width='100%';
+  const n=renderWA();
+  $('donep').textContent=sent?'Tus respuestas ya le llegaron a Antonio. Si quieres, también se las puedes mandar por WhatsApp.':
+    (n>1?`Ahora mándale tus respuestas a Antonio por WhatsApp. Como son largas, van en ${n} mensajes: toca cada botón, envía, y regresa por el siguiente.`:'Ahora mándale tus respuestas a Antonio por WhatsApp. Se abre su chat con todo escrito: solo envía.');
+  $('dnote').textContent='Si WhatsApp no se abre, usa Copiar respuestas y pégalas en el chat de Antonio.';
+  $('ans').innerHTML=Q.map((q,i)=>{const v=val(i);return `<div><b>${esc(q.label)}</b><p${v?'':' class="e"'}>${esc(v||'Sin respuesta')}</p></div>`}).join('');
+  done=true;save();
+  setTimeout(()=>{$('f').style.display='none';document.querySelector('.top').style.display='none';$('done').classList.add('on');$('card').scrollIntoView({behavior:'smooth',block:'start'})},450);
+}
+$('copy').onclick=()=>{const b=$('copy');navigator.clipboard.writeText(report()).then(()=>{b.textContent='Copiado ✓';setTimeout(()=>b.textContent='Copiar respuestas',2200)}).catch(()=>{b.textContent='No se pudo copiar';$('ans').parentElement.open=true})};
+$('edit').onclick=()=>{done=false;sentOk=false;opened=[];$('done').classList.remove('on');$('f').style.display='';document.querySelector('.top').style.display='';$('next').disabled=false;$('back').disabled=false;cur=total-1;show(cur,-1)};
+
+// guarda el avance en este navegador
+const KEY='connecta-'+CFG.key;let done=false,sentOk=false,tm;
+function state(){const a={};Q.forEach((q,i)=>{
+  if(q.type==='radio')a[i]=val(i);
+  else if(q.type==='multi')a[i]={c:[...document.querySelectorAll(`input[name="q${i}"]:checked`)].map(e=>e.value),o:$('q'+i+'_ot').value};
+  else a[i]=$('q'+i).value});return{cur,a,done,sentOk,opened}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state()))}catch(_){}const s=$('saved');s.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>s.classList.remove('on'),1600)}
+function load(s){if(!s||!s.a)return;Q.forEach((q,i)=>{const v=s.a[i];if(v==null||v==='')return;
+  if(q.type==='radio'){const e=document.querySelector(`input[name="q${i}"][value="${CSS.escape(v)}"]`);if(e)e.checked=true}
+  else if(q.type==='multi'){(v.c||[]).forEach(x=>{const e=document.querySelector(`input[name="q${i}"][value="${CSS.escape(x)}"]`);if(e)e.checked=true});$('q'+i+'_ot').value=v.o||'';$('q'+i+'_ot').hidden=!(v.c||[]).includes('__otro')}
+  else $('q'+i).value=v});
+  cur=Math.min(s.cur|0,total-1);sentOk=!!s.sentOk;opened=s.opened||[]}
+document.addEventListener('input',save,true);document.addEventListener('change',save,true);
+const start=d=>{let s=d&&d.a?d:null;if(!s){try{s=JSON.parse(localStorage.getItem(KEY)||'null')}catch(_){}}load(s);if(client&&!$('q0').value)$('q0').value=client;show(cur,1);if(s&&s.done)finish()};
+window.claude?.hot?.snapshot?.(state);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+
+// esquina mágica: botón para volver al formulario
+const io=new IntersectionObserver(es=>{const vis=es.some(e=>e.isIntersecting);$('corner').classList.toggle('on',!vis&&scrollY>innerHeight*.6&&!done)},{threshold:.15});
+io.observe($('card'));io.observe(document.querySelector('.hero'));
+// sacudir el ratón agranda el cursor
+let lx=0,lt=0,ch=0,bt;
+addEventListener('mousemove',e=>{const dx=e.clientX-lx;if(Math.sign(dx)!==Math.sign(lt)&&Math.abs(dx)>18)ch++;lx=e.clientX;lt=dx||lt;
+  if(ch>5){document.body.classList.add('big');ch=0;clearTimeout(bt);bt=setTimeout(()=>document.body.classList.remove('big'),1200)}},{passive:true});
+setInterval(()=>ch=Math.max(0,ch-2),400);
+}
+</script>
+</body>
+</html>

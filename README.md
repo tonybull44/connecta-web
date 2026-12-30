@@ -15,6 +15,8 @@ En `js/diagnostico.js`: `LINK_LLAMADA` (Calendly) ya está conectado; falta `END
 
 `aterriza/` son los formularios "Aterriza tu idea" de CONNECTA Comunicación, uno por cliente (connectacreadores.com/aterriza/manuel/), aparte del sitio y sin enlaces desde él (`noindex`). Se generan con `build.py` en la carpeta del proyecto en Claude; las respuestas van a la hoja "Banco de respuestas · CONNECTA Comunicación" por una app web de Apps Script (`ENDPOINT`).
 
+`brief/` son las encuestas de los briefs de CONNECTA (connectacreadores.com/brief/): una página de inicio y cuatro encuestas en orden (`marca-personal/`, `ikigai/`, `nicho/`, `negocio-digital/`), aparte del sitio y sin enlaces desde él (`noindex`). Llevan las preguntas originales de los briefs; `?n=Nombre` saluda al cliente por su nombre. Al terminar, las respuestas se mandan por WhatsApp, en varios mensajes si son largas. Se generan con `build.py` en la carpeta del proyecto en Claude (`WA` y `ENDPOINT` al inicio).
+
 ## Estructura
 
 ```
