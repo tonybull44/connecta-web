@@ -13,6 +13,8 @@ En `js/diagnostico.js`: `LINK_LLAMADA` (Calendly) ya está conectado; falta `END
 
 `pitlane/` es el diagnóstico inmersivo (connectacreadores.com/pitlane), independiente del resto del sitio. Se configura al inicio de `pitlane/js/diagnostico.js`: `ENDPOINT` (a dónde llegan los registros; mientras esté vacío no se piden datos de contacto) y `LINK_LLAMADA` (Calendly).
 
+`aterriza/` son los formularios "Aterriza tu idea" de CONNECTA Comunicación, uno por cliente (connectacreadores.com/aterriza/manuel/), aparte del sitio y sin enlaces desde él (`noindex`). Se generan con `build.py` en la carpeta del proyecto en Claude; las respuestas van a la hoja "Banco de respuestas · CONNECTA Comunicación" por una app web de Apps Script (`ENDPOINT`).
+
 ## Estructura
 
 ```
