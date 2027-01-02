@@ -74,6 +74,20 @@ section { position: relative; }
 .nav.is-solid { background: rgba(5, 6, 10, .72); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
 .nav__in { display: flex; align-items: center; gap: 24px; height: 68px; }
 .nav__logo img { height: 22px; width: auto; }
+/* Logo: "connecta." fijo y el nombre de la división cambia (js/site.js) */
+.nav__cta-short { display: none; }
+.nav__logo { display: inline-flex; align-items: baseline; gap: 4px; }
+.nav__div { display: inline-grid; font: italic 400 21px/1 'Instrument Serif', Georgia, 'Times New Roman', serif; letter-spacing: .005em; color: var(--ink); }
+.nav__div i { grid-area: 1 / 1; font-style: inherit; white-space: nowrap; opacity: 0; transform: translateY(.45em); filter: blur(4px);
+  transition: opacity .5s var(--ease-out), transform .8s var(--ease-out), filter .5s var(--ease-out); }
+.nav__div i.is-on { opacity: 1; transform: none; filter: none; }
+.nav__div i.is-out { transform: translateY(-.4em); transition-duration: .3s, .45s, .3s; }
+@media (max-width: 480px) {
+  .nav__logo img { height: 18px; }
+  .nav__div { font-size: 18px; }
+  .nav__cta-long { display: none; }
+  .nav__cta-short { display: inline; }
+}
 .nav__links { display: flex; gap: 28px; margin: 0 auto; font-size: 15px; color: var(--ink-2); }
 .nav__links a { transition: color var(--t-fast) var(--ease); }
 .nav__links a:hover, .nav__links a[aria-current=page] { color: var(--ink); }

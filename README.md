@@ -11,6 +11,8 @@ Estilos en `css/site.css`; escenas 3D en `js/scenes.js` (Three.js r128 desde cdn
 En `js/diagnostico.js`: `LINK_LLAMADA` (Calendly) ya está conectado; falta `ENDPOINT` (a dónde llegan las respuestas). Mientras esté vacío no se piden datos de contacto.
 `login.html`, `signup.html` y `dashboard.html` siguen igual.
 
+El logo del menú (portada, divisiones y Antonio) deja "connecta." fijo y cambia el nombre de la división cada 2.8 s (creadores, comunicación, agentes, arquitectos), en Instrument Serif itálica; las palabras están en el HTML (`.nav__div`) y el cambio en `js/site.js`.
+
 `pitlane/` es el diagnóstico inmersivo (connectacreadores.com/pitlane), independiente del resto del sitio. Se configura al inicio de `pitlane/js/diagnostico.js`: `ENDPOINT` (a dónde llegan los registros; mientras esté vacío no se piden datos de contacto) y `LINK_LLAMADA` (Calendly).
 
 `aterriza/` son los formularios "Aterriza tu idea" de CONNECTA Comunicación, uno por cliente (connectacreadores.com/aterriza/manuel/), aparte del sitio y sin enlaces desde él (`noindex`). Se generan con `build.py` en la carpeta del proyecto en Claude; las respuestas van a la hoja "Banco de respuestas · CONNECTA Comunicación" por una app web de Apps Script (`ENDPOINT`).

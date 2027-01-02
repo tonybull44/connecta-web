@@ -17,6 +17,21 @@
   }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
+  /* Logo: "connecta." fijo y el nombre de la división va cambiando.
+     Con movimiento reducido el cambio es directo, sin deslizar. */
+  d.querySelectorAll('.nav__div').forEach(function (box) {
+    var ws = box.children, i = 0;
+    if (ws.length < 2) return;
+    setInterval(function () {
+      if (d.hidden) return;
+      var prev = ws[i];
+      prev.classList.remove('is-on'); prev.classList.add('is-out');
+      setTimeout(function () { prev.classList.remove('is-out'); }, 500);
+      i = (i + 1) % ws.length;
+      ws[i].classList.add('is-on');
+    }, 2800);
+  });
+
   /* Titulares palabra por palabra */
   function split(el) {
     if (el.dataset.split) return el.querySelectorAll('.w');
