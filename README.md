@@ -11,6 +11,8 @@ Estilos en `css/site.css`; escenas 3D en `js/scenes.js` (Three.js r128 desde cdn
 En `js/diagnostico.js`: `LINK_LLAMADA` (Calendly) ya está conectado; falta `ENDPOINT` (a dónde llegan las respuestas). Mientras esté vacío no se piden datos de contacto.
 `login.html`, `signup.html` y `dashboard.html` siguen igual.
 
+El logo del menú (portada, divisiones y Antonio) deja "connecta." fijo y cambia el nombre de la división cada 2.8 s (creadores, comunicación, agentes, arquitectos), en Instrument Serif itálica; las palabras están en el HTML (`.nav__div`) y el cambio en `js/site.js`.
+
 `divisiones.html` abre con la ruta en cinco pasos (Diagnóstico, Creadores, Comunicación, Agentes, Arquitectos): una barra que avanza con el scroll y un dibujo de línea por paso. Los textos y los rótulos de cada dibujo se editan en la lista `ps-static` de esa página (sin JavaScript se ve esa lista tal cual). Código en `css/process-stepper.css` y `js/process-stepper.js`, adaptado del componente "Process Stepper" de floo.design (licencia MIT, el aviso de autor va en ambos archivos).
 
 `pitlane/` es el diagnóstico inmersivo (connectacreadores.com/pitlane), independiente del resto del sitio. Se configura al inicio de `pitlane/js/diagnostico.js`: `ENDPOINT` (a dónde llegan los registros; mientras esté vacío no se piden datos de contacto) y `LINK_LLAMADA` (Calendly).
