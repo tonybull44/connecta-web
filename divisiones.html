@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Divisiones de CONNECTA</title>
-<meta name="claude:search" content="Página de las cuatro divisiones de CONNECTA: Creadores, Comunicación, Agentes y Arquitectos. Cada una en una banda con un objeto 3D de vidrio azul sobre fondo negro, para quién es, qué se construye y cómo se entrega. Termina con una invitación al diagnóstico.">
+<meta name="claude:search" content="Página de las cuatro divisiones de CONNECTA: Creadores, Comunicación, Agentes y Arquitectos. Abre con una ruta de cinco pasos que avanza al hacer scroll, con una barra azul y dibujos de línea, del diagnóstico a Arquitectos. Cada división va en una banda con un objeto 3D de vidrio azul sobre fondo negro, para quién es, qué se construye y cómo se entrega. Termina con una invitación al diagnóstico.">
 <meta name="description" content="CONNECTA identifica oportunidades, construye sistemas y desarrolla negocios. Empieza por un diagnóstico.">
 <meta name="theme-color" content="#05060a">
 <link rel="icon" href="assets/icon-mark.png">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&family=Playfair+Display:ital,wght@1,500&family=Sora:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css?v=2">
+<link rel="stylesheet" href="css/process-stepper.css?v=1">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.gsap)document.documentElement.classList.remove('js')},4000)</script>
 </head>
 <body>
@@ -34,6 +35,16 @@
       <h1 class="two-tone" data-hero-title style="max-width:900px"><span class="soft">Cuatro divisiones,</span> según dónde estás hoy.</h1>
       <p class="lead" data-hero-fade>No todos necesitan lo mismo. El diagnóstico te ubica en una y, cuando avanzas, pasas a la siguiente.</p>
     </div>
+  </section>
+  <section class="ps-root" id="ruta" data-ps data-step-length="60" data-heading="Una ruta en cinco pasos." data-heading-muted="Del diagnóstico al siguiente nivel de tu negocio." aria-label="La ruta de CONNECTA en cinco pasos">
+    <h2 class="ps-static-head">Una ruta en cinco pasos.</h2>
+    <ol class="ps-static">
+      <li data-labels="Llamada|Freno|División"><h3>Diagnóstico</h3><p>Unas preguntas y una llamada sin costo para ver dónde está tu freno y en qué división te conviene empezar.</p></li>
+      <li data-labels="Oferta|Mensaje|Precio"><h3>Creadores</h3><p>Conviertes lo que ya sabes en una oferta clara y en tus primeras ventas, con clases, seguimiento por WhatsApp y sesiones en vivo.</p></li>
+      <li data-labels="Métricas|Contenido|Mensaje"><h3>Comunicación</h3><p>Posicionamiento, mensaje y un plan de contenido que trae prospectos de calidad, con medición cada semana.</p></li>
+      <li data-labels="Agentes IA|Procesos|Automatización"><h3>Agentes</h3><p>Reestructuramos tu marca, automatizamos lo que se puede e implementamos agentes con IA, con mantenimiento cada mes.</p></li>
+      <li data-labels="Liderazgo|Decisiones|Foco"><h3>Arquitectos</h3><p>Acompañamiento al fundador en liderazgo, decisiones y foco, para sostener lo que construiste.</p></li>
+    </ol>
   </section>
   <section class="band" style="padding-top:clamp(48px,6vw,80px)">
     <div class="wrap">
@@ -105,5 +116,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/scenes.js"></script>
 <script src="js/site.js?v=2"></script>
+<script src="js/process-stepper.js?v=1"></script>
 </body>
 </html>
